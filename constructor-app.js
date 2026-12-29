@@ -10,6 +10,7 @@
   const N8N = {
     PRECIOS_MACRO: 'https://vps-6064485-x.dattaweb.com/webhook/constructoria-precios',
     INDICE: 'https://vps-6064485-x.dattaweb.com/webhook/constructoria-indice',
+    BUSCAR: 'https://vps-6064485-x.dattaweb.com/webhook/constructoria-buscar',
     WAZE: 'https://vps-6064485-x.dattaweb.com/webhook/constructoria-waze',
     AUTH: 'https://vps-6064485-x.dattaweb.com/webhook/constructoria-auth',
     ESTADO: 'https://vps-6064485-x.dattaweb.com/webhook/constructoria-estado',
@@ -28,10 +29,10 @@
   const writeJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
   const PROVINCIAS = [
-    'Entre Ríos', 'Buenos Aires', 'CABA', 'Santa Fe', 'Córdoba', 'Mendoza',
-    'Tucumán', 'Salta', 'Jujuy', 'Corrientes', 'Misiones', 'Chaco', 'Formosa',
-    'Santiago del Estero', 'San Juan', 'San Luis', 'La Pampa', 'Catamarca',
-    'La Rioja', 'Neuquén', 'Río Negro', 'Chubut', 'Santa Cruz', 'Tierra del Fuego'
+    'Entre Ríos', 'Santa Fe', 'Rosario (Santa Fe)', 'Córdoba', 'Corrientes',
+    'Buenos Aires', 'CABA', 'Mendoza', 'Tucumán', 'Salta', 'Jujuy', 'Misiones',
+    'Chaco', 'Formosa', 'Santiago del Estero', 'San Juan', 'San Luis', 'La Pampa',
+    'Catamarca', 'La Rioja', 'Neuquén', 'Río Negro', 'Chubut', 'Santa Cruz', 'Tierra del Fuego'
   ];
 
   const SEED = window.CONSTRUCTORIA_SEED;
@@ -44,10 +45,8 @@
   let selectedProv = localStorage.getItem('constructoria_prov_v3') || 'Entre Ríos';
   let macroData = readJSON('constructoria_macro_v3', SEED ? SEED.MACRO_DEFAULT : null);
   let dolarOficial = Number(macroData?.dolar?.oficial?.venta || 1655);
-  let indiceData = readJSON('constructoria_indice_v3', SEED ? SEED.buildIndex(selectedProv, dolarOficial) : { provincia: selectedProv, dolar_oficial_ref: dolarOficial, materiales: FALLBACK_INDEX });
-  if (!Array.isArray(indiceData?.materiales) || indiceData.materiales.length < 40) {
-    indiceData = SEED ? SEED.buildIndex(selectedProv, dolarOficial) : indiceData;
-  }
+  let indiceData = SEED ? SEED.buildIndex(selectedProv, dolarOficial) : { provincia: selectedProv, dolar_oficial_ref: dolarOficial, materiales: FALLBACK_INDEX };
+  let appVisibleLimit = 80;
 
   let budgetItems = readJSON('constructoria_budget_v3', [
     { id: 'bi-1', desc: 'Cemento Portland CPC40 x 50 kg', cant: 60, unidad: 'bolsa', precio: 14233 },
@@ -365,9 +364,33 @@
     $('macroTopPill').textContent = `Oficial: ${fmtARS(dolarOficial)} · m²: ${m2}`;
   }
 
+  function populateAppCategories(mats) {
+    const sel = $('appCatSel');
+    if (!sel) return;
+    const prev = sel.value;
+    const counts = {};
+    mats.forEach(m => { counts[m.categoria] = (counts[m.categoria] || 0) + 1; });
+    sel.innerHTML = `<option value="">Todos los rubros (${mats.length.toLocaleString('es-AR')} ítems)</option>` +
+      Object.entries(counts).map(([cat, n]) => `<option value="${cat}">${cat} (${n})</option>`).join('');
+    if (prev && counts[prev]) sel.value = prev;
+  }
+
+  function populateBudgetDropdown() {
+    const mats = indiceData?.materiales || FALLBACK_INDEX;
+    const q = norm($('bCatalogFilter')?.value || '').trim();
+    const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+    const list = terms.length
+      ? mats.filter(m => terms.every(t => norm(m.material + ' ' + m.categoria).includes(t))).slice(0, 120)
+      : mats.slice(0, 120);
+    $('bAddSelect').innerHTML = list.map(m => `<option value="${m.id}">[${m.categoria}] ${m.material} (${fmtARS(m.promedio)}/${m.unidad})</option>`).join('') ||
+      '<option value="">Sin resultados para tu filtro</option>';
+  }
+
   function renderIndexUI() {
     const mats = indiceData?.materiales || FALLBACK_INDEX;
-    const q = norm($('appSearchMat').value);
+    if ($('appCatSel') && !$('appCatSel').options.length) populateAppCategories(mats);
+    const q = norm($('appSearchMat').value).trim();
+    const terms = q ? q.split(/\s+/).filter(Boolean) : [];
     const cat = $('appCatSel').value;
 
     $('appProvLbl').textContent = selectedProv || 'Nacional';
@@ -377,23 +400,34 @@
       $('appM2Std').textContent = fmtARS(indiceData.costo_m2.estandar);
       $('appM2Range').textContent = `Econ. ${fmtARS(indiceData.costo_m2.economica)} · Prem. ${fmtARS(indiceData.costo_m2.premium)}`;
     }
-    $('appIdxCount').textContent = mats.length + ' mat.';
+    $('appIdxCount').textContent = mats.length.toLocaleString('es-AR') + ' ítems';
     updateTopPill();
 
     const filtered = mats.filter(m => {
       if (cat && m.categoria !== cat) return false;
-      if (q && !norm(m.material + ' ' + m.categoria + ' ' + m.unidad).includes(q)) return false;
+      if (terms.length) {
+        const hay = norm(m.material + ' ' + m.categoria + ' ' + m.unidad + ' ' + (m.ref_barata || ''));
+        if (!terms.every(t => hay.includes(t))) return false;
+      }
       return true;
     });
 
-    $('appIndexBody').innerHTML = filtered.map(m => `<tr>
-      <td><strong>${m.material}</strong><br><span style="font-size:11px;color:var(--text-muted);">${m.categoria} · ${m.fuente || 'Índice ConstructorIA'}</span></td>
+    const shown = filtered.slice(0, appVisibleLimit);
+    if ($('appIdxCountSummary')) {
+      $('appIdxCountSummary').textContent = `Mostrando ${shown.length.toLocaleString('es-AR')} de ${filtered.length.toLocaleString('es-AR')} artículos (Catálogo: ${mats.length.toLocaleString('es-AR')})`;
+    }
+    if ($('appLoadMoreBtn')) {
+      $('appLoadMoreBtn').style.display = filtered.length > appVisibleLimit ? 'inline-flex' : 'none';
+    }
+
+    $('appIndexBody').innerHTML = shown.map(m => `<tr>
+      <td><strong>${m.material}</strong>${m.ref_barata ? `<br><span style="font-size:11.5px;color:var(--ok);font-weight:500;">🏷️ Ref. más barata: ${m.ref_barata}</span>` : ''}<br><span style="font-size:11px;color:var(--text-muted);">${m.categoria}</span></td>
       <td style="color:var(--text-muted);">${m.unidad}</td>
       <td class="num-col" style="color:var(--ok);">${fmtARS(m.minimo)}</td>
       <td class="num-col"><strong>${fmtARS(m.promedio)}</strong></td>
       <td class="num-col">${fmtARS(m.maximo)}</td>
       <td class="num-col"><button type="button" class="icon-btn add-idx-btn" data-id="${m.id}" style="height:30px;padding:0 10px;font-size:12px;">+ Presup.</button></td>
-    </tr>`).join('') || '<tr><td colspan="6" style="text-align:center;padding:20px;color:var(--text-muted);">Sin resultados</td></tr>';
+    </tr>`).join('') || '<tr><td colspan="6" style="text-align:center;padding:20px;color:var(--text-muted);">Sin resultados locales. Tocá <strong>🌐 Buscar en Mercado Libre</strong> arriba.</td></tr>';
 
     document.querySelectorAll('.add-idx-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -405,32 +439,33 @@
       });
     });
 
-    // Populate Budget catalog dropdown
-    $('bAddSelect').innerHTML = mats.map(m => `<option value="${m.id}">${m.material} (${fmtARS(m.promedio)}/${m.unidad})</option>`).join('');
+    populateBudgetDropdown();
   }
 
   async function refreshPrecios() {
     if (SEED) {
       indiceData = SEED.buildIndex(selectedProv, dolarOficial);
+      populateAppCategories(indiceData.materiales);
+      appVisibleLimit = 80;
       renderIndexUI();
     }
     $('appIdxUpdated').textContent = 'Actualizando...';
     try {
       const [rM, rI] = await Promise.all([
         fetch(N8N.PRECIOS_MACRO).then(r => r.json()).catch(() => null),
-        fetch(N8N.INDICE + (selectedProv ? '?provincia=' + encodeURIComponent(selectedProv) : '')).then(r => r.json()).catch(() => null)
+        fetch(N8N.INDICE + '?limit=all' + (selectedProv ? '&provincia=' + encodeURIComponent(selectedProv) : '')).then(r => r.json()).catch(() => null)
       ]);
       if (rM && rM.ok) { macroData = rM; writeJSON('constructoria_macro_v3', macroData); renderMacroUI(); }
-      if (rI && rI.ok && Array.isArray(rI.materiales)) {
+      if (rI && rI.ok && Array.isArray(rI.materiales) && rI.materiales.length > 500) {
         indiceData = rI;
-        writeJSON('constructoria_indice_v3', indiceData);
+        populateAppCategories(indiceData.materiales);
         $('appIdxUpdated').textContent = 'Hoy ' + new Date(rI.actualizado).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
         renderIndexUI();
       } else {
-        $('appIdxUpdated').textContent = 'Offline (45 mat.)';
+        $('appIdxUpdated').textContent = `Offline (${(indiceData.materiales || []).length.toLocaleString('es-AR')} ítems)`;
       }
     } catch (_) {
-      $('appIdxUpdated').textContent = 'Offline (45 mat.)';
+      $('appIdxUpdated').textContent = `Offline (${(indiceData.materiales || []).length.toLocaleString('es-AR')} ítems)`;
     }
   }
 
@@ -439,9 +474,37 @@
     localStorage.setItem('constructoria_prov_v3', selectedProv);
     refreshPrecios();
   });
-  $('appSearchMat').addEventListener('input', renderIndexUI);
-  $('appCatSel').addEventListener('change', renderIndexUI);
+  $('appSearchMat').addEventListener('input', () => { appVisibleLimit = 80; renderIndexUI(); });
+  $('appCatSel').addEventListener('change', () => { appVisibleLimit = 80; renderIndexUI(); });
   $('btnRefreshPrecios').addEventListener('click', refreshPrecios);
+  if ($('appLoadMoreBtn')) $('appLoadMoreBtn').addEventListener('click', () => { appVisibleLimit += 100; renderIndexUI(); });
+  if ($('bCatalogFilter')) $('bCatalogFilter').addEventListener('input', populateBudgetDropdown);
+  if ($('appLiveSearchBtn')) {
+    $('appLiveSearchBtn').addEventListener('click', async () => {
+      const q = $('appSearchMat').value.trim();
+      const box = $('appLiveBox');
+      if (q.length < 2) {
+        box.style.display = 'block';
+        box.textContent = 'Escribí primero un artículo en el buscador (ej: tornillo T2, destornillador Bahco, tuerca M10) y volvé a presionar Buscar en Mercado Libre.';
+        $('appSearchMat').focus();
+        return;
+      }
+      box.style.display = 'block';
+      box.textContent = `⏳ Buscando precios publicados en vivo en Argentina para "${q}"...`;
+      try {
+        const r = await fetch(N8N.BUSCAR + '?q=' + encodeURIComponent(q) + '&provincia=' + encodeURIComponent(selectedProv || 'Argentina'));
+        const d = await r.json();
+        if (d && d.ok && d.muestras > 0) {
+          box.innerHTML = `<strong>🌐 En vivo para "${d.consulta}" (${d.muestras} publicaciones):</strong> Mín ${fmtARS(d.minimo)} · Prom <strong>${fmtARS(d.promedio)}</strong> · Máx ${fmtARS(d.maximo)}<br><span style="color:var(--ok);">🏷️ Más barato: ${d.ref_barata}</span> ${d.ref_url ? `<a href="${d.ref_url}" target="_blank" rel="noopener" style="color:var(--accent-bright);text-decoration:underline;">Ver ↗</a>` : ''} · <button type="button" id="addLiveToBudgetBtn" class="icon-btn" style="height:28px;font-size:12px;margin-left:6px;">+ Sumar al Presupuesto</button>`;
+          $('addLiveToBudgetBtn')?.addEventListener('click', () => { addBudgetItem(d.consulta, 1, 'unidad', d.promedio); switchTab('presupuesto'); });
+        } else {
+          box.textContent = `ℹ️ ${d?.fuente || 'Mostrando coincidencias desde el Súper Acopio de 1.644 ítems.'}`;
+        }
+      } catch (_) {
+        box.textContent = 'ℹ️ Buscador externo no disponible ahora; ya tenés los 1.644 ítems disponibles offline abajo.';
+      }
+    });
+  }
 
   $('btnCalcAjuste').addEventListener('click', () => {
     const monto = Number($('ajMonto').value || 0);

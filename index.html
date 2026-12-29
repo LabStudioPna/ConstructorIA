@@ -165,27 +165,27 @@
 
     <div class="container hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow">LABStudio.pna · Paraná, Entre Ríos · PWA para Obra Argentina</span>
+        <span class="eyebrow">LABStudio.pna · Referente Región Centro &amp; Litoral · PWA de Obra</span>
         <h1 class="display-title">Del plano al <em>presupuesto real</em>, al precio de hoy.</h1>
         <p class="hero-lead">
-          Índice vivo de 45 materiales por provincia, análisis de planos con IA, cómputos de hormigón y acero valorizados hoy, comparador colaborativo de corralones y presupuestos PDF con tu logo listos para mandar por WhatsApp. Sin API keys, cero-logs y 100% usable offline en obra.
+          Súper acopio vivo de <strong>+1.640 artículos de construcción, bulonería, herramientas, pinturas, ventanas, puertas y sanitarios</strong> con parámetro del corralón o ferretería más barata en Entre Ríos, Santa Fe, Rosario, Córdoba y Corrientes. Planos IA, cómputos offline y presupuestos PDF con tu logo. Sin API keys y cero-logs.
         </p>
         <div class="hero-actions">
           <a href="agente-constructor.html" class="btn btn-copper">Probar 5 días gratis (1 clic Google) →</a>
-          <a href="#precios-hoy" class="btn btn-glass">Ver Precios de Materiales Hoy</a>
+          <a href="#precios-hoy" class="btn btn-glass">Explorar +1.640 Precios Hoy (Gratis)</a>
         </div>
         <div class="hero-trust-strip">
           <div class="trust-metric">
+            <strong>+1.640 Ítems</strong>
+            <span>14 rubros: obra, tornillos, pinturas y más</span>
+          </div>
+          <div class="trust-metric">
+            <strong>Centro &amp; Litoral</strong>
+            <span>ER · Sta Fe · Rosario · Cba · Ctes</span>
+          </div>
+          <div class="trust-metric">
             <strong>0 API Keys</strong>
-            <span>IA incluida en el plan</span>
-          </div>
-          <div class="trust-metric">
-            <strong>45 Materiales</strong>
-            <span>Mín / Prom / Máx en 24 provincias</span>
-          </div>
-          <div class="trust-metric">
-            <strong>PWA Offline</strong>
-            <span>Modo Obra/Sol + Cero-Logs</span>
+            <span>IA incluida · PWA Offline · Cero-Logs</span>
           </div>
         </div>
       </div>
@@ -247,10 +247,10 @@
 
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Imán Público Gratuito · Actualizado Hoy</span>
-        <h2 class="section-title">Índice ConstructorIA: Precios Reales de la Construcción</h2>
+        <span class="eyebrow">Súper Acopio Público Gratuito · Referente Región Centro &amp; Litoral</span>
+        <h2 class="section-title">Índice ConstructorIA: +1.640 Precios de Obra, Ferretería y Pintura</h2>
         <p class="section-lead">
-          Consultá gratis las cotizaciones macro de obra y los precios de referencia (Mínimo, Promedio y Máximo) de 45 materiales base filtrados por provincia, sin registrarte.
+          Buscá al instante entre <strong>1.644 artículos en 14 rubros</strong> (cemento, hierros, chapas, ventanas, puertas, tornillos, tuercas, bulones, destornilladores, herramientas, pinturas, electricidad, plomería y sanitarios) — con parámetro del corralón o ferretería más barata y buscador en vivo en Mercado Libre.
         </p>
       </div>
 
@@ -284,21 +284,33 @@
           </div>
         </div>
 
+        <!-- Quick Region Pills: Centro & Litoral -->
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;" id="regionQuickPills">
+          <span style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin-right:4px;">Región Centro / Litoral:</span>
+          <button type="button" class="tag region-pill" data-prov="Entre Ríos" style="cursor:pointer;border-color:var(--brand-bright);color:var(--accent-bright);">Entre Ríos</button>
+          <button type="button" class="tag region-pill" data-prov="Santa Fe" style="cursor:pointer;">Santa Fe</button>
+          <button type="button" class="tag region-pill" data-prov="Rosario (Santa Fe)" style="cursor:pointer;">Rosario</button>
+          <button type="button" class="tag region-pill" data-prov="Córdoba" style="cursor:pointer;">Córdoba</button>
+          <button type="button" class="tag region-pill" data-prov="Corrientes" style="cursor:pointer;">Corrientes</button>
+          <button type="button" class="tag region-pill" data-prov="" style="cursor:pointer;">Promedio Nacional</button>
+        </div>
+
         <!-- Filters -->
         <div class="index-controls">
-          <input type="search" id="idxSearch" class="index-input" placeholder="Buscar material (ej: cemento, hierro 10, ladrillo, porcelanato, durlock)...">
-          <select id="idxProvincia" class="index-select" aria-label="Seleccionar provincia">
+          <input type="search" id="idxSearch" class="index-input" placeholder="Buscar entre 1.644 ítems (tornillo T2, tuerca M8, destornillador PH2, pintura 20L, ventana módena)...">
+          <select id="idxProvincia" class="index-select" aria-label="Seleccionar provincia o región">
             <option value="">Promedio Nacional (24 provincias)</option>
-            <option value="Entre Ríos" selected>Entre Ríos</option>
+            <option value="Entre Ríos" selected>Entre Ríos (Paraná / ER)</option>
+            <option value="Santa Fe">Santa Fe Capital / Centro</option>
+            <option value="Rosario (Santa Fe)">Rosario (Santa Fe)</option>
+            <option value="Córdoba">Córdoba</option>
+            <option value="Corrientes">Corrientes</option>
             <option value="Buenos Aires">Buenos Aires</option>
             <option value="CABA">CABA</option>
-            <option value="Santa Fe">Santa Fe</option>
-            <option value="Córdoba">Córdoba</option>
             <option value="Mendoza">Mendoza</option>
             <option value="Tucumán">Tucumán</option>
             <option value="Salta">Salta</option>
             <option value="Jujuy">Jujuy</option>
-            <option value="Corrientes">Corrientes</option>
             <option value="Misiones">Misiones</option>
             <option value="Chaco">Chaco</option>
             <option value="Formosa">Formosa</option>
@@ -314,25 +326,18 @@
             <option value="Santa Cruz">Santa Cruz</option>
             <option value="Tierra del Fuego">Tierra del Fuego</option>
           </select>
-          <select id="idxCategoria" class="index-select" aria-label="Filtrar por rubro">
-            <option value="">Todos los rubros (45)</option>
-            <option value="Obra Gruesa">Obra Gruesa</option>
-            <option value="Mampostería">Mampostería</option>
-            <option value="Aceros">Aceros y Estructuras</option>
-            <option value="Techos">Techos y Aislaciones</option>
-            <option value="Seco / Durlock">Seco / Durlock</option>
-            <option value="Instalaciones">Instalaciones</option>
-            <option value="Terminaciones">Terminaciones y Pintura</option>
-          </select>
-          <a href="agente-constructor.html#presupuesto" class="btn btn-primary" style="min-height:44px;padding:0 18px;font-size:13.5px;">Armar Presupuesto →</a>
+          <select id="idxCategoria" class="index-select" aria-label="Filtrar por rubro"></select>
+          <button type="button" id="idxLiveSearchBtn" class="btn btn-outline" style="min-height:44px;padding:0 14px;font-size:13px;">🌐 Buscar En Vivo</button>
         </div>
 
+        <div id="idxLiveBox" style="display:none;margin-bottom:14px;padding:14px 16px;border-radius:12px;border:1px solid rgba(242,198,138,0.4);background:rgba(200,125,47,0.12);font-size:13.5px;"></div>
+
         <!-- Price Table -->
-        <div class="index-table-wrap">
+        <div class="index-table-wrap" style="max-height:540px;">
           <table class="price-table">
             <thead>
               <tr>
-                <th>Material</th>
+                <th>Artículo / Parámetro Más Barato Detectado</th>
                 <th>Rubro</th>
                 <th>Unidad</th>
                 <th class="num-col">Mínimo</th>
@@ -343,14 +348,19 @@
               </tr>
             </thead>
             <tbody id="landingIndexBody">
-              <tr><td colspan="8" style="text-align:center;padding:28px;color:var(--text-muted);">Cargando Índice ConstructorIA en vivo...</td></tr>
+              <tr><td colspan="8" style="text-align:center;padding:28px;color:var(--text-muted);">Cargando Súper Acopio ConstructorIA...</td></tr>
             </tbody>
           </table>
         </div>
 
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;font-size:12.5px;color:var(--text-muted);">
-          <span id="idxMetaStatus">Fuentes: API Oficial Mercado Libre AR + Aportes Waze Anónimos de Corralones + BCRA/INDEC.</span>
-          <a href="agente-constructor.html#presupuesto" style="color:var(--accent-bright);font-weight:600;">¿Tenés un presupuesto de corralón? Subilo anónimamente y comparalo con IA →</a>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;">
+          <span id="idxCountSummary" style="font-size:12.5px;color:var(--text-secondary);font-weight:600;"></span>
+          <button type="button" id="idxLoadMoreBtn" class="btn btn-outline" style="min-height:36px;padding:0 14px;font-size:12.5px;display:none;">Ver 100 artículos más ↓</button>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;font-size:12.5px;color:var(--text-muted);">
+          <span id="idxMetaStatus">Relevamiento Región Centro/Litoral: Familia Bercomat, Ferrocons, Easy, Sodimac, Ivanar, Bianco Hogar, La Yesera Rosarina, Pintecord, Buloneras Regionales, Materiales Moreno y Tiendas Oficiales ML. Parámetro orientativo: verificá stock y flete directo con el proveedor.</span>
+          <a href="agente-constructor.html#presupuesto" style="color:var(--accent-bright);font-weight:600;">Armar Presupuesto PDF con estos precios →</a>
         </div>
       </div>
     </div>
@@ -729,44 +739,70 @@
     document.getElementById('arsCorralon').textContent = `≈ ARS ${fmtARS(r100(39 * ofVenta))}/mes (Dólar Oficial hoy)`;
   }
 
+  let visibleLimit = 80;
+
+  function populateCategories(mats) {
+    const prev = selCat.value;
+    const counts = {};
+    mats.forEach(m => { counts[m.categoria] = (counts[m.categoria] || 0) + 1; });
+    selCat.innerHTML = `<option value="">Todos los rubros (${mats.length.toLocaleString('es-AR')} ítems)</option>` +
+      Object.entries(counts).map(([cat, n]) => `<option value="${cat}">${cat} (${n})</option>`).join('');
+    if (prev && counts[prev]) selCat.value = prev;
+  }
+
   function paintIndexData(d, prov) {
     allMaterials = d.materiales;
+    populateCategories(allMaterials);
+    visibleLimit = 80;
     renderTable();
     if (d.costo_m2?.estandar) {
       document.getElementById('heroM2Std').textContent = fmtARS(d.costo_m2.estandar);
       document.getElementById('heroProvChip').textContent = (prov || 'Argentina') + ' · En vivo';
     }
-    const cem = d.materiales.find(x => x.id === 'cemento-50');
-    const h10 = d.materiales.find(x => x.id === 'hierro-10');
+    const cem = d.materiales.find(x => x.id === 'cem-ln-50' || x.id === 'cemento-50');
+    const h10 = d.materiales.find(x => x.id === 'ace-adn-10' || x.id === 'hierro-10');
     if (cem) document.getElementById('heroCemento').textContent = fmtARS(cem.promedio);
     if (h10) document.getElementById('heroHierro10').textContent = fmtARS(h10.promedio);
     document.getElementById('idxMetaStatus').textContent =
-      `Índice ConstructorIA (${d.provincia}) · ${d.materiales.length} materiales · Costo m² Estándar: ${fmtARS(d.costo_m2?.estandar)}.`;
+      `Súper Acopio ConstructorIA (${d.provincia}) · ${d.materiales.length.toLocaleString('es-AR')} artículos en 14 rubros · Costo m² Estándar: ${fmtARS(d.costo_m2?.estandar)}.`;
   }
 
   function renderTable() {
-    const q = (inpSearch.value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const q = (inpSearch.value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+    const terms = q ? q.split(/\s+/).filter(Boolean) : [];
     const cat = selCat.value;
     const filtered = allMaterials.filter(m => {
       if (cat && m.categoria !== cat) return false;
-      if (q) {
-        const hay = (m.material + ' ' + m.categoria + ' ' + m.unidad).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-        if (!hay.includes(q)) return false;
+      if (terms.length) {
+        const hay = (m.material + ' ' + m.categoria + ' ' + m.unidad + ' ' + (m.ref_barata || '')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        if (!terms.every(t => hay.includes(t))) return false;
       }
       return true;
     });
 
+    const summaryEl = document.getElementById('idxCountSummary');
+    const moreBtn = document.getElementById('idxLoadMoreBtn');
+    const shown = filtered.slice(0, visibleLimit);
+
+    if (summaryEl) {
+      summaryEl.textContent = `Mostrando ${shown.length.toLocaleString('es-AR')} de ${filtered.length.toLocaleString('es-AR')} artículos encontrados (Catálogo total: ${allMaterials.length.toLocaleString('es-AR')})`;
+    }
+    if (moreBtn) {
+      moreBtn.style.display = filtered.length > visibleLimit ? 'inline-flex' : 'none';
+    }
+
     if (!filtered.length) {
-      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--text-muted);">Sin materiales que coincidan con tu búsqueda.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--text-muted);">Sin coincidencias en el catálogo local. Tocá <strong>🌐 Buscar En Vivo</strong> para consultarlo en tiempo real en Mercado Libre / Corralones.</td></tr>';
       return;
     }
 
-    tbody.innerHTML = filtered.map(m => {
+    tbody.innerHTML = shown.map(m => {
       const dev = Number(m.desvio_provincial_pct || 0);
       const devStr = dev === 0 ? 'Base' : (dev > 0 ? '+' + dev + '%' : dev + '%');
       const devColor = dev > 5 ? 'var(--warn)' : (dev < 0 ? 'var(--ok)' : 'var(--text-muted)');
+      const refLine = m.ref_barata ? `<br><span style="font-size:11.5px;color:var(--ok);font-weight:500;">🏷️ Ref. más barata: ${m.ref_barata}</span>` : '';
       return `<tr>
-        <td><strong>${m.material}</strong></td>
+        <td><strong>${m.material}</strong>${refLine}</td>
         <td><span class="cat-tag">${m.categoria}</span></td>
         <td style="color:var(--text-muted);">${m.unidad}</td>
         <td class="num-col" style="color:var(--ok);">${fmtARS(m.minimo)}</td>
@@ -777,6 +813,59 @@
       </tr>`;
     }).join('');
   }
+
+  document.getElementById('idxLoadMoreBtn').addEventListener('click', () => {
+    visibleLimit += 100;
+    renderTable();
+  });
+
+  document.getElementById('idxLiveSearchBtn').addEventListener('click', async () => {
+    const q = inpSearch.value.trim();
+    const box = document.getElementById('idxLiveBox');
+    if (q.length < 2) {
+      box.style.display = 'block';
+      box.innerHTML = '✏️ Escribí primero un artículo en el buscador (ej: <em>tornillo T2</em>, <em>destornillador Bahco</em>, <em>pintura epoxi 4L</em>, <em>cerradura Kallay</em>) y volvé a tocar <strong>🌐 Buscar En Vivo</strong>.';
+      inpSearch.focus();
+      return;
+    }
+    box.style.display = 'block';
+    box.textContent = `⏳ Consultando precios publicados en vivo en Argentina para "${q}"...`;
+    try {
+      const r = await fetch('https://vps-6064485-x.dattaweb.com/webhook/constructoria-buscar?q=' + encodeURIComponent(q) + '&provincia=' + encodeURIComponent(selProv.value || 'Argentina'));
+      const d = await r.json();
+      if (d && d.ok && d.muestras > 0) {
+        box.innerHTML = `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;">
+          <div>
+            <strong>🌐 Resultado En Vivo para "${d.consulta}" (${d.muestras} publicaciones sin outliers):</strong><br>
+            Mínimo: <strong style="color:var(--ok);">${fmtARS(d.minimo)}</strong> · Promedio: <strong>${fmtARS(d.promedio)}</strong> · Máximo: ${fmtARS(d.maximo)}<br>
+            <span style="color:var(--ok);">🏷️ Más barato detectado: ${d.ref_barata}</span> ${d.ref_url ? `<a href="${d.ref_url}" target="_blank" rel="noopener" style="color:var(--accent-bright);text-decoration:underline;margin-left:6px;">Ver publicación ↗</a>` : ''}
+          </div>
+          <a href="agente-constructor.html#presupuesto" class="btn btn-copper" style="min-height:36px;padding:0 14px;font-size:12.5px;">Usar en Presupuesto →</a>
+        </div>`;
+      } else {
+        box.textContent = `ℹ️ ${d?.fuente || 'Mostrando resultados desde el Súper Acopio de 1.644 artículos de abajo.'}`;
+      }
+    } catch (_) {
+      box.textContent = 'ℹ️ Buscador externo no disponible en este instante; ya podés filtrar los 1.644 artículos del Súper Acopio abajo.';
+    }
+  });
+
+  function syncRegionPills() {
+    document.querySelectorAll('.region-pill').forEach(btn => {
+      const active = btn.dataset.prov === selProv.value;
+      btn.style.borderColor = active ? 'var(--brand-bright)' : 'var(--border)';
+      btn.style.color = active ? 'var(--accent-bright)' : 'var(--text-secondary)';
+      btn.style.background = active ? 'rgba(200,125,47,0.18)' : 'var(--surface-glass-light)';
+    });
+  }
+
+  document.querySelectorAll('.region-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      selProv.value = btn.dataset.prov;
+      syncRegionPills();
+      loadIndice();
+    });
+  });
 
   async function loadMacro() {
     paintMacro(currentMacro);
@@ -789,19 +878,19 @@
 
   async function loadIndice() {
     const prov = selProv.value;
-    // Instant local 45-material provincial update (zero latency & 100% offline-resilient)
+    syncRegionPills();
     paintIndexData(SEED.buildIndex(prov, currentMacro.dolar?.oficial?.venta), prov);
-    const url = 'https://vps-6064485-x.dattaweb.com/webhook/constructoria-indice' + (prov ? '?provincia=' + encodeURIComponent(prov) : '');
+    const url = 'https://vps-6064485-x.dattaweb.com/webhook/constructoria-indice?limit=all' + (prov ? '&provincia=' + encodeURIComponent(prov) : '');
     try {
       const res = await fetch(url);
       const d = await res.json();
-      if (d && d.ok && Array.isArray(d.materiales)) paintIndexData(d, prov);
+      if (d && d.ok && Array.isArray(d.materiales) && d.materiales.length > 500) paintIndexData(d, prov);
     } catch (_) {}
   }
 
   selProv.addEventListener('change', loadIndice);
-  selCat.addEventListener('change', renderTable);
-  inpSearch.addEventListener('input', renderTable);
+  selCat.addEventListener('change', () => { visibleLimit = 80; renderTable(); });
+  inpSearch.addEventListener('input', () => { visibleLimit = 80; renderTable(); });
 
   loadMacro();
   loadIndice();

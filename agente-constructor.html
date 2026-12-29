@@ -97,8 +97,8 @@
   <section class="tab-panel active" id="panel-precios">
     <div class="panel-header">
       <div>
-        <h1>Precios Hoy — Índice ConstructorIA &amp; Macro</h1>
-        <p>45 materiales base con Mínimo, Promedio y Máximo por provincia (API Mercado Libre AR + Waze colaborativo anónimo), Dólar, UVA, Inflación INDEC y Costo m².</p>
+        <h1>Precios Hoy — Súper Acopio Región Centro &amp; Litoral (+1.640 Ítems)</h1>
+        <p>1.644 artículos en 14 rubros (obra gruesa, tornillos, tuercas, bulones, destornilladores, herramientas, pinturas, ventanas, puertas, baños, electricidad y plomería) con parámetro del corralón o ferretería más barata.</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button type="button" class="btn btn-outline" id="btnRefreshPrecios">↻ Actualizar Hoy</button>
@@ -124,46 +124,42 @@
         <span id="appM2Range">Econ. — · Prem. —</span>
       </div>
       <div class="kpi-tile">
-        <small>Cobertura Índice ConstructorIA</small>
-        <strong id="appIdxCount">45 mat.</strong>
-        <span id="appIdxSource">ML API + Waze Obra</span>
+        <small>Súper Acopio ConstructorIA</small>
+        <strong id="appIdxCount">1.644 ítems</strong>
+        <span id="appIdxSource">14 rubros · Centro/Litoral</span>
       </div>
     </div>
 
     <div class="grid-2-wide">
       <div class="card">
         <div class="card-title">
-          <span>Canasta de 45 Materiales por Provincia</span>
+          <span>Súper Acopio: +1.640 Artículos de Obra y Ferretería</span>
           <span class="badge badge-copper" id="appIdxUpdated">En vivo</span>
         </div>
-        <div class="form-grid-3" style="margin-bottom:14px;">
+        <div class="form-grid-3" style="margin-bottom:10px;">
           <div class="field">
-            <label for="appSearchMat">Buscar material</label>
-            <input id="appSearchMat" type="search" placeholder="Cemento, hierro, placa...">
+            <label for="appSearchMat">Buscar entre 1.644 artículos</label>
+            <input id="appSearchMat" type="search" placeholder="Tornillo, tuerca, destornillador, pintura...">
           </div>
           <div class="field">
-            <label for="appProvSel">Provincia de tu obra</label>
+            <label for="appProvSel">Provincia / Región</label>
             <select id="appProvSel"></select>
           </div>
           <div class="field">
-            <label for="appCatSel">Rubro</label>
-            <select id="appCatSel">
-              <option value="">Todos los rubros</option>
-              <option value="Obra Gruesa">Obra Gruesa</option>
-              <option value="Mampostería">Mampostería</option>
-              <option value="Aceros">Aceros</option>
-              <option value="Techos">Techos</option>
-              <option value="Seco / Durlock">Seco / Durlock</option>
-              <option value="Instalaciones">Instalaciones</option>
-              <option value="Terminaciones">Terminaciones</option>
-            </select>
+            <label for="appCatSel">Rubro (14 categorías)</label>
+            <select id="appCatSel"></select>
           </div>
         </div>
-        <div class="table-wrap" style="max-height:480px;overflow-y:auto;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:10px;">
+          <span id="appIdxCountSummary" style="font-size:12px;color:var(--text-secondary);font-weight:600;"></span>
+          <button type="button" class="icon-btn" id="appLiveSearchBtn" style="height:32px;font-size:12px;">🌐 Buscar en Mercado Libre</button>
+        </div>
+        <div id="appLiveBox" class="ai-output" style="display:none;min-height:auto;margin:0 0 12px 0;"></div>
+        <div class="table-wrap" style="max-height:540px;overflow-y:auto;">
           <table class="obra-table">
             <thead>
               <tr>
-                <th>Material</th>
+                <th>Artículo / Parámetro Más Barato</th>
                 <th>Unidad</th>
                 <th class="num-col">Mínimo</th>
                 <th class="num-col">Promedio</th>
@@ -173,6 +169,10 @@
             </thead>
             <tbody id="appIndexBody"></tbody>
           </table>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;">
+          <p style="font-size:11.5px;color:var(--text-muted);flex:1;">🏷️ La línea verde indica el corralón, bulonera o tienda oficial más barata relevada como parámetro. Verificá stock y flete directo con el proveedor.</p>
+          <button type="button" class="btn btn-outline" id="appLoadMoreBtn" style="min-height:36px;padding:0 14px;font-size:12.5px;display:none;">Ver 100 más ↓</button>
         </div>
       </div>
 
@@ -324,8 +324,12 @@
             <button type="button" class="icon-btn" id="btnClearBudget">Vaciar</button>
           </div>
           <div class="form-grid-3" style="margin-bottom:12px;">
-            <div class="field" style="grid-column:span 2;">
-              <label for="bAddSelect">Agregar desde Índice ConstructorIA (<span id="bProvTag">Entre Ríos</span>)</label>
+            <div class="field">
+              <label for="bCatalogFilter">Filtrar catálogo (1.644 ítems)</label>
+              <input id="bCatalogFilter" type="search" placeholder="Ej: tornillo, pintura, ventana...">
+            </div>
+            <div class="field">
+              <label for="bAddSelect">Elegir artículo (<span id="bProvTag">Entre Ríos</span>)</label>
               <select id="bAddSelect"></select>
             </div>
             <div class="field">
