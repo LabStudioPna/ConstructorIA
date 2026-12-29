@@ -1,46 +1,196 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es-AR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Términos y Privacidad Cero-Logs — ConstructorIA</title>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://vps-6064485-x.dattaweb.com; base-uri 'self'; object-src 'none'">
+<title>Términos de Uso y Política de Privacidad — ConstructorIA Argentina</title>
+<meta name="description" content="Términos de uso y política de privacidad cero-logs de ConstructorIA, asistente de obra, planos, cómputos y presupuestos con IA desarrollado por LABStudio.pna en Argentina.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://labstudiopna.github.io/ConstructorIA/terminos.html">
+<link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="constructor-design.css">
-<script src="tracker.js" defer></script>
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#141C2B">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --brand:#C85A2B;--heading:#162336;--amber:#D97706;
+  --border:#E5E2DC;--text:#111827;--mid:#4B5563;--dim:#6B7280;
+  --bg-page:#F8F7F5;--surface:#FFFFFF;--surface-2:#F1EFEA;
+  --sans:'Inter',system-ui,sans-serif;--mono:'IBM Plex Mono',monospace;
+}
+[data-theme="dark"]{
+  --border:rgba(255,255,255,.12);--text:#E8EEF6;--mid:#A3B2C7;--dim:#73849D;
+  --heading:#F4F7FB;--bg-page:#0B101A;--surface:#121A29;--surface-2:#1A2438;
+}
+body{font-family:var(--sans);color:var(--text);background:var(--bg-page);line-height:1.7;transition:background .2s,color .2s}
+header{position:sticky;top:0;z-index:100;background:var(--bg-page);border-bottom:1px solid var(--border);padding:0 24px}
+.nav{max-width:900px;margin:0 auto;height:64px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:inline-flex;align-items:center;gap:8px;font-family:'Playfair Display',serif;font-weight:800;font-size:20px;color:var(--heading);text-decoration:none}
+.logo img{width:28px;height:28px;border-radius:7px}
+.logo em{font-style:normal;color:var(--brand)}
+.nav-links{display:flex;gap:18px;align-items:center}
+.nav-links a{color:var(--mid);text-decoration:none;font-size:14px;font-weight:500}
+.nav-links a:hover{color:var(--heading)}
+#theme-toggle{background:var(--surface-2);border:1px solid var(--border);border-radius:8px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px}
+.container{max-width:800px;margin:0 auto;padding:60px 24px 100px}
+h1{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,40px);font-weight:800;color:var(--heading);margin-bottom:8px}
+.subtitulo{color:var(--dim);font-size:14px;margin-bottom:44px}
+.toc{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;margin-bottom:44px}
+.toc h3{font-size:13px;color:var(--heading);margin-bottom:12px;text-transform:uppercase;letter-spacing:.5px}
+.toc ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.toc a{color:var(--mid);text-decoration:none;font-size:14px}
+.toc a:hover{color:var(--brand)}
+section{margin-bottom:42px;scroll-margin-top:80px}
+h2{font-family:'Playfair Display',serif;font-size:22px;font-weight:800;color:var(--heading);margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid var(--border)}
+h3{font-size:16px;font-weight:700;color:var(--heading);margin:18px 0 8px}
+p{color:var(--mid);margin-bottom:14px;font-size:15px}
+ul,ol{color:var(--mid);margin:0 0 14px 22px;font-size:15px}
+li{margin-bottom:6px}
+strong{color:var(--text);font-weight:600}
+.highlight{background:var(--surface);border-left:3px solid var(--brand);border-radius:0 8px 8px 0;padding:16px 20px;margin:16px 0}
+.highlight p{margin:0;color:var(--text);font-size:14px}
+.warning{background:rgba(217,119,6,.10);border-left:3px solid var(--amber);border-radius:0 8px 8px 0;padding:16px 20px;margin:16px 0}
+.warning p{margin:0;color:var(--text);font-size:14px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;background:var(--surface)}
+th{background:var(--surface-2);color:var(--heading);text-align:left;padding:10px 12px;border:1px solid var(--border)}
+td{padding:10px 12px;border:1px solid var(--border);color:var(--mid)}
+footer{border-top:1px solid var(--border);padding:32px 24px;text-align:center;color:var(--dim);font-size:13px}
+footer a{color:var(--brand);text-decoration:none}
+@media(max-width:640px){.container{padding:40px 16px 60px}.nav-links a:not(.keep){display:none}}
+</style>
 </head>
 <body>
-<header class="site-header">
-  <nav class="nav-bar">
-    <a href="index.html" class="brand-link"><img src="icon-192.png" alt="ConstructorIA"><span class="brand-wordmark">Constructor<em>IA</em></span></a>
-    <div class="nav-actions">
-      <a href="index.html" class="btn btn-outline nav-cta">← Inicio</a>
-      <a href="agente-constructor.html" class="btn btn-primary nav-cta">Abrir PWA →</a>
-    </div>
-  </nav>
-</header>
-
-<main class="container" style="padding:120px 24px 80px;max-width:840px;">
-  <span class="eyebrow">Privacidad &amp; Condiciones de Uso · LABStudio.pna</span>
-  <h1 class="display-title" style="font-size:clamp(30px,4vw,44px);">Términos y Arquitectura Cero-Logs</h1>
-  <div class="glass-card" style="padding:32px;display:flex;flex-direction:column;gap:18px;margin-top:24px;color:var(--text-secondary);font-size:15px;">
-    <div>
-      <h3 style="margin-bottom:6px;">1. Privacidad Cero-Logs</h3>
-      <p>ConstructorIA opera bajo arquitectura local-first y cero-logs: tus planos, obras, clientes, hojas diarias, certificados, presupuestos y listas de proveedores se almacenan únicamente en el navegador de tu dispositivo (localStorage). Al realizar consultas IA a través de nuestro proxy seguro, los documentos se procesan en tránsito y nunca se guardan ni se utilizan para entrenar modelos.</p>
-    </div>
-    <div>
-      <h3 style="margin-bottom:6px;">2. Aportes Anónimos (Efecto Waze)</h3>
-      <p>Si el usuario opta explícitamente por presionar "Sumar Anónimamente al Índice Provincial", únicamente se transmiten el nombre genérico del material, la unidad, el precio unitario en ARS y la provincia. Nunca se envía el nombre del cliente, del estudio, del corralón ni datos personales.</p>
-    </div>
-    <div>
-      <h3 style="margin-bottom:6px;">3. Carácter Orientativo Técnico y Económico</h3>
-      <p>Los precios del Índice ConstructorIA, cotizaciones macro (Dólar, UVA, IPC), cómputos de materiales, verificaciones normativas (Blondel / Ley 24.314) y análisis IA son referencias orientativas de apoyo profesional. La responsabilidad técnica de proyecto, cálculo estructural, dirección de obra y cumplimiento de códigos municipales corresponde exclusivamente al profesional matriculado interviniente.</p>
-    </div>
-    <div>
-      <h3 style="margin-bottom:6px;">4. Suscripción, Prueba Gratuita y Pagos</h3>
-      <p>El acceso incluye 5 días de prueba gratuita sin tarjeta mediante ingreso con Google. Los planes pagos (Plan Constructor Pro, Pack Trimestral y Corralón Destacado Provincial) se abonan en pesos argentinos al Dólar Oficial venta del día mediante Mercado Pago, sin débito automático. Contacto y soporte: WhatsApp +54 9 3435 344597 (Paraná, Entre Ríos, Argentina).</p>
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo"><img src="icon.svg" alt="ConstructorIA">Constructor<em>IA</em></a>
+    <div class="nav-links">
+      <a href="index.html">← Inicio</a>
+      <a href="guia-completa.html">Guía Completa</a>
+      <a href="agente-constructor.html" class="keep">Abrir App</a>
+      <button id="theme-toggle" onclick="toggleTheme()" title="Cambiar tema">🌙</button>
     </div>
   </div>
-</main>
+</header>
+
+<div class="container">
+  <h1>Términos de Uso y Política de Privacidad</h1>
+  <p class="subtitulo">Última actualización: diciembre de 2026</p>
+
+  <div class="toc">
+    <h3>Contenido</h3>
+    <ul>
+      <li><a href="#que-es">1. Qué es ConstructorIA</a></li>
+      <li><a href="#como-funciona">2. Cómo funciona técnicamente (cero-logs y precios anónimos)</a></li>
+      <li><a href="#privacidad">3. Privacidad y tratamiento de datos</a></li>
+      <li><a href="#cuenta">4. Tu cuenta</a></li>
+      <li><a href="#cupo">5. Acceso incluido y cupo de uso IA</a></li>
+      <li><a href="#responsabilidad">6. Responsabilidad técnica y de obra</a></li>
+      <li><a href="#planes">7. Planes y pagos</a></li>
+      <li><a href="#uso-aceptable">8. Uso aceptable</a></li>
+      <li><a href="#cambios">9. Cambios a este documento</a></li>
+      <li><a href="#contacto">10. Contacto</a></li>
+    </ul>
+  </div>
+
+  <section id="que-es">
+    <h2>1. Qué es ConstructorIA</h2>
+    <p>ConstructorIA es una aplicación web progresiva (PWA) desarrollada por <strong>LABStudio.pna</strong> (Paraná, Entre Ríos, Argentina) para asistir a arquitectos, ingenieros, maestros mayores de obra y contratistas en lectura de planos con IA, cómputo de materiales y acero, armado de presupuestos por partidas, seguimiento de obras y comparación de precios de corralones.</p>
+    <p>ConstructorIA es una <strong>herramienta de apoyo técnico</strong>; no reemplaza el cálculo estructural, la dirección de obra ni la firma de un profesional matriculado.</p>
+  </section>
+
+  <section id="como-funciona">
+    <h2>2. Cómo funciona técnicamente</h2>
+    <h3>2.1 Análisis de planos e IA sin logs</h3>
+    <p>Cuando subís un plano PDF, una foto de obra o consultás al copiloto técnico, la solicitud viaja cifrada por HTTPS mediante el <strong>proxy privado de ConstructorIA</strong> hacia la API comercial de IA con el guardado de ejecuciones desactivado. Tus planos y consultas no se almacenan en servidores ni entrenan modelos.</p>
+    <h3>2.2 Almacenamiento local y precios colaborativos anónimos</h3>
+    <p>Tus obras, presupuestos, clientes y proveedores viven localmente en tu dispositivo. Si decidís aportar un precio de material al índice colaborativo, únicamente se registra material, precio unitario y provincia — sin datos personales ni del cliente.</p>
+    <div class="highlight">
+      <p><strong>En resumen:</strong> tus planos, presupuestos y clientes quedan en tu dispositivo. LABStudio solo almacena tu email, nombre, plan, fecha de vencimiento y contador de consultas.</p>
+    </div>
+  </section>
+
+  <section id="privacidad">
+    <h2>3. Privacidad y tratamiento de datos</h2>
+    <h3>3.1 Qué datos recolecta LABStudio</h3>
+    <table>
+      <tr><th>Dato</th><th>Para qué</th><th>Dónde se guarda</th></tr>
+      <tr><td>Email y nombre (cuenta Google)</td><td>Identificarte y asociar tu plan</td><td>Base de datos de LABStudio</td></tr>
+      <tr><td>Fecha de alta y último ingreso</td><td>Soporte y control de disponibilidad</td><td>Base de datos de LABStudio</td></tr>
+      <tr><td>Plan, vencimiento y cupo IA</td><td>Habilitar acceso y controlar consultas</td><td>Base de datos de LABStudio</td></tr>
+    </table>
+    <h3>3.2 Qué datos NO recolecta LABStudio</h3>
+    <ul>
+      <li>Planos arquitectónicos, presupuestos privados, márgenes ni listas de clientes</li>
+      <li>Contraseñas de Google ni datos de tarjetas (los pagos se procesan en Mercado Pago)</li>
+      <li>Contenido de tus conversaciones técnicas con la IA</li>
+    </ul>
+    <h3>3.3 Tus derechos</h3>
+    <p>Conforme a la Ley 25.326 de Protección de Datos Personales, podés solicitar en cualquier momento la eliminación de tu cuenta y datos asociados mediante los contactos de la sección 10.</p>
+  </section>
+
+  <section id="cuenta">
+    <h2>4. Tu cuenta</h2>
+    <p>El acceso se realiza mediante «Iniciar sesión con Google». LABStudio nunca accede a tu contraseña. Te recomendamos exportar respaldos JSON periódicos desde la app si cambiás de equipo.</p>
+  </section>
+
+  <section id="cupo">
+    <h2>5. Acceso incluido y cupo de uso IA</h2>
+    <p>La inteligencia artificial está integrada sin que debas crear cuentas ni pegar API keys externas. Cada cuenta cuenta con <strong>5 días de prueba gratuita</strong> y cupos mensuales de uso en los planes activos.</p>
+  </section>
+
+  <section id="responsabilidad">
+    <h2>6. Responsabilidad técnica y de obra</h2>
+    <div class="warning">
+      <p><strong>Importante:</strong> los precios del índice son referencias informativas sujetas a variación de mercado y corralón. Los cómputos, estimaciones de planos y sugerencias de IA deben ser revisados por un profesional matriculado conforme a los reglamentos CIRSOC y códigos de edificación locales antes de presupuestar en firme o ejecutar obra.</p>
+    </div>
+    <p>LABStudio no se responsabiliza por diferencias presupuestarias, sobrecostos de obra ni fallas estructurales derivadas del uso sin verificación técnica profesional.</p>
+  </section>
+
+  <section id="planes">
+    <h2>7. Planes y pagos</h2>
+    <p>ConstructorIA ofrece una <strong>Prueba Gratuita de 5 días corridos</strong> (sin tarjeta), un <strong>Plan Constructor Pro de USD 55/mes</strong>, un <strong>Pack Trimestral de USD 149 cada 3 meses</strong> (USD 49,6/mes) y <strong>Presencia Corralón Destacado Provincial de USD 39/mes</strong>, abonables en pesos argentinos al Dólar Oficial del día vía Mercado Pago.</p>
+    <p>No aplicamos débito automático sorpresa: si no renovás, conservás acceso a tus datos locales exportables.</p>
+  </section>
+
+  <section id="uso-aceptable">
+    <h2>8. Uso aceptable</h2>
+    <ul>
+      <li>No usar la plataforma para fines ilícitos ni carga maliciosa de precios falsos</li>
+      <li>No intentar vulnerar la seguridad ni los límites de uso del servicio</li>
+      <li>No revender ni redistribuir tu acceso sin autorización de LABStudio</li>
+    </ul>
+  </section>
+
+  <section id="cambios">
+    <h2>9. Cambios a este documento</h2>
+    <p>Podemos actualizar estos términos ante nuevas funcionalidades o cambios regulatorios. El uso continuado de ConstructorIA implica la aceptación de la versión actualizada.</p>
+  </section>
+
+  <section id="contacto">
+    <h2>10. Contacto</h2>
+    <ul>
+      <li>Email: <a href="mailto:labstudio.pna@gmail.com" style="color:var(--brand)">labstudio.pna@gmail.com</a></li>
+      <li>WhatsApp: <a href="https://wa.me/5493435344597" style="color:var(--brand)">+54 9 3435 344597</a></li>
+    </ul>
+  </section>
+</div>
+
+<footer>
+  <p>ConstructorIA — Desarrollado por <a href="https://labstudiopna.github.io/" target="_blank" rel="noopener">LABStudio.pna</a> · Paraná, Entre Ríos, Argentina</p>
+</footer>
+
+<script>
+  function applyTheme(t){if(t==='dark')document.documentElement.setAttribute('data-theme','dark');else document.documentElement.removeAttribute('data-theme');const b=document.getElementById('theme-toggle');if(b)b.textContent=t==='dark'?'☀️':'🌙';}
+  function toggleTheme(){const n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';localStorage.setItem('constructoria_guide_theme',n);applyTheme(n);}
+  document.addEventListener('DOMContentLoaded',()=>applyTheme(localStorage.getItem('constructoria_guide_theme')||'light'));
+</script>
+<script src="tracker.js" defer></script>
+<script src="bot-widget.js" defer></script>
 </body>
 </html>
