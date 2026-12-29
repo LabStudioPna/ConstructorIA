@@ -619,6 +619,61 @@
       </div>
     </div>
   </section>
+
+  <!-- CONTACTO DIRECTO (CONSTRUCTORES Y CORRALONES) -->
+  <section class="section section--alt" id="contacto">
+    <style>
+      .con-contact-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:start}
+      .con-direct-list{display:grid;gap:10px;margin-top:20px}
+      .con-direct-card{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--border-subtle,rgba(255,255,255,.12));color:var(--text-primary);text-decoration:none;transition:border-color .2s}
+      .con-direct-card:hover{border-color:#EA580C}
+      .con-direct-card small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted)}
+      .con-form label{display:block;font-size:12.5px;font-weight:600;margin-bottom:5px;color:var(--text-secondary)}
+      .con-form input,.con-form textarea{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--border-subtle,rgba(255,255,255,.14));background:rgba(0,0,0,.22);color:var(--text-primary);font:inherit;font-size:14px;margin-bottom:12px}
+      .con-form textarea{min-height:84px;resize:vertical}
+      @media(max-width:860px){.con-contact-grid{grid-template-columns:1fr}}
+    </style>
+    <div class="container">
+      <div class="con-contact-grid">
+        <div>
+          <span class="eyebrow">Atención directa · Paraná, Entre Ríos</span>
+          <h2 class="section-title" style="margin-top:8px;">Cotizá tu próxima obra o sumá tu corralón al índice</h2>
+          <p class="section-lead" style="margin:12px 0 22px;">
+            Probá ConstructorIA 5 días gratis sin tarjeta. Si representás un estudio de arquitectura, empresa constructora o corralón local, escribinos directo.
+          </p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="agente-constructor.html" class="btn btn-primary">Abrir ConstructorIA gratis →</a>
+            <a href="guia-completa.html" class="btn btn-outline">Ver guía paso a paso</a>
+          </div>
+          <div class="con-direct-list">
+            <a class="con-direct-card" href="https://wa.me/5493435344597?text=Hola%2C%20consulto%20por%20ConstructorIA" target="_blank" rel="noopener">
+              <div><small>WhatsApp directo</small><strong>+54 9 3435 344597</strong></div>
+              <span style="color:#FB923C;font-weight:700;font-size:13px;">Escribir →</span>
+            </a>
+            <a class="con-direct-card" href="mailto:labstudio.pna@gmail.com?subject=Consulta%20ConstructorIA">
+              <div><small>Correo electrónico</small><strong>labstudio.pna@gmail.com</strong></div>
+              <span style="color:#FB923C;font-weight:700;font-size:13px;">Enviar →</span>
+            </a>
+          </div>
+        </div>
+
+        <form class="glass-card con-form" id="conContactForm" action="https://formspree.io/f/mkoldzba" method="POST" style="padding:26px;">
+          <input type="hidden" name="_subject" value="Nueva consulta desde ConstructorIA">
+          <input type="hidden" name="producto" value="ConstructorIA">
+          <h3 style="margin:0 0 4px;">Escribinos tu consulta</h3>
+          <p style="font-size:13.5px;color:var(--text-muted);margin:0 0 16px;">Respondemos consultas técnicas, de estudios y de Corralón Destacado en menos de 24 hs hábiles.</p>
+          <label for="conName">Nombre / Estudio o Corralón</label>
+          <input id="conName" name="name" type="text" required placeholder="Ej: Arq. Sofía Ramírez">
+          <label for="conEmail">Email o WhatsApp</label>
+          <input id="conEmail" name="contact" type="text" required placeholder="nombre@estudio.com.ar">
+          <label for="conMsg">¿En qué podemos ayudarte?</label>
+          <textarea id="conMsg" name="message" required placeholder="Contanos qué tipo de obras presupuestás o si querés destacar tu corralón..."></textarea>
+          <button type="submit" class="btn btn-primary" style="width:100%;" id="conSubmitBtn">Enviar consulta →</button>
+          <div id="conFormStatus" style="margin-top:10px;font-size:13px;min-height:18px;" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">
@@ -652,9 +707,10 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Soporte &amp; Legal</h4>
+        <h4>Contacto &amp; Legal</h4>
         <ul>
           <li><a href="https://wa.me/5493435344597?text=Hola%2C%20consulto%20por%20ConstructorIA" target="_blank" rel="noopener">WhatsApp +54 9 3435 344597</a></li>
+          <li><a href="mailto:labstudio.pna@gmail.com">labstudio.pna@gmail.com</a></li>
           <li><a href="terminos.html">Términos y Privacidad Cero-Logs</a></li>
           <li><a href="#precios">Planes Corralones</a></li>
         </ul>
@@ -666,6 +722,21 @@
     </div>
   </div>
 </footer>
+<script>
+  (function(){
+    const f=document.getElementById('conContactForm'); if(!f)return;
+    const st=document.getElementById('conFormStatus'), btn=document.getElementById('conSubmitBtn');
+    f.addEventListener('submit',async(e)=>{
+      e.preventDefault(); btn.disabled=true; st.textContent='Enviando consulta...';
+      try{
+        const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
+        if(r.ok){st.style.color='#34D399';st.textContent='✓ ¡Recibido! Te respondemos a la brevedad.';f.reset();}
+        else throw new Error();
+      }catch{st.style.color='#FB923C';st.textContent='No pudimos enviar. Escribinos por WhatsApp o a labstudio.pna@gmail.com.';}
+      finally{btn.disabled=false;}
+    });
+  })();
+</script>
 
 <script src="indice-seed.js"></script>
 <script>
