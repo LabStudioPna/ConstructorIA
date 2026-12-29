@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#172235"/>
+      <stop offset="100%" stop-color="#0A0F18"/>
+    </linearGradient>
+    <linearGradient id="copperGrad" x1="22" y1="20" x2="108" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2C68A"/>
+      <stop offset="48%" stop-color="#C87D2F"/>
+      <stop offset="100%" stop-color="#8A5A2B"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bgGrad)"/>
+  <rect x="4" y="4" width="120" height="120" rx="24" stroke="rgba(229,166,98,0.28)" stroke-width="2"/>
+  <!-- Isometric architectural corner & drafting square -->
+  <path d="M64 24L96 42V76L64 94L32 76V42L64 24Z" fill="rgba(200,125,47,0.12)" stroke="url(#copperGrad)" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M64 24V94" stroke="url(#copperGrad)" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M32 42L64 60L96 42" stroke="url(#copperGrad)" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M26 52V98L72 108L26 52Z" fill="url(#copperGrad)" fill-opacity="0.92"/>
+  <path d="M35 72V91L53 95L35 72Z" fill="#0E1522"/>
+</svg>

@@ -1,472 +1,812 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-AR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Presupuesta, analiza planos y calcula costos en segundos. Asistente de IA para constructores argentinos. Sin instalación, tus datos siempre bajo control.">
-<meta name="og:title" content="ConstructorIA — Tu asistente de obra experto en IA">
-<meta name="og:description" content="Presupuesta, analiza planos y predice costos. Para constructores que no quieren perder tiempo en Excel.">
+<title>ConstructorIA — Precios de Construcción Hoy, Planos con IA y Presupuestos PDF en Argentina</title>
+<meta name="description" content="PWA mobile-first con IA para arquitectos, ingenieros, maestros mayores de obra y constructores de Argentina. Índice ConstructorIA de 45 materiales por provincia, Dólar/UVA/CAC, análisis de planos, presupuestador PDF con tu logo, cómputos offline y comparador colaborativo de corralones. Cero API keys y cero-logs.">
+<link rel="canonical" href="https://labstudiopna.github.io/ConstructorIA/">
+
+<!-- PWA & Brand Icons -->
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0A0F18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ConstructorIA">
+
+<!-- Open Graph / Twitter -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="ConstructorIA — Índice de Precios de Obra, Planos IA y Presupuestos PDF">
+<meta property="og:description" content="Consultá el Índice ConstructorIA de 45 materiales por provincia + Costo m² hoy gratis. Analizá planos, compará corralones y enviá presupuestos PDF con tu logo por WhatsApp. Sin API keys y cero-logs.">
 <meta property="og:image" content="https://labstudiopna.github.io/ConstructorIA/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:url" content="https://labstudiopna.github.io/ConstructorIA/">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ConstructorIA — Precios de Construcción Hoy y Presupuestos IA (PWA)">
+<meta name="twitter:description" content="45 materiales por provincia, Dólar/UVA/INDEC, planos IA, cómputos offline valorizados hoy, carpetas de obra y presupuestos PDF con tu logo.">
 <meta name="twitter:image" content="https://labstudiopna.github.io/ConstructorIA/og-image.png">
-<meta name="theme-color" content="#0A101C">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
-<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
-<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="shortcut icon" href="favicon.ico">
-<link rel="manifest" href="site.webmanifest">
-<title>ConstructorIA — Presupuestos con IA</title>
+
+<!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#0A101C;--bg-2:#111A2A;--bg-3:#182338;--bg-soft:#0D1524;
-  --border:#1F2C40;--border-soft:#182233;
-  --text:#EAF0F8;--mid:#93A2B8;--dim:#5C6C82;
-  --brand:#C87D2F;--brand-soft:#E09A4F;--brand-2:#E5A662;--brand-2-soft:#F0C088;
-  --amber:#F59E0B;--red:#F87171;--ok:#10B981;--ok-soft:#34D399;
-  --serif:'Playfair Display',Georgia,serif;
-  --sans:'Inter',system-ui,-apple-system,sans-serif;
-  --mono:'IBM Plex Mono',monospace;
-  --radius:16px;
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="constructor-design.css">
+
+<!-- Schema.org SEO / GEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "ConstructorIA",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web, Android, iOS (PWA)",
+      "inLanguage": "es-AR",
+      "url": "https://labstudiopna.github.io/ConstructorIA/",
+      "image": "https://labstudiopna.github.io/ConstructorIA/og-image.png",
+      "description": "Plataforma SaaS PWA con Inteligencia Artificial para arquitectos, ingenieros civiles, maestros mayores de obra y contratistas de Argentina. Incluye Índice ConstructorIA de precios de 45 materiales por provincia, Dólar/UVA/INDEC/Costo m², análisis de planos y chat de obra IA, presupuestador con comparador colaborativo de corralones y PDF con logo para WhatsApp, carpetas de obra con hojas diarias y certificados de avance, y cómputos offline valorizados al precio de hoy.",
+      "creator": {
+        "@type": "Organization",
+        "name": "LABStudio.pna",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Paraná",
+          "addressRegion": "Entre Ríos",
+          "addressCountry": "AR"
+        }
+      },
+      "offers": [
+        { "@type": "Offer", "name": "Prueba Gratuita 5 días sin tarjeta", "price": "0", "priceCurrency": "USD" },
+        { "@type": "Offer", "name": "Plan Constructor Pro Mensual", "price": "55", "priceCurrency": "USD" },
+        { "@type": "Offer", "name": "Pack Trimestral 3 meses", "price": "149", "priceCurrency": "USD" },
+        { "@type": "Offer", "name": "Presencia Destacada Corralón Provincial", "price": "39", "priceCurrency": "USD" }
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "name": "Índice ConstructorIA — Precios de Materiales de Construcción Argentina",
+      "description": "Precios de referencia mínimos, promedios y máximos de 45 materiales base de la construcción en las 24 provincias de Argentina, combinando datos diarios de mercado y aportes anónimos colaborativos de presupuestos de corralones.",
+      "inLanguage": "es-AR",
+      "spatialCoverage": "Argentina",
+      "creator": { "@type": "Organization", "name": "LABStudio.pna" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Necesito cargar mi propia API key de Anthropic para usar ConstructorIA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. ConstructorIA incluye el motor de Inteligencia Artificial (Claude Haiku 4.5) integrado detrás de nuestro proxy cero-logs. Ingresás en 1 clic con Google y arrancás tus 5 días gratis sin tarjeta ni configuraciones técnicas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo se calcula el Índice ConstructorIA de materiales por provincia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Combina relevamientos diarios automatizados vía API oficial de Mercado Libre Argentina sobre 45 materiales base con filtro estadístico de outliers (IQR), cotizaciones macro oficiales (Dólar/UVA/IPC) y el Efecto Waze colaborativo anónimo de presupuestos de corralón cargados por constructores."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puedo usar ConstructorIA en la obra sin señal y al rayo del sol?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. ConstructorIA es una PWA instalable en Android, iOS y PC con Modo Offline para tus cómputos (hormigón, muros, acero, Blondel, rampas Ley 24.314), carpetas de obra y proveedores, más Modo Obra/Sol de alto contraste para leer con claridad bajo el sol."
+          }
+        }
+      ]
+    }
+  ]
 }
-</style>
-<link rel="stylesheet" href="bento.css">
+</script>
 <script src="tracker.js" defer></script>
 </head>
 <body>
 
-<nav>
-  <a href="#" class="logo">
-    <img src="favicon-192.png" alt="ConstructorIA">
-    <div class="logo-name">Constructor<em>IA</em></div>
-  </a>
-  <ul class="nav-links">
-    <li><a href="#features">Características</a></li>
-    <li><a href="#pricing">Precios</a></li>
-    <li><a href="#faq">Preguntas</a></li>
-    <li><a href="#contacto">Contacto</a></li>
-    <li><a href="guia-completa.html" target="_blank">Guía Completa</a></li>
-  </ul>
-  <a href="agente-constructor.html" class="nav-cta" id="nav-cta-desktop">Ir al agente →</a>
-  <button class="hamburger" id="hamburger" aria-label="Abrir menú" onclick="toggleMobileMenu()">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
+<header class="site-header">
+  <nav class="nav-bar" aria-label="Navegación principal">
+    <a href="#" class="brand-link">
+      <img src="icon-192.png" alt="ConstructorIA">
+      <span class="brand-wordmark">Constructor<em>IA</em></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#precios-hoy">Precios Hoy</a></li>
+      <li><a href="#modulos">6 Módulos</a></li>
+      <li><a href="#privacidad">Privacidad &amp; PWA</a></li>
+      <li><a href="#precios">Planes y Corralones</a></li>
+      <li><a href="#faq">Preguntas</a></li>
+      <li><a href="guia-completa.html">Guía</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Alternar Modo Obra al Sol">
+        <span id="themeIcon">☀️</span>
+        <span id="themeLabel">Modo Sol</span>
+      </button>
+      <a href="agente-constructor.html" class="btn btn-primary nav-cta nav-cta-desktop">Abrir PWA →</a>
+      <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
 
-<div class="mobile-menu" id="mobile-menu">
-  <a href="#features" onclick="closeMobileMenu()">Características</a>
-  <a href="#pricing" onclick="closeMobileMenu()">Precios</a>
-  <a href="#faq" onclick="closeMobileMenu()">Preguntas</a>
-  <a href="#contacto" onclick="closeMobileMenu()">Contacto</a>
-  <a href="guia-completa.html" target="_blank">Guía Completa</a>
-  <a href="agente-constructor.html" class="nav-cta">Ir al agente →</a>
+<div class="mobile-drawer" id="mobileDrawer">
+  <a href="#precios-hoy" class="drawer-link">Índice de Precios Hoy (Gratis)</a>
+  <a href="#modulos" class="drawer-link">6 Módulos Mobile-First</a>
+  <a href="#privacidad" class="drawer-link">Privacidad Cero-Logs &amp; PWA</a>
+  <a href="#precios" class="drawer-link">Planes Constructor &amp; Corralones</a>
+  <a href="#faq" class="drawer-link">Preguntas frecuentes</a>
+  <a href="guia-completa.html" class="drawer-link">Guía Completa</a>
+  <a href="agente-constructor.html" class="btn btn-primary">Abrir ConstructorIA PWA →</a>
 </div>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-glow"></div>
-  <div class="hero-glow-2"></div>
-  <div class="container hero-grid">
-    <div>
-      <span class="pill"><span class="dot"></span>Hecho en Paraná, para la obra argentina</span>
-      <h1>Del plano al <em>presupuesto exacto</em></h1>
-      <p class="lead">Presupuestá, analizá planos y predecí costos en segundos. Sin instalación, sin complicaciones — tus datos siempre bajo control.</p>
-      <div class="hero-cta">
-        <a href="agente-constructor.html" class="btn btn-primary">Presupuestar mi primer plano →</a>
-        <a href="#features" class="btn btn-ghost">Ver características</a>
-      </div>
-      <div class="hero-stats">
-        <div class="hstat"><b>30 seg</b><span>Presupuesto desde el plano</span></div>
-        <div class="hstat"><b>±5%</b><span>Precisión de costo final</span></div>
-        <div class="hstat"><b>24 hs</b><span>Soporte técnico</span></div>
-      </div>
+<main>
+  <!-- FULL-SCREEN EDITORIAL HERO -->
+  <section class="hero-fullscreen">
+    <div class="hero-bg-media" aria-hidden="true">
+      <img src="hero-obra.jpg" alt="Obra moderna de hormigón visto y acero con planos arquitectónicos al atardecer en Argentina" fetchpriority="high">
     </div>
-    <div class="hero-bento">
-      <div class="hb-tile hb-wide" style="grid-row:span 2">
-        <div class="hb-tag">Plano · en vivo</div>
-        <div class="hb-chat-u">"Subí este plano de casa en Paraná"</div>
-        <div class="hb-chat-a">✓ Plano analizado · Área 150 m² · 3 hab, 2 baños, cocina, living</div>
-        <div class="bento-hero-visual" style="margin-top:12px">
-          <div class="bhv-row"><span>Presupuesto estimado</span><b>$45.000–52.000</b></div>
-          <div class="bhv-row"><span>Timeline</span><b>28–35 días</b></div>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="hero-ambient-light" aria-hidden="true"></div>
+
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">LABStudio.pna · Paraná, Entre Ríos · PWA para Obra Argentina</span>
+        <h1 class="display-title">Del plano al <em>presupuesto real</em>, al precio de hoy.</h1>
+        <p class="hero-lead">
+          Índice vivo de 45 materiales por provincia, análisis de planos con IA, cómputos de hormigón y acero valorizados hoy, comparador colaborativo de corralones y presupuestos PDF con tu logo listos para mandar por WhatsApp. Sin API keys, cero-logs y 100% usable offline en obra.
+        </p>
+        <div class="hero-actions">
+          <a href="agente-constructor.html" class="btn btn-copper">Probar 5 días gratis (1 clic Google) →</a>
+          <a href="#precios-hoy" class="btn btn-glass">Ver Precios de Materiales Hoy</a>
+        </div>
+        <div class="hero-trust-strip">
+          <div class="trust-metric">
+            <strong>0 API Keys</strong>
+            <span>IA incluida en el plan</span>
+          </div>
+          <div class="trust-metric">
+            <strong>45 Materiales</strong>
+            <span>Mín / Prom / Máx en 24 provincias</span>
+          </div>
+          <div class="trust-metric">
+            <strong>PWA Offline</strong>
+            <span>Modo Obra/Sol + Cero-Logs</span>
+          </div>
         </div>
       </div>
-      <div class="hb-tile">
-        <div class="hb-big">±5%</div>
-        <div class="hb-lbl">precisión de costo</div>
-      </div>
-      <div class="hb-tile">
-        <div class="hb-big g">30s</div>
-        <div class="hb-lbl">desde el plano</div>
-      </div>
-      <div class="hb-tile hb-wide">
-        <div class="hb-tag">Materiales principales</div>
-        <div class="hb-badges">
-          <span class="hb-badge a">ladrillo</span>
-          <span class="hb-badge a">cemento</span>
-          <span class="hb-badge g">herrería</span>
+
+      <!-- Layered Glass Live Telemetry Stack -->
+      <div class="hero-glass-stack" aria-label="Telemetría en vivo de costos de obra Argentina">
+        <div class="hero-glass-card">
+          <div class="hg-header">
+            <span class="hg-label">Índice ConstructorIA · Costo m² Hoy</span>
+            <span class="hg-chip" id="heroProvChip">Argentina · En vivo</span>
+          </div>
+          <div class="cac-bar" aria-hidden="true">
+            <div class="cac-marker" style="left: 56%;"></div>
+          </div>
+          <div class="hg-kpi-row">
+            <div class="hg-kpi">
+              <small>Vivienda Estándar</small>
+              <b id="heroM2Std">$1.787.400</b>
+            </div>
+            <div class="hg-kpi">
+              <small>Dólar Oficial</small>
+              <b id="heroDolarOf">$1.655</b>
+            </div>
+            <div class="hg-kpi">
+              <small>UVA BCRA</small>
+              <b id="heroUva">$2.262</b>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-glass-card hero-glass-card--offset">
+          <div class="hg-header">
+            <span class="hg-label">Presupuestador + Waze Corralones</span>
+            <span class="hg-chip hg-chip--copper">PDF con tu logo</span>
+          </div>
+          <div class="hg-kpi-row">
+            <div class="hg-kpi">
+              <small>Cemento 50 kg</small>
+              <b id="heroCemento">$14.233</b>
+            </div>
+            <div class="hg-kpi">
+              <small>Hierro Ø10 x12m</small>
+              <b id="heroHierro10">$20.025</b>
+            </div>
+            <div class="hg-kpi">
+              <small>Envío cliente</small>
+              <b style="color:#F2C68A;">WhatsApp</b>
+            </div>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- TRUST STRIP -->
-<section class="trust" style="padding:0">
-  <div class="container trust-grid">
-    <div class="tstat"><b><em>30</em>seg</b><span>Presupuesto desde el plano</span></div>
-    <div class="tstat"><b>±<em>5</em>%</b><span>Precisión de costo final</span></div>
-    <div class="tstat"><b>±<em>3</em>d</b><span>Precisión de timeline</span></div>
-    <div class="tstat"><b><em>10</em></b><span>Herramientas de obra incluidas</span></div>
-  </div>
-</section>
+  <!-- PUBLIC VIRAL SEO MAGNET: ÍNDICE CONSTRUCTORIA (PRECIOS HOY) -->
+  <section class="section ambient-stage" id="precios-hoy">
+    <div class="ambient-orb ambient-orb--copper" style="top:-120px;right:-160px;" aria-hidden="true"></div>
+    <div class="ambient-orb ambient-orb--slate" style="bottom:-140px;left:-140px;" aria-hidden="true"></div>
 
-<!-- FEATURES BENTO -->
-<section id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Imán Público Gratuito · Actualizado Hoy</span>
+        <h2 class="section-title">Índice ConstructorIA: Precios Reales de la Construcción</h2>
+        <p class="section-lead">
+          Consultá gratis las cotizaciones macro de obra y los precios de referencia (Mínimo, Promedio y Máximo) de 45 materiales base filtrados por provincia, sin registrarte.
+        </p>
+      </div>
+
+      <div class="glass-panel index-shell">
+        <!-- Macro Strip -->
+        <div class="macro-strip" id="landingMacroStrip">
+          <div class="macro-tile">
+            <small>Dólar Oficial</small>
+            <strong id="mOficial">—</strong>
+            <span id="mOficialSub">Venta BCRA</span>
+          </div>
+          <div class="macro-tile">
+            <small>Dólar Blue</small>
+            <strong id="mBlue">—</strong>
+            <span>Mercado libre</span>
+          </div>
+          <div class="macro-tile">
+            <small>Dólar MEP</small>
+            <strong id="mMep">—</strong>
+            <span>Bolsa</span>
+          </div>
+          <div class="macro-tile">
+            <small>Índice UVA</small>
+            <strong id="mUva">—</strong>
+            <span id="mUvaFecha">BCRA</span>
+          </div>
+          <div class="macro-tile">
+            <small>Inflación IPC</small>
+            <strong id="mIpc">—</strong>
+            <span id="mIpcMes">INDEC mensual</span>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="index-controls">
+          <input type="search" id="idxSearch" class="index-input" placeholder="Buscar material (ej: cemento, hierro 10, ladrillo, porcelanato, durlock)...">
+          <select id="idxProvincia" class="index-select" aria-label="Seleccionar provincia">
+            <option value="">Promedio Nacional (24 provincias)</option>
+            <option value="Entre Ríos" selected>Entre Ríos</option>
+            <option value="Buenos Aires">Buenos Aires</option>
+            <option value="CABA">CABA</option>
+            <option value="Santa Fe">Santa Fe</option>
+            <option value="Córdoba">Córdoba</option>
+            <option value="Mendoza">Mendoza</option>
+            <option value="Tucumán">Tucumán</option>
+            <option value="Salta">Salta</option>
+            <option value="Jujuy">Jujuy</option>
+            <option value="Corrientes">Corrientes</option>
+            <option value="Misiones">Misiones</option>
+            <option value="Chaco">Chaco</option>
+            <option value="Formosa">Formosa</option>
+            <option value="Santiago del Estero">Santiago del Estero</option>
+            <option value="San Juan">San Juan</option>
+            <option value="San Luis">San Luis</option>
+            <option value="La Pampa">La Pampa</option>
+            <option value="Catamarca">Catamarca</option>
+            <option value="La Rioja">La Rioja</option>
+            <option value="Neuquén">Neuquén</option>
+            <option value="Río Negro">Río Negro</option>
+            <option value="Chubut">Chubut</option>
+            <option value="Santa Cruz">Santa Cruz</option>
+            <option value="Tierra del Fuego">Tierra del Fuego</option>
+          </select>
+          <select id="idxCategoria" class="index-select" aria-label="Filtrar por rubro">
+            <option value="">Todos los rubros (45)</option>
+            <option value="Obra Gruesa">Obra Gruesa</option>
+            <option value="Mampostería">Mampostería</option>
+            <option value="Aceros">Aceros y Estructuras</option>
+            <option value="Techos">Techos y Aislaciones</option>
+            <option value="Seco / Durlock">Seco / Durlock</option>
+            <option value="Instalaciones">Instalaciones</option>
+            <option value="Terminaciones">Terminaciones y Pintura</option>
+          </select>
+          <a href="agente-constructor.html#presupuesto" class="btn btn-primary" style="min-height:44px;padding:0 18px;font-size:13.5px;">Armar Presupuesto →</a>
+        </div>
+
+        <!-- Price Table -->
+        <div class="index-table-wrap">
+          <table class="price-table">
+            <thead>
+              <tr>
+                <th>Material</th>
+                <th>Rubro</th>
+                <th>Unidad</th>
+                <th class="num-col">Mínimo</th>
+                <th class="num-col">Promedio</th>
+                <th class="num-col">Máximo</th>
+                <th class="num-col">vs País</th>
+                <th class="num-col">Acción</th>
+              </tr>
+            </thead>
+            <tbody id="landingIndexBody">
+              <tr><td colspan="8" style="text-align:center;padding:28px;color:var(--text-muted);">Cargando Índice ConstructorIA en vivo...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;font-size:12.5px;color:var(--text-muted);">
+          <span id="idxMetaStatus">Fuentes: API Oficial Mercado Libre AR + Aportes Waze Anónimos de Corralones + BCRA/INDEC.</span>
+          <a href="agente-constructor.html#presupuesto" style="color:var(--accent-bright);font-weight:600;">¿Tenés un presupuesto de corralón? Subilo anónimamente y comparalo con IA →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 MOBILE-FIRST MODULES -->
+  <section class="section section--alt" id="modulos">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">6 Pestañas Limpias · Mobile-First para Obra</span>
+        <h2 class="section-title">Solo lo que usás todos los días en la obra y el estudio</h2>
+        <p class="section-lead">
+          Quitamos el ruido y las pantallas de relleno. Cada módulo resuelve un cuello de botella real y comparte precios al instante con los demás.
+        </p>
+      </div>
+
+      <div class="modules-grid">
+        <article class="glass-card module-card">
+          <div class="module-num">
+            <div class="module-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <span class="module-step">01 / PRECIOS HOY</span>
+          </div>
+          <h3>Índice ConstructorIA &amp; Macro</h3>
+          <p>45 materiales base con Mín/Prom/Máx nacional y provincial, Dólar Oficial/Blue/MEP, UVA, Inflación INDEC, Costo m² y calculadora de actualización de presupuestos.</p>
+          <div class="module-tags">
+            <span class="tag">Mercado Libre API</span>
+            <span class="tag">24 Provincias</span>
+            <span class="tag">Actualizador IPC</span>
+          </div>
+        </article>
+
+        <article class="glass-card module-card">
+          <div class="module-num">
+            <div class="module-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            </div>
+            <span class="module-step">02 / PLANOS &amp; CHAT IA</span>
+          </div>
+          <h3>Planos y Chat de Obra IA</h3>
+          <p>Subí planos en PDF o foto para relevar m², ambientes, rubros y alertas técnicas. Consultá normativa argentina (CIRSOC, AEA 90364, NAG-200) sin cargar API keys.</p>
+          <div class="module-tags">
+            <span class="tag">PDF / Foto</span>
+            <span class="tag">CIRSOC &amp; AEA</span>
+            <span class="tag">Cero-Logs</span>
+          </div>
+        </article>
+
+        <article class="glass-card module-card">
+          <div class="module-num">
+            <div class="module-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <span class="module-step">03 / PRESUPUESTADOR</span>
+          </div>
+          <h3>Presupuesto PDF + Waze Corralones</h3>
+          <p>Armá presupuestos al precio de hoy, exportá PDF profesional con el logo de tu estudio para WhatsApp, y subí presupuestos de corralón para compararlos con IA.</p>
+          <div class="module-tags">
+            <span class="tag">PDF con tu Logo</span>
+            <span class="tag">Efecto Waze</span>
+            <span class="tag">WhatsApp 1 clic</span>
+          </div>
+        </article>
+
+        <article class="glass-card module-card">
+          <div class="module-num">
+            <div class="module-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <span class="module-step">04 / CARPETAS DE OBRA</span>
+          </div>
+          <h3>Proyectos, Hojas Diarias &amp; Certificados</h3>
+          <p>Llevá cada obra ordenada en su carpeta: avance diario, personal, clima y emisión automática de Certificados de Avance en PDF con deducción de anticipo.</p>
+          <div class="module-tags">
+            <span class="tag">Multi-Obra</span>
+            <span class="tag">Hojas Diarias PDF</span>
+            <span class="tag">Certificados</span>
+          </div>
+        </article>
+
+        <article class="glass-card module-card">
+          <div class="module-num">
+            <div class="module-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            </div>
+            <span class="module-step">05 / CÓMPUTOS OFFLINE</span>
+          </div>
+          <h3>Cómputos Valorizados Hoy + Blondel</h3>
+          <p>Hormigón H17/H21, mampostería, revoques, contrapisos, Durlock, pintura y kg de acero (columnas, vigas, losas) valorizados al precio de hoy + verificador de escaleras y rampas.</p>
+          <div class="module-tags">
+            <span class="tag">100% Offline</span>
+            <span class="tag">Acero kg &amp; Barras</span>
+            <span class="tag">Ley 24.314</span>
+          </div>
+        </article>
+
+        <article class="glass-card module-card">
+          <div class="module-num">
+            <div class="module-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            </div>
+            <span class="module-step">06 / MIS PROVEEDORES</span>
+          </div>
+          <h3>Agenda &amp; Comparador de Corralones</h3>
+          <p>Guardá listas de tus corralones habituales, marcá automáticamente el mejor precio por material, analizá conveniencia con IA y pedí cotización por WhatsApp.</p>
+          <div class="module-tags">
+            <span class="tag">Mejor Precio Auto</span>
+            <span class="tag">Pedido WhatsApp</span>
+            <span class="tag">Alimenta Cómputos</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVACY, PWA & ZERO API KEYS STANDARD -->
+  <section class="section" id="privacidad">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Estándar de Calidad LABStudio.pna</span>
+        <h2 class="section-title">Construida con la misma ingeniería que FiscoIA y CampoIA</h2>
+        <p class="section-lead">
+          Herramientas profesionales para trabajo real: rápidas, instalables en cualquier celular y diseñadas para proteger los precios y clientes de tu estudio.
+        </p>
+      </div>
+
+      <div class="standards-grid">
+        <div class="glass-card standard-card">
+          <span class="cat-tag">Cero Fricción</span>
+          <strong>Cero API Keys al usuario</strong>
+          <p>Nunca más te pedimos crear cuentas en Anthropic ni pegar claves. Entrás en 1 clic con Google y toda la IA corre detrás de nuestro proxy seguro.</p>
+        </div>
+        <div class="glass-card standard-card">
+          <span class="cat-tag">Privacidad</span>
+          <strong>Arquitectura Cero-Logs</strong>
+          <p>Tus planos, presupuestos, clientes y obras viven en tu dispositivo. Al aportar precios al Waze colaborativo, solo viajan material, precio y provincia — cero datos personales.</p>
+        </div>
+        <div class="glass-card standard-card">
+          <span class="cat-tag">En la Obra</span>
+          <strong>PWA Offline + Modo Sol</strong>
+          <p>Instalala en Android, iPhone o PC sin pasar por tiendas. Calculá cómputos sin señal en obra y activá el Modo Sol de alto contraste al aire libre.</p>
+        </div>
+        <div class="glass-card standard-card">
+          <span class="cat-tag">Confiabilidad</span>
+          <strong>Robot QA Diario 24/7</strong>
+          <p>Todos los días a las 08:30 ARG un robot verifica automáticamente precios, webhooks, proxy IA y checkout, más soporte web IA 24/7 y WhatsApp humano.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+        <button type="button" class="btn btn-outline" id="landingInstallPwaBtn">📲 Instalar ConstructorIA como App (PWA)</button>
+        <a href="agente-constructor.html" class="btn btn-primary">Abrir Escritorio de Obra →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING (DUAL MONETIZATION: CONSTRUCTORS + CORRALONES) -->
+  <section class="section section--alt ambient-stage" id="precios">
+    <div class="ambient-orb ambient-orb--copper" style="bottom:-140px;right:-120px;" aria-hidden="true"></div>
+
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">Sin Débito Automático · Pesos ARS al Dólar Oficial</span>
+        <h2 class="section-title">Planes para Constructores y Corralones Locales</h2>
+        <p class="section-lead">
+          Arrancás con 5 días gratis sin tarjeta. Si te sirve para presupuestar más rápido y cerrar más obras, activás tu plan en pesos vía Mercado Pago.
+        </p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Plan 1: Constructor Pro -->
+        <article class="glass-card price-card price-card--featured">
+          <span class="price-badge">Más elegido · Arquitectos &amp; Contratistas</span>
+          <h3>Plan Constructor Pro</h3>
+          <div class="price-amount">USD 55<small>/mes</small></div>
+          <div class="price-ars" id="arsPro">≈ ARS $91.000/mes (Dólar Oficial hoy)</div>
+          <ul class="price-list">
+            <li><strong>5 días gratis sin tarjeta</strong> con Login Google 1 clic</li>
+            <li>IA incluida (Claude Haiku 4.5 · 1.000 consultas/mes)</li>
+            <li>Análisis de planos PDF/JPG + Chat de Obra CIRSOC/AEA</li>
+            <li>Presupuestador PDF con logo de tu estudio para WhatsApp</li>
+            <li>Efecto Waze comparador de presupuestos de corralón</li>
+            <li>Carpetas multi-obra, Hojas Diarias y Certificados PDF</li>
+            <li>Cómputos offline + Verificador Blondel &amp; Ley 24.314</li>
+          </ul>
+          <a href="agente-constructor.html" class="btn btn-copper" style="width:100%;">Empezar 5 días gratis →</a>
+        </article>
+
+        <!-- Plan 2: Pack Trimestral -->
+        <article class="glass-card price-card">
+          <span class="price-badge">Ahorrás USD 16 · Estudios</span>
+          <h3>Pack Trimestral (3 meses)</h3>
+          <div class="price-amount">USD 149<small>/3 meses</small></div>
+          <div class="price-ars" id="arsTrim">≈ ARS $246.600 total (equiv. USD 49,6/mes)</div>
+          <ul class="price-list">
+            <li>Todo lo del Plan Constructor Pro por 90 días corridos</li>
+            <li>Congelás tu tarifa en pesos al dólar oficial de hoy</li>
+            <li>3.000 consultas IA acumuladas para temporada de obra</li>
+            <li>Onboarding 1 a 1 para configurar tu catálogo y logo PDF</li>
+            <li>Soporte prioritario por WhatsApp desde Paraná, ER</li>
+            <li>Sin renovación automática ni sorpresas en tu tarjeta</li>
+          </ul>
+          <a href="agente-constructor.html?checkout=trimestral" class="btn btn-primary" style="width:100%;">Activar Pack Trimestral →</a>
+        </article>
+
+        <!-- Plan 3: Corralón Destacado (B2B) -->
+        <article class="glass-card price-card">
+          <span class="price-badge">Para Corralones &amp; Proveedores</span>
+          <h3>Corralón Destacado Provincial</h3>
+          <div class="price-amount">USD 39<small>/mes</small></div>
+          <div class="price-ars" id="arsCorralon">≈ ARS $64.500/mes (Dólar Oficial hoy)</div>
+          <ul class="price-list">
+            <li>Presencia destacada en el <strong>Índice ConstructorIA</strong> de tu provincia</li>
+            <li>Botón directo a tu WhatsApp de ventas para pedidos de obra</li>
+            <li>Etiqueta de "Corralón Verificado" frente a arquitectos y contratistas</li>
+            <li>Actualización de lista de precios semanal o mensual</li>
+            <li>Sin comisiones por venta: el cliente te compra directo</li>
+            <li>Ideal para corralones, pinturerías, hierros y sanitarios</li>
+          </ul>
+          <a href="https://wa.me/5493435344597?text=Hola!%20Tengo%20un%20corral%C3%B3n%20y%20quiero%20sumarme%20como%20Corral%C3%B3n%20Destacado%20en%20ConstructorIA" target="_blank" rel="noopener" class="btn btn-outline" style="width:100%;">Destacar mi Corralón por WhatsApp →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">Preguntas Frecuentes</span>
+        <h2 class="section-title">Respuestas claras antes de entrar a obra</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>¿Necesito generar una API key de Anthropic para usar ConstructorIA?</summary>
+          <p>No. A diferencia de herramientas viejas, en ConstructorIA v3.0 la Inteligencia Artificial (Claude Haiku 4.5) ya viene incluida detrás de nuestro proxy seguro cero-logs. Ingresás con tu cuenta de Google en un clic y empezás a trabajar.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿De dónde salen los precios del Índice ConstructorIA?</summary>
+          <p>Se construyen combinando consultas diarias vía API oficial de Mercado Libre Argentina sobre 45 materiales base (filtrando outliers con rango intercuartílico IQR), indicadores macro oficiales (Dólar Oficial/Blue/MEP, UVA BCRA e Inflación INDEC) y los aportes anónimos del Efecto Waze cuando los usuarios comparan presupuestos de corralones reales en su provincia.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Al subir un presupuesto de mi corralón se comparten los datos de mi cliente o mi obra?</summary>
+          <p>Jamás. Tu presupuesto se analiza en arquitectura cero-logs. Si elegís colaborar con el índice provincial, solo se envía el trío anónimo (material, precio unitario en ARS y provincia) — nunca el nombre de tu obra, tu cliente, ni tus márgenes.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Funciona sin internet en la obra?</summary>
+          <p>Sí. ConstructorIA es una PWA instalable. Los cómputos de hormigón, muros, revoques, contrapisos, yeso, acero en kg/barras, verificador de escaleras Blondel, rampas Ley 24.314, carpetas de obra, proveedores y presupuestos PDF funcionan 100% offline. Solo necesitás señal para consultar la IA o actualizar cotizaciones del día.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Cómo funciona el cobro en pesos y qué pasa si no renuevo?</summary>
+          <p>Al terminar tus 5 días gratis sin tarjeta, podés activar el mes o el pack trimestral pagando en pesos argentinos al Dólar Oficial venta del día mediante Mercado Pago. No guardamos tu tarjeta ni hay débito automático: si un mes no renovás, tus datos locales siguen siendo tuyos.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
   <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">Características</span>
-      <h2>Diez herramientas, un problema cada una</h2>
-      <p>Del plano al presupuesto, sin pasar por Excel.</p>
-    </div>
-
-    <div class="bento-grid">
-      <div class="bento b-2x2">
-        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
-        <h3>Análisis de planos</h3>
-        <p>Subí PDF o JPG. Extrae dimensiones, ambientes y materiales, y genera presupuesto automático en 30 segundos.</p>
-        <div class="bento-hero-visual">
-          <div class="bhv-row"><span>Área detectada</span><b>150 m²</b></div>
-          <div class="bhv-row"><span>Ambientes</span><b>3 hab · 2 baños</b></div>
-        </div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a href="#" class="brand-link" style="margin-bottom:12px;">
+          <img src="icon-192.png" alt="ConstructorIA">
+          <span class="brand-wordmark">Constructor<em>IA</em></span>
+        </a>
+        <p style="font-size:14px;color:var(--text-secondary);max-width:340px;line-height:1.6;">
+          Ecosistema SaaS PWA desarrollado por <strong>LABStudio.pna</strong> (Paraná, Entre Ríos, Argentina). Estándar de calidad FiscoIA &amp; CampoIA aplicado a la construcción argentina.
+        </p>
       </div>
-      <div class="bento b-2x1">
-        <span class="badge-new">Nuevo</span>
-        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18M7 6h1v4"/></svg></div>
-        <h3>Cómputos y acero</h3>
-        <p>Hormigón, muros, revoques, contrapisos, yeso y armaduras: cantidades exactas de materiales y kg de hierro a comprar, con costo según tus precios.</p>
-      </div>
-      <div class="bento b-2x1">
-        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
-        <h3>Predicciones</h3>
-        <p>Costo final ±5%, timeline ±3 días. Aprende de tus proyectos anteriores y se mejora cada mes.</p>
-      </div>
-      <div class="bento b-1x1">
-        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
-        <h3>Chat de obra</h3>
-        <p>Presupuestos, materiales y normativa, todo en un chat.</p>
-      </div>
-      <div class="bento b-1x1">
-        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></div>
-        <h3>Hojas diarias de obra</h3>
-        <p>Avance, personal, clima y novedades, exportable en PDF.</p>
-      </div>
-      <div class="bento b-1x1">
-        <span class="badge-new">Nuevo</span>
-        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg></div>
-        <h3>Verificador de escaleras y rampas</h3>
-        <p>Fórmula de Blondel al instante y verificación de rampas contra la Ley 24.314.</p>
-      </div>
-      <div class="bento b-1x1">
-        <span class="badge-new">Nuevo</span>
-        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-        <h3>Precios por provincia</h3>
-        <p>Promedio de materiales relevado en corralones del país, con el desvío de tu zona.</p>
-      </div>
-      <div class="bento b-1x1">
-        <span class="badge-new">Nuevo</span>
-        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>
-        <h3>Renders IA</h3>
-        <p>Visualizaciones arquitectónicas generadas por IA a partir de un prompt o plano.</p>
-      </div>
-    </div>
-
-    <div class="included">
-      <div class="included-head">
-        <h4>También incluido</h4>
-        <span>Sin cargo extra</span>
-      </div>
-      <div class="included-grid">
-        <div class="inc-item"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg></span><b>Proveedores</b> — comparación de precios por material con análisis de conveniencia IA</div>
-        <div class="inc-item"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg></span><b>Certificados de avance</b> — del avance diario al certificado en PDF, listo para firmar</div>
-        <div class="inc-item"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg></span><b>Memoria descriptiva con IA</b> — borrador formal completo para el municipio</div>
-        <div class="inc-item"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg></span><b>Precios de referencia diarios</b> — dólar, UVA e inflación (BCRA/INDEC) sin buscar en otro lado</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- STEPS -->
-<section style="background:var(--bg-soft);border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft)">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">Cómo funciona</span>
-      <h2>Tres pasos hasta tu presupuesto</h2>
-    </div>
-    <div class="steps-wrap">
-      <div class="step">
-        <div class="stepn">1</div>
-        <div>
-          <div class="stept">Ingresá con Google</div>
-          <div class="stepd">Un click. Sin crear usuario, sin contraseñas.</div>
-          <span class="stag">5 segundos</span>
-        </div>
-      </div>
-      <div class="step">
-        <div class="stepn">2</div>
-        <div>
-          <div class="stept">Cargá tu API key</div>
-          <div class="stepd">La generás gratis en console.anthropic.com. Nadie más la ve.</div>
-          <span class="stag">1 minuto</span>
-        </div>
-      </div>
-      <div class="step">
-        <div class="stepn">3</div>
-        <div>
-          <div class="stept">Subí plano o PDF</div>
-          <div class="stepd">El agente analiza y genera presupuesto automático.</div>
-          <span class="stag">Segundos</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PRICING -->
-<section id="pricing">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">Precios</span>
-      <h2>Planes simples</h2>
-      <p>El producto es el mismo en todos los planes. Lo que cambia es el acompañamiento.</p>
-    </div>
-    <div class="pgrid">
-      <div class="plan">
-        <h3>Prueba gratis</h3>
-        <div class="price">5 días</div>
-        <div class="period">Acceso completo para probar todo, sin tarjeta</div>
+      <div class="footer-col">
+        <h4>Producto</h4>
         <ul>
-          <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg></span>Análisis de planos PDF</li>
-          <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg></span>Chat de obra IA</li>
-          <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg></span>Presupuestos automáticos con PDF</li>
-          <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg></span>Hojas diarias de obra</li>
-          <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg></span>Predicciones de costo y plazo</li>
-          <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg></span>Pagás solo tu API (~$0.01 por análisis)</li>
+          <li><a href="agente-constructor.html">Abrir PWA ConstructorIA</a></li>
+          <li><a href="#precios-hoy">Índice de Precios Hoy</a></li>
+          <li><a href="agente-constructor.html#computos">Cómputos Offline + Acero</a></li>
+          <li><a href="guia-completa.html">Guía Completa</a></li>
         </ul>
-        <a href="agente-constructor.html" class="btn btn-ghost" style="justify-content:center">Probar 5 días</a>
       </div>
-      <div class="plan feat">
-        <span class="plan-badge">Recomendado</span>
-        <h3>Constructor</h3>
-        <div class="price">USD 80<small>/mes</small></div>
-        <div class="period">Para el que lo usa todos los días en obra</div>
+      <div class="footer-col">
+        <h4>Ecosistema LABStudio</h4>
         <ul>
-          <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg></span>Todo de la prueba gratis, sin límite de tiempo</li>
-          <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg></span>Onboarding 1 a 1</li>
-          <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg></span>Soporte por WhatsApp 24 hs</li>
-          <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg></span>Alertas de vencimientos</li>
-          <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg></span>Histórico de 12 meses</li>
-          <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg></span>Prioridad para features nuevas</li>
+          <li><a href="https://labstudiopna.github.io/FiscoIA/" target="_blank" rel="noopener">FiscoIA Argentina</a></li>
+          <li><a href="https://labstudiopna.github.io/FiscoIA-ES/" target="_blank" rel="noopener">FiscoIA España</a></li>
+          <li><a href="https://labstudiopna.github.io/CampoIA/" target="_blank" rel="noopener">CampoIA Agro</a></li>
+          <li><a href="llms.txt">Documentación IA (llms.txt)</a></li>
         </ul>
-        <a href="#contacto" class="btn btn-primary" style="justify-content:center">Contratar →</a>
+      </div>
+      <div class="footer-col">
+        <h4>Soporte &amp; Legal</h4>
+        <ul>
+          <li><a href="https://wa.me/5493435344597?text=Hola%2C%20consulto%20por%20ConstructorIA" target="_blank" rel="noopener">WhatsApp +54 9 3435 344597</a></li>
+          <li><a href="terminos.html">Términos y Privacidad Cero-Logs</a></li>
+          <li><a href="#precios">Planes Corralones</a></li>
+        </ul>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section id="faq" style="background:var(--bg-soft);border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft)">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">Preguntas frecuentes</span>
-      <h2>Lo que todos preguntan</h2>
-    </div>
-    <div class="faq-wrap">
-      <div class="faqitem">
-        <div class="faqq" onclick="toggleFaq(this)">¿Qué es una API key y cuánto cuesta?<span class="faqico">+</span></div>
-        <div class="faqa">Es una clave personal para usar la IA de Anthropic. Creás cuenta gratis en console.anthropic.com, cargás crédito y generás tu key. Con USD 5 hacés varios cientos de análisis (USD 0.01–0.02 por análisis típico).</div>
-      </div>
-      <div class="faqitem">
-        <div class="faqq" onclick="toggleFaq(this)">¿Mis planos y datos son privados?<span class="faqico">+</span></div>
-        <div class="faqa">Sí. Tu API key, tus planos y tus proyectos no pasan por ningún servidor nuestro: van directo de tu navegador a Anthropic, y al cerrar la pestaña se borra todo salvo lo que vos decidís guardar. Lo único que sale a un servidor propio son las consultas de cotizaciones y precios de referencia, que son datos públicos de mercado sin nada tuyo asociado.</div>
-      </div>
-      <div class="faqitem">
-        <div class="faqq" onclick="toggleFaq(this)">¿Puedo presupuestar con los precios por provincia?<span class="faqico">+</span></div>
-        <div class="faqa">No, y es a propósito. Ese número es un promedio de mercado para saber si te están cobrando caro. Entre la provincia más barata y la más cara hay más del 50% de diferencia, así que el promedio nacional no es el precio de nadie. Para presupuestar en firme cargás los precios de tus proveedores en la pestaña Proveedores.</div>
-      </div>
-      <div class="faqitem">
-        <div class="faqq" onclick="toggleFaq(this)">¿Qué son los Renders IA?<span class="faqico">+</span></div>
-        <div class="faqa">Es una herramienta para generar visualizaciones arquitectónicas a partir de un texto o un plano. Describís el espacio ("living moderno, piso de madera, ventanal al jardín") y obtenés una imagen de referencia en segundos. Necesita una cuenta en la app — el render consume un crédito.</div>
-      </div>
-      <div class="faqitem">
-        <div class="faqq" onclick="toggleFaq(this)">¿Reemplaza al arquitecto o ingeniero?<span class="faqico">+</span></div>
-        <div class="faqa">No. Es una herramienta de apoyo. Acelera presupuestos, análisis y búsqueda de información. La responsabilidad profesional siempre es de quien firma.</div>
-      </div>
-      <div class="faqitem">
-        <div class="faqq" onclick="toggleFaq(this)">¿Las predicciones son exactas?<span class="faqico">+</span></div>
-        <div class="faqa">Apuntan a ±5% en costo y ±3 días en timeline. Mejoran conforme más proyectos analizás. Después de 10–15 proyectos cargados, la precisión sube significativamente.</div>
-      </div>
-      <div class="faqitem">
-        <div class="faqq" onclick="toggleFaq(this)">¿Funciona en el celular?<span class="faqico">+</span></div>
-        <div class="faqa">Sí, completamente responsive. Funciona perfecto en smartphone y tablet sin instalar ninguna app.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA FINAL -->
-<section id="contacto">
-  <div class="container">
-    <div class="cta-final">
-      <h2>Probalo ahora</h2>
-      <p>Sin registro complicado, sin tarjeta. Solo tu API key y listo.</p>
-      <div class="hero-cta">
-        <a href="agente-constructor.html" class="btn btn-primary">Abrir ConstructorIA →</a>
-        <a href="guia-completa.html" target="_blank" class="btn btn-ghost">Leer la guía completa</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACTO -->
-<section style="padding-top:0">
-  <div class="container contact-wrap">
-    <div class="section-head" style="text-align:left;margin-bottom:0">
-      <span class="eyebrow">Contacto</span>
-      <h2>¿Dudas? Escribinos</h2>
-    </div>
-    <form class="cform" id="contactForm" action="https://formspree.io/f/xvzjeqaj" method="POST">
-      <div class="cfield">
-        <label for="cf-nombre">Nombre</label>
-        <input type="text" id="cf-nombre" name="nombre" placeholder="Tu nombre" required>
-      </div>
-      <div class="cfield">
-        <label for="cf-email">Email</label>
-        <input type="email" id="cf-email" name="email" placeholder="tu@email.com" required>
-      </div>
-      <div class="cfield">
-        <label for="cf-whatsapp">WhatsApp (opcional)</label>
-        <input type="tel" id="cf-whatsapp" name="whatsapp" placeholder="+54 9 ...">
-      </div>
-      <div class="cfield">
-        <label for="cf-mensaje">Tu consulta</label>
-        <textarea id="cf-mensaje" name="mensaje" rows="4" placeholder="Contanos qué necesitás" required></textarea>
-      </div>
-      <button type="submit" class="cform-submit" id="cform-submit">Enviar mensaje</button>
-      <div class="cform-status" id="cform-status" role="status" aria-live="polite"></div>
-      <p style="font-size:12.5px;color:var(--dim);text-align:center">O escribinos directo por <a href="https://wa.me/5493435344597?text=Hola,%20quiero%20info%20sobre%20ConstructorIA" style="color:var(--brand-soft);font-weight:600">WhatsApp</a></p>
-    </form>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer class="site">
-  <div class="container">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <div class="logo-name">Constructor<em>IA</em></div>
-        <p>Presupuesta, analiza planos y predice costos de obra con IA. Tus datos siempre bajo tu control — hecho por LABStudio.pna.</p>
-      </div>
-      <div class="foot-links">
-        <b>Producto</b>
-        <a href="#features">Características</a>
-        <a href="#pricing">Precios</a>
-        <a href="guia-completa.html">Guía Completa</a>
-      </div>
-      <div class="foot-links">
-        <b>Soporte</b>
-        <a href="https://wa.me/5493435344597?text=Hola,%20quiero%20info%20sobre%20ConstructorIA">WhatsApp</a>
-        <a href="#faq">FAQ</a>
-        <a href="terminos.html">Términos y Privacidad</a>
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <span>© 2026 ConstructorIA · Todos los derechos reservados</span>
-      <span>Desarrollado por <a href="https://labstudiopna.github.io" target="_blank">LABStudio.pna</a> · Paraná, Entre Ríos, Argentina</span>
+    <div class="footer-bottom">
+      <span>© 2026 ConstructorIA · LABStudio.pna — Paraná, Entre Ríos, Argentina.</span>
+      <span>Precios de referencia informativos · Arquitectura Cero-Logs</span>
     </div>
   </div>
 </footer>
 
+<script src="indice-seed.js"></script>
 <script>
-function toggleMobileMenu(){
-  document.getElementById('hamburger').classList.toggle('active');
-  document.getElementById('mobile-menu').classList.toggle('active');
-}
-function closeMobileMenu(){
-  document.getElementById('hamburger').classList.remove('active');
-  document.getElementById('mobile-menu').classList.remove('active');
-}
-document.querySelector('.logo').addEventListener('click', closeMobileMenu);
+(function () {
+  'use strict';
 
-function toggleFaq(el){
-  const item=el.parentElement;
-  const isOpen=item.classList.contains('open');
-  document.querySelectorAll('.faqitem').forEach(i=>i.classList.remove('open'));
-  if(!isOpen)item.classList.add('open');
-}
+  // Theme toggle (Modo Obra / Sol)
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('themeToggle');
+  const themeIcon = document.getElementById('themeIcon');
+  const themeLabel = document.getElementById('themeLabel');
 
-(function(){
-  const isTouch = window.matchMedia('(hover: none)').matches;
-  const cards = document.querySelectorAll('.bento, .hb-tile');
-  cards.forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-      if (isTouch) return;
-      const rx = (((e.clientY - r.top) / r.height) - 0.5) * -4;
-      const ry = (((e.clientX - r.left) / r.width) - 0.5) * 4;
-      card.style.transform = `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-2px)`;
-    });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = 'perspective(700px) rotateX(0) rotateY(0) translateY(0)';
-    });
-  });
-})();
-
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; }
-  });
-}, { threshold: 0.1 });
-document.querySelectorAll('.bento, .step, .plan, .hb-tile').forEach(el => {
-  el.style.opacity = '0'; el.style.transform = 'translateY(16px)';
-  el.style.transition = 'opacity .5s ease, transform .5s ease';
-  obs.observe(el);
-});
-
-const contactForm = document.getElementById('contactForm');
-if (contactForm) {
-  contactForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const btn = document.getElementById('cform-submit');
-    const status = document.getElementById('cform-status');
-    btn.disabled = true;
-    btn.textContent = 'Enviando...';
-    status.className = 'cform-status show';
-    status.textContent = '';
-    try {
-      const res = await fetch(contactForm.action, { method: 'POST', body: new FormData(contactForm), headers: { 'Accept': 'application/json' } });
-      if (res.ok) {
-        status.className = 'cform-status show ok';
-        status.textContent = '¡Mensaje enviado! Te respondemos dentro de las 24 hs.';
-        contactForm.reset();
-      } else { throw new Error('error'); }
-    } catch (err) {
-      status.className = 'cform-status show err';
-      status.textContent = 'No pudimos enviar el mensaje. Escribinos por WhatsApp.';
-    } finally {
-      btn.disabled = false;
-      btn.textContent = 'Enviar mensaje';
+  function applyTheme(t) {
+    if (t === 'sun') {
+      root.setAttribute('data-theme', 'sun');
+      themeIcon.textContent = '🌙';
+      themeLabel.textContent = 'Modo Obra Oscuro';
+    } else {
+      root.removeAttribute('data-theme');
+      themeIcon.textContent = '☀️';
+      themeLabel.textContent = 'Modo Sol';
     }
+    localStorage.setItem('constructoria_theme', t);
+  }
+  applyTheme(localStorage.getItem('constructoria_theme') || 'dark');
+  themeBtn.addEventListener('click', () => {
+    applyTheme(root.getAttribute('data-theme') === 'sun' ? 'dark' : 'sun');
   });
-}
+
+  // Mobile drawer
+  const ham = document.getElementById('hamburgerBtn');
+  const drawer = document.getElementById('mobileDrawer');
+  ham.addEventListener('click', () => {
+    const open = drawer.classList.toggle('open');
+    ham.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => drawer.classList.remove('open')));
+
+  const fmtARS = (n) => '$' + Math.round(Number(n || 0)).toLocaleString('es-AR');
+  const SEED = window.CONSTRUCTORIA_SEED;
+
+  const tbody = document.getElementById('landingIndexBody');
+  const selProv = document.getElementById('idxProvincia');
+  const selCat = document.getElementById('idxCategoria');
+  const inpSearch = document.getElementById('idxSearch');
+
+  let currentMacro = SEED.MACRO_DEFAULT;
+  let allMaterials = SEED.buildIndex(selProv.value, currentMacro.dolar.oficial.venta).materiales;
+
+  function paintMacro(d) {
+    if (!d || !d.dolar) return;
+    currentMacro = d;
+    const ofVenta = Number(d.dolar?.oficial?.venta || 1655);
+    document.getElementById('mOficial').textContent = fmtARS(ofVenta);
+    document.getElementById('mOficialSub').textContent = 'Compra ' + fmtARS(d.dolar?.oficial?.compra);
+    document.getElementById('mBlue').textContent = fmtARS(d.dolar?.blue?.venta);
+    document.getElementById('mMep').textContent = fmtARS(d.dolar?.mep?.venta);
+    document.getElementById('mUva').textContent = '$' + Number(d.uva?.valor || 0).toLocaleString('es-AR');
+    document.getElementById('mUvaFecha').textContent = d.uva?.fecha || 'BCRA';
+    const infl = d.inflacion_mensual || [];
+    const last = infl[infl.length - 1];
+    if (last) {
+      document.getElementById('mIpc').textContent = last.valor + '%';
+      document.getElementById('mIpcMes').textContent = 'IPC ' + last.fecha.slice(0, 7);
+    }
+    document.getElementById('heroDolarOf').textContent = fmtARS(ofVenta);
+    if (d.uva?.valor) document.getElementById('heroUva').textContent = fmtARS(d.uva.valor);
+    const r100 = v => Math.round(v / 100) * 100;
+    document.getElementById('arsPro').textContent = `≈ ARS ${fmtARS(r100(55 * ofVenta))}/mes (Dólar Oficial hoy)`;
+    document.getElementById('arsTrim').textContent = `≈ ARS ${fmtARS(r100(149 * ofVenta))} total (equiv. USD 49,6/mes)`;
+    document.getElementById('arsCorralon').textContent = `≈ ARS ${fmtARS(r100(39 * ofVenta))}/mes (Dólar Oficial hoy)`;
+  }
+
+  function paintIndexData(d, prov) {
+    allMaterials = d.materiales;
+    renderTable();
+    if (d.costo_m2?.estandar) {
+      document.getElementById('heroM2Std').textContent = fmtARS(d.costo_m2.estandar);
+      document.getElementById('heroProvChip').textContent = (prov || 'Argentina') + ' · En vivo';
+    }
+    const cem = d.materiales.find(x => x.id === 'cemento-50');
+    const h10 = d.materiales.find(x => x.id === 'hierro-10');
+    if (cem) document.getElementById('heroCemento').textContent = fmtARS(cem.promedio);
+    if (h10) document.getElementById('heroHierro10').textContent = fmtARS(h10.promedio);
+    document.getElementById('idxMetaStatus').textContent =
+      `Índice ConstructorIA (${d.provincia}) · ${d.materiales.length} materiales · Costo m² Estándar: ${fmtARS(d.costo_m2?.estandar)}.`;
+  }
+
+  function renderTable() {
+    const q = (inpSearch.value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const cat = selCat.value;
+    const filtered = allMaterials.filter(m => {
+      if (cat && m.categoria !== cat) return false;
+      if (q) {
+        const hay = (m.material + ' ' + m.categoria + ' ' + m.unidad).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (!filtered.length) {
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--text-muted);">Sin materiales que coincidan con tu búsqueda.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = filtered.map(m => {
+      const dev = Number(m.desvio_provincial_pct || 0);
+      const devStr = dev === 0 ? 'Base' : (dev > 0 ? '+' + dev + '%' : dev + '%');
+      const devColor = dev > 5 ? 'var(--warn)' : (dev < 0 ? 'var(--ok)' : 'var(--text-muted)');
+      return `<tr>
+        <td><strong>${m.material}</strong></td>
+        <td><span class="cat-tag">${m.categoria}</span></td>
+        <td style="color:var(--text-muted);">${m.unidad}</td>
+        <td class="num-col" style="color:var(--ok);">${fmtARS(m.minimo)}</td>
+        <td class="num-col"><strong>${fmtARS(m.promedio)}</strong></td>
+        <td class="num-col" style="color:var(--text-secondary);">${fmtARS(m.maximo)}</td>
+        <td class="num-col" style="color:${devColor};font-weight:600;">${devStr}</td>
+        <td class="num-col"><a href="agente-constructor.html?add=${encodeURIComponent(m.id)}#presupuesto" style="color:var(--accent-bright);font-weight:700;font-size:12.5px;white-space:nowrap;">+ Sumar</a></td>
+      </tr>`;
+    }).join('');
+  }
+
+  async function loadMacro() {
+    paintMacro(currentMacro);
+    try {
+      const res = await fetch('https://vps-6064485-x.dattaweb.com/webhook/constructoria-precios');
+      const d = await res.json();
+      if (d && d.ok) paintMacro(d);
+    } catch (_) {}
+  }
+
+  async function loadIndice() {
+    const prov = selProv.value;
+    // Instant local 45-material provincial update (zero latency & 100% offline-resilient)
+    paintIndexData(SEED.buildIndex(prov, currentMacro.dolar?.oficial?.venta), prov);
+    const url = 'https://vps-6064485-x.dattaweb.com/webhook/constructoria-indice' + (prov ? '?provincia=' + encodeURIComponent(prov) : '');
+    try {
+      const res = await fetch(url);
+      const d = await res.json();
+      if (d && d.ok && Array.isArray(d.materiales)) paintIndexData(d, prov);
+    } catch (_) {}
+  }
+
+  selProv.addEventListener('change', loadIndice);
+  selCat.addEventListener('change', renderTable);
+  inpSearch.addEventListener('input', renderTable);
+
+  loadMacro();
+  loadIndice();
+})();
 </script>
+<script src="bot-widget.js" defer></script>
 </body>
 </html>

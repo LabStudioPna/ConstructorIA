@@ -1,0 +1,25 @@
+# ConstructorIA — Índice de Precios de Obra, Planos y Presupuestos con IA (Argentina)
+
+> ConstructorIA (https://labstudiopna.github.io/ConstructorIA/) es una plataforma SaaS PWA desarrollada por LABStudio.pna (Paraná, Entre Ríos, Argentina) para arquitectos, ingenieros civiles, maestros mayores de obra, contratistas y corralones de Argentina.
+
+## Qué hace ConstructorIA (6 Módulos Mobile-First para Obra)
+1. **Precios Hoy (Índice ConstructorIA + Macro):** relevamiento diario de 45 materiales base de la construcción argentina con Mínimo, Promedio y Máximo nacional y por provincia (24 provincias), combinando API oficial de Mercado Libre Argentina con filtro de outliers (IQR), cotizaciones macro en vivo (Dólar Oficial, Blue, MEP, UVA BCRA, Inflación INDEC), Costo m² orientativo y calculadora de actualización de presupuestos por IPC. Público y gratuito en portada.
+2. **Planos y Chat de Obra IA (Cero-Logs):** análisis de planos en PDF o imagen (superficie cubierta, ambientes, desglose por rubros, costo orientativo al precio de hoy, alertas constructivas) y chat técnico especializado en normativa argentina (CIRSOC, AEA 90364, NAG-200, Ley 24.314).
+3. **Presupuestador + Efecto Waze Corralones + PDF con Logo para WhatsApp:** armado de presupuestos valorizados al precio de hoy, exportación local a PDF profesional con el logo propio del estudio/constructor (`jsPDF`), envío de resumen por WhatsApp en 1 clic, y Efecto Waze colaborativo anónimo: al subir presupuestos de corralón (foto/PDF/texto), la IA compara precios y permite actualizar el promedio provincial sin compartir datos del cliente ni de la obra.
+4. **Carpetas de Obra (Proyectos + Hojas Diarias + Certificados de Avance):** gestión multi-obra offline, libro de hojas diarias con avance %, personal, clima y exportación a PDF, más emisión de Certificados de Avance en PDF con deducción de anticipo o fondo de reparo.
+5. **Cómputos Offline Valorizados al Precio de HOY + Verificador Normativo:** hormigón H17/H21, mampostería común/hueca/portante, revoques, contrapisos, carpeta, pintura, tabiques Yeso/Durlock, y armaduras de acero en kg y barras de 12 m — valorizados automáticamente con tus proveedores o el Índice ConstructorIA. Incluye Verificador de Escaleras (Blondel 2a+p=60–64 cm) y Rampas de Accesibilidad (Ley 24.314).
+6. **Mis Proveedores:** agenda de corralones habituales, resaltado automático del mejor precio por material, análisis IA de conveniencia y pedido directo por WhatsApp.
+
+## Estándar Técnico y Privacidad (LABStudio.pna)
+- **Cero API Keys al usuario:** Claude Haiku 4.5 incluido detrás de nuestro proxy cero-logs.
+- **Privacidad Cero-Logs:** planos, presupuestos, clientes y obras viven localmente en el dispositivo.
+- **PWA Offline + Modo Obra/Sol:** instalable en Android, iOS y PC con tema de alto contraste para uso en obra al aire libre.
+
+## Precios y Doble Monetización
+- **Prueba Gratuita:** 5 días gratis sin tarjeta (alta en 1 clic con Google · 50 consultas IA).
+- **Plan Constructor Pro:** USD 55/mes (cobrado en ARS al Dólar Oficial venta del día vía Mercado Pago · 1.000 consultas IA/mes).
+- **Pack Trimestral (3 meses):** USD 149 total (ahorro USD 16).
+- **Corralón Destacado Provincial:** USD 39/mes (presencia destacada en el Índice ConstructorIA de tu provincia con botón directo a WhatsApp).
+- **WhatsApp Soporte / Corralones:** https://wa.me/5493435344597
+- **URL Principal:** https://labstudiopna.github.io/ConstructorIA/
+- **URL App PWA:** https://labstudiopna.github.io/ConstructorIA/agente-constructor.html

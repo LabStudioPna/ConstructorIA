@@ -1,0 +1,23 @@
+{
+  "name": "ConstructorIA — Precios de Obra, Planos y Presupuestos IA",
+  "short_name": "ConstructorIA",
+  "description": "PWA mobile-first para construcción argentina: Índice de 45 materiales por provincia, Planos IA cero-logs, Presupuestador PDF con logo, Waze corralones, Carpetas de Obra y Cómputos offline.",
+  "start_url": "./agente-constructor.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0A0F18",
+  "theme_color": "#C87D2F",
+  "lang": "es-AR",
+  "categories": ["business", "productivity", "utilities"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ],
+  "shortcuts": [
+    { "name": "Precios Hoy", "short_name": "Precios", "url": "./agente-constructor.html#precios" },
+    { "name": "Presupuestador PDF", "short_name": "Presupuesto", "url": "./agente-constructor.html#presupuesto" },
+    { "name": "Cómputos Offline", "short_name": "Cómputos", "url": "./agente-constructor.html#computos" }
+  ]
+}

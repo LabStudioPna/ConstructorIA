@@ -1,19 +1,21 @@
-<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#A06A33"/>
-      <stop offset="1" stop-color="#3E2C17"/>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#172235"/>
+      <stop offset="100%" stop-color="#0A0F18"/>
+    </linearGradient>
+    <linearGradient id="copperGrad" x1="22" y1="20" x2="108" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2C68A"/>
+      <stop offset="48%" stop-color="#C87D2F"/>
+      <stop offset="100%" stop-color="#8A5A2B"/>
     </linearGradient>
   </defs>
-  <rect width="256" height="256" rx="56" fill="url(#bg)"/>
-  <!-- hard hat: brim -->
-  <ellipse cx="128" cy="176" rx="80" ry="14" fill="#FAF8F5"/>
-  <!-- hard hat: dome -->
-  <path d="M52 176 A76 76 0 0 1 204 176 Z" fill="#FAF8F5"/>
-  <!-- ridge grooves -->
-  <line x1="128" y1="102" x2="128" y2="174" stroke="#3E2C17" stroke-width="5" stroke-linecap="round" opacity="0.32"/>
-  <line x1="96" y1="112" x2="110" y2="174" stroke="#3E2C17" stroke-width="5" stroke-linecap="round" opacity="0.32"/>
-  <line x1="160" y1="112" x2="146" y2="174" stroke="#3E2C17" stroke-width="5" stroke-linecap="round" opacity="0.32"/>
-  <!-- AI spark accent -->
-  <path d="M198 84 L206 100 L222 108 L206 116 L198 132 L190 116 L174 108 L190 100 Z" fill="#E09A4F"/>
+  <rect width="128" height="128" rx="28" fill="url(#bgGrad)"/>
+  <rect x="4" y="4" width="120" height="120" rx="24" stroke="rgba(229,166,98,0.28)" stroke-width="2"/>
+  <!-- Isometric architectural corner & drafting square -->
+  <path d="M64 24L96 42V76L64 94L32 76V42L64 24Z" fill="rgba(200,125,47,0.12)" stroke="url(#copperGrad)" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M64 24V94" stroke="url(#copperGrad)" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M32 42L64 60L96 42" stroke="url(#copperGrad)" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M26 52V98L72 108L26 52Z" fill="url(#copperGrad)" fill-opacity="0.92"/>
+  <path d="M35 72V91L53 95L35 72Z" fill="#0E1522"/>
 </svg>
