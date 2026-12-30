@@ -1,0 +1,368 @@
+/* ==========================================================================
+   LABStudio FiscoIA-Style Responsive & Scroll-Tabs Layer — ConstructorIA
+   Brand Palette: Blueprint Slate + Construction Amber (#F59E0B / #C87D2F)
+   Optimized for Samsung A17 (360px–412px), Tablets, and Desktop
+   ========================================================================== */
+
+html, body {
+  max-width: 100%;
+  overflow-x: clip !important;
+}
+
+.app-topbar {
+  height: 58px !important;
+  padding: 0 14px !important;
+  background: rgba(11, 15, 23, 0.95) !important;
+  border-bottom: 1px solid rgba(245, 158, 11, 0.22) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  flex-wrap: nowrap !important;
+}
+
+[data-theme="sun"] .app-topbar {
+  background: rgba(252, 250, 246, 0.97) !important;
+  border-bottom-color: rgba(200, 125, 47, 0.25) !important;
+}
+
+.app-brand {
+  flex-shrink: 0;
+  gap: 8px !important;
+  text-decoration: none;
+}
+
+.app-brand img {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 9px !important;
+}
+
+.app-brand-name {
+  font-size: 18px !important;
+  line-height: 1.1;
+}
+
+.app-status-group {
+  display: flex;
+  align-items: center;
+  gap: 6px !important;
+  flex-wrap: nowrap !important;
+  min-width: 0;
+}
+
+.lab-menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid rgba(245, 158, 11, 0.38);
+  background: rgba(245, 158, 11, 0.12);
+  color: var(--text, #F8FAFC);
+  font-size: 18px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.lab-mobile-drawer {
+  display: none;
+  position: fixed;
+  top: 58px;
+  right: 10px;
+  left: 10px;
+  max-width: 360px;
+  margin-left: auto;
+  z-index: 140;
+  background: #101622;
+  border: 1px solid rgba(245, 158, 11, 0.32);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.58);
+  flex-direction: column;
+  gap: 10px;
+}
+
+[data-theme="sun"] .lab-mobile-drawer {
+  background: #FFFFFF;
+  border-color: rgba(200, 125, 47, 0.3);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+}
+
+.lab-mobile-drawer.open { display: flex; }
+
+.lab-mobile-drawer .drawer-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #94A3B8;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(245, 158, 11, 0.18);
+}
+
+.lab-mobile-drawer > button,
+.lab-mobile-drawer > a,
+.lab-mobile-drawer > span {
+  width: 100% !important;
+  justify-content: flex-start !important;
+  min-height: 42px;
+  padding: 8px 12px !important;
+  border-radius: 10px !important;
+  font-size: 13.5px !important;
+}
+
+/* ==========================================================================
+   TOP STICKY TAB RAIL WITH INTERACTIVE ‹ › ARROWS & LATERAL FADE (FiscoIA Style)
+   ========================================================================== */
+.tab-rail {
+  position: sticky !important;
+  top: 58px !important;
+  bottom: auto !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 75 !important;
+  padding: 0 !important;
+  background: rgba(14, 19, 29, 0.96) !important;
+  border-top: 0 !important;
+  border-bottom: 1px solid rgba(245, 158, 11, 0.22) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+[data-theme="sun"] .tab-rail {
+  background: rgba(249, 246, 240, 0.97) !important;
+  border-bottom-color: rgba(200, 125, 47, 0.24) !important;
+}
+
+.lab-tabs-shell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.lab-tabs-shell::before,
+.lab-tabs-shell::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 44px;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.lab-tabs-shell::before {
+  left: 0;
+  background: linear-gradient(90deg, rgba(14, 19, 29, 0.98) 35%, transparent);
+}
+
+.lab-tabs-shell::after {
+  right: 0;
+  background: linear-gradient(270deg, rgba(14, 19, 29, 0.98) 35%, transparent);
+}
+
+[data-theme="sun"] .lab-tabs-shell::before {
+  background: linear-gradient(90deg, rgba(249, 246, 240, 0.98) 35%, transparent);
+}
+
+[data-theme="sun"] .lab-tabs-shell::after {
+  background: linear-gradient(270deg, rgba(249, 246, 240, 0.98) 35%, transparent);
+}
+
+.lab-tabs-shell.can-left::before { opacity: 1; }
+.lab-tabs-shell.can-right::after { opacity: 1; }
+
+.lab-tab-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 158, 11, 0.58);
+  background: rgba(20, 27, 40, 0.96);
+  color: #FCD34D;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.42);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.15s ease;
+}
+
+[data-theme="sun"] .lab-tab-arrow {
+  background: #FFFFFF;
+  color: #9A5B13;
+  border-color: rgba(200, 125, 47, 0.5);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+}
+
+.lab-tab-arrow:active { transform: translateY(-50%) scale(0.92); }
+.lab-tab-prev { left: 6px; }
+.lab-tab-next { right: 6px; }
+
+.lab-tabs-shell.can-left .lab-tab-prev,
+.lab-tabs-shell.can-right .lab-tab-next {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.tab-rail-inner {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px 14px !important;
+  width: 100%;
+}
+
+.tab-rail-inner::-webkit-scrollbar { display: none; }
+
+.lab-tabs-shell.can-left .tab-rail-inner { padding-left: 42px !important; }
+.lab-tabs-shell.can-right .tab-rail-inner { padding-right: 42px !important; }
+
+.tab-btn {
+  flex: 0 0 auto !important;
+  flex-direction: row !important;
+  white-space: nowrap !important;
+  min-height: 38px !important;
+  padding: 7px 13px !important;
+  border-radius: 10px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  gap: 6px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.tab-btn svg {
+  width: 15px !important;
+  height: 15px !important;
+  flex-shrink: 0;
+}
+
+.tab-btn.active {
+  background: rgba(245, 158, 11, 0.18) !important;
+  border-color: rgba(245, 158, 11, 0.55) !important;
+  color: #FEF3C7 !important;
+}
+
+[data-theme="sun"] .tab-btn.active {
+  background: rgba(200, 125, 47, 0.15) !important;
+  border-color: #C87D2F !important;
+  color: #7C3F08 !important;
+}
+
+.card {
+  border-radius: 14px !important;
+  border-color: rgba(245, 158, 11, 0.18) !important;
+  min-width: 0;
+}
+
+.lab-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ==========================================================================
+   SAMSUNG A17 & MOBILE OPTIMIZATION (<= 960px / 768px / 420px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .lab-menu-toggle { display: inline-flex; }
+
+  .app-topbar {
+    height: 54px !important;
+    padding: 0 10px !important;
+  }
+
+  .tab-rail { top: 54px !important; }
+
+  #accountBtn {
+    max-width: 136px;
+    padding: 0 10px !important;
+    height: 34px !important;
+    font-size: 11.5px !important;
+    overflow: hidden;
+  }
+
+  #accountBtnLabel {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: block;
+  }
+
+  .app-main {
+    padding: 12px 10px 36px !important;
+  }
+
+  .panel-header {
+    margin-bottom: 12px !important;
+    gap: 6px !important;
+  }
+
+  .panel-header h1,
+  .panel-header h2 {
+    font-size: 18px !important;
+    line-height: 1.25 !important;
+  }
+
+  .panel-header p {
+    font-size: 12.5px !important;
+    line-height: 1.4 !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card {
+    padding: 14px 12px !important;
+  }
+
+  .grid-2,
+  .grid-2-wide,
+  .grid-3,
+  .form-grid,
+  .form-grid-3 {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .kpi-tile { padding: 11px 10px !important; }
+  .kpi-tile strong, .kpi-value { font-size: 18px !important; }
+
+  input, select, textarea, button.btn, .btn-primary, .btn-secondary {
+    min-height: 42px;
+    font-size: 14px !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .app-brand-name { font-size: 16px !important; }
+  #accountBtn { max-width: 114px; }
+  .tab-btn { padding: 6px 11px !important; font-size: 12.5px !important; }
+}
