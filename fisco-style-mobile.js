@@ -81,7 +81,7 @@
 
     document.body.appendChild(drawer);
 
-    const secondaryIds = ['netStatusPill', 'appThemeBtn', 'appInstallPwaBtn'];
+    const secondaryIds = ['netStatusPill', 'appThemeBtn'];
 
     function syncPlacement() {
       const isMobile = window.innerWidth <= 768;
