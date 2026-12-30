@@ -1,7 +1,8 @@
 /* ==========================================================================
-   ConstructorIA v3.3 — SÚPER ACOPIO DE PRECIOS (+1.100 ARTÍCULOS · 14 RUBROS)
+   ConstructorIA v4.0 — SÚPER ACOPIO DE PRECIOS (+2.200 ARTÍCULOS · 19 RUBROS)
    Región Centro & Litoral (Entre Ríos, Santa Fe, Rosario, Córdoba, Corrientes)
    + 24 Provincias · Parámetro del Corralón / Ferretería Más Barata Detectada
+   Incluye: Alquiler de Máquinas, Steel Framing, Aislaciones, Solar/Clima y Piscinas
    ========================================================================== */
 window.CONSTRUCTORIA_SEED = (function () {
   const PROV_FACTORS = {
@@ -1275,6 +1276,579 @@ window.CONSTRUCTORIA_SEED = (function () {
   ].forEach(([id, mat, ars]) => {
     add(id, 'Aberturas · Ventanas', mat + ' (por m²)', 'm²', ars, 'Vidrierías Paraná / Rosario / Córdoba');
   });
+
+  // =========================================================================
+  // 15. ALQUILER DE MÁQUINAS Y EQUIPOS DE OBRA (~105 SKUs · estilo Cifras)
+  // =========================================================================
+  const ALQ_REF = 'Alquileres Obra Paraná / Santa Fe / Rosario / Cba';
+  [
+    ['alq-and-cuerpo-d', 'Alquiler cuerpo andamio tubular 1.30x2.50m (por día)', 'día', 2600],
+    ['alq-and-cuerpo-s', 'Alquiler cuerpo andamio tubular 1.30x2.50m (por semana)', 'semana', 13500],
+    ['alq-and-cuerpo-m', 'Alquiler cuerpo andamio tubular 1.30x2.50m (por mes)', 'mes', 39500],
+    ['alq-and-tablon-d', 'Alquiler tablón metálico antideslizante 2.50m (por día)', 'día', 1450],
+    ['alq-and-tablon-m', 'Alquiler tablón metálico antideslizante 2.50m (por mes)', 'mes', 21500],
+    ['alq-and-ruedas-s', 'Alquiler juego 4 ruedas con freno para andamio (semana)', 'semana', 14800],
+    ['alq-puntal-d', 'Alquiler puntal telescópico metálico 3.50m (por día)', 'día', 520],
+    ['alq-puntal-m', 'Alquiler puntal telescópico metálico 3.50m (por mes)', 'mes', 9200],
+    ['alq-viga-h20-m', 'Alquiler viga madera encofrado H20 x 3.90m (por mes)', 'mes', 14900],
+    ['alq-fenolico-m', 'Alquiler panel encofrado metálico / fenólico m² (por mes)', 'm²/mes', 19500],
+    ['alq-horm-130-d', 'Alquiler hormigonera trompito 130/150 L eléctrica (día)', 'día', 18500],
+    ['alq-horm-130-s', 'Alquiler hormigonera trompito 130/150 L eléctrica (semana)', 'semana', 89000],
+    ['alq-horm-400-d', 'Alquiler hormigonera volteo 400 L naftera/eléctrica (día)', 'día', 48000],
+    ['alq-horm-400-s', 'Alquiler hormigonera volteo 400 L (semana)', 'semana', 235000],
+    ['alq-vib-38-d', 'Alquiler vibrador de hormigón aguja 38/45 mm (día)', 'día', 26500],
+    ['alq-vib-38-s', 'Alquiler vibrador de hormigón aguja 38/45 mm (semana)', 'semana', 128000],
+    ['alq-vib-60-d', 'Alquiler vibrador hormigón alta frecuencia aguja 60 mm (día)', 'día', 36500],
+    ['alq-regla-vib-d', 'Alquiler regla vibradora alisadora 3 m naftera (día)', 'día', 44000],
+    ['alq-allan-90-d', 'Alquiler allanadora helicóptero pisos 90 cm (día)', 'día', 68000],
+    ['alq-allan-90-s', 'Alquiler allanadora helicóptero pisos 90 cm (semana)', 'semana', 325000],
+    ['alq-aserr-pav-d', 'Alquiler aserradora de juntas hormigón/asfalto (día)', 'día', 64000],
+    ['alq-roto-11-d', 'Alquiler martillo demoledor eléctrico 11 kg SDS-Max (día)', 'día', 32000],
+    ['alq-roto-16-d', 'Alquiler martillo demoledor eléctrico 16 kg hexagonal (día)', 'día', 42500],
+    ['alq-roto-30-d', 'Alquiler martillo rompepavimento pesado 30 kg (día)', 'día', 59000],
+    ['alq-sapito-d', 'Alquiler vibroapisonador "sapito" compactador 75 kg (día)', 'día', 54000],
+    ['alq-sapito-s', 'Alquiler vibroapisonador "sapito" compactador (semana)', 'semana', 255000],
+    ['alq-plancha-d', 'Alquiler plancha vibradora compactadora 90 kg (día)', 'día', 49500],
+    ['alq-plancha-s', 'Alquiler plancha vibradora compactadora (semana)', 'semana', 238000],
+    ['alq-rodillo-d', 'Alquiler rodillo compactador doble tambor manual (día)', 'día', 118000],
+    ['alq-minipala-h', 'Alquiler minipala cargadora Bobcat con operador (hora)', 'hora', 58000],
+    ['alq-minipala-j', 'Alquiler minipala cargadora Bobcat c/operador (jornada 8h)', 'jornada', 420000],
+    ['alq-minipala-mart', 'Alquiler minipala con martillo hidráulico c/op. (jornada 8h)', 'jornada', 560000],
+    ['alq-minipala-hoy', 'Alquiler minipala con hoyadora/zanjadora c/op. (jornada 8h)', 'jornada', 495000],
+    ['alq-retro-h', 'Alquiler retroexcavadora / pala combinada 4x4 c/op. (hora)', 'hora', 74000],
+    ['alq-retro-j', 'Alquiler retroexcavadora 4x4 c/operador (jornada 8h)', 'jornada', 545000],
+    ['alq-miniexc-j', 'Alquiler miniexcavadora oruga 3.5 tn c/operador (jornada 8h)', 'jornada', 485000],
+    ['alq-excav-20-j', 'Alquiler excavadora sobre orugas 20 tn c/op. (jornada 8h)', 'jornada', 980000],
+    ['alq-motoniv-j', 'Alquiler motoniveladora movimiento suelos c/op. (jornada 8h)', 'jornada', 890000],
+    ['alq-camion-volc', 'Servicio camión volcador 8 m³ retiro tierra/escombro (viaje)', 'viaje', 135000],
+    ['alq-batea-20', 'Servicio batea volcadora 20 m³ movimiento suelos (viaje)', 'viaje', 295000],
+    ['alq-volq-5m3', 'Alquiler volquete escombros 5 m³ (estadía 3 días hábiles)', 'servicio', 115000],
+    ['alq-volq-chico', 'Alquiler mini volquete 2.5 m³ centro/accesos angostos', 'servicio', 89000],
+    ['alq-bano-s', 'Alquiler baño químico de obra c/limpieza semanal (semana)', 'semana', 68000],
+    ['alq-bano-m', 'Alquiler baño químico de obra c/2 limpiezas sem. (mes)', 'mes', 198000],
+    ['alq-obrador-20', 'Alquiler contenedor obrador / depósito 20 pies (mes)', 'mes', 345000],
+    ['alq-obrador-ofi', 'Alquiler módulo habitacional oficina obra 6x2.4m c/AA (mes)', 'mes', 540000],
+    ['alq-guinche-d', 'Alquiler guinche pluma elevador 300 kg eléctrico (día)', 'día', 34000],
+    ['alq-guinche-m', 'Alquiler guinche pluma elevador 300 kg eléctrico (mes)', 'mes', 385000],
+    ['alq-tijera-8-d', 'Alquiler plataforma elevadora tijera eléctrica 8 m (día)', 'día', 115000],
+    ['alq-tijera-10-d', 'Alquiler plataforma elevadora tijera eléctrica 10 m (día)', 'día', 138000],
+    ['alq-tijera-12-d', 'Alquiler plataforma elevadora tijera eléctrica 12 m (día)', 'día', 165000],
+    ['alq-brazo-16-d', 'Alquiler brazo articulado elevador 16 m diésel/eléc. (día)', 'día', 265000],
+    ['alq-hidrogrua-h', 'Servicio camión hidrogrúa 10 tn izaje materiales (hora)', 'hora', 98000],
+    ['alq-grua-25-j', 'Servicio grúa móvil 25 tn montaje estructuras (jornada 8h)', 'jornada', 1250000],
+    ['alq-bomba-pluma', 'Servicio bomba pluma hormigón elaborado (bajada + m³)', 'servicio', 465000],
+    ['alq-gen-35-d', 'Alquiler grupo electrógeno 3.5 kVA naftero (día)', 'día', 34500],
+    ['alq-gen-65-d', 'Alquiler grupo electrógeno 6.5 kVA monofásico (día)', 'día', 48500],
+    ['alq-gen-15-d', 'Alquiler grupo electrógeno 15 kVA trifásico insonor. (día)', 'día', 115000],
+    ['alq-gen-30-d', 'Alquiler grupo electrógeno 30 kVA trifásico diésel (día)', 'día', 175000],
+    ['alq-comp-d', 'Alquiler compresor aire 50/100 L + manguera (día)', 'día', 24500],
+    ['alq-comp-vial-d', 'Alquiler compresor neumático vial c/2 martillos (día)', 'día', 185000],
+    ['alq-bomba-ach-d', 'Alquiler motobomba achique 2" / sumergible obra (día)', 'día', 29500],
+    ['alq-hidro-ind-d', 'Alquiler hidrolavadora industrial 200 bar (día)', 'día', 36000],
+    ['alq-torre-luz-d', 'Alquiler torre de iluminación LED 4x400W móvil (día)', 'día', 82000],
+    ['alq-sold-inv-d', 'Alquiler soldadora inverter 200A / MIG obra (día)', 'día', 24000],
+    ['alq-cort-cer-d', 'Alquiler cortadora cerámica/porcelanato 1.20 m (día)', 'día', 22500],
+    ['alq-cort-mes-d', 'Alquiler cortadora de mesa con agua p/porcelanato (día)', 'día', 38500],
+    ['alq-lij-par-d', 'Alquiler lijadora jirafa Durlock c/aspiradora (día)', 'día', 34500],
+    ['alq-pul-pis-d', 'Alquiler pulidora de pisos mosaico/hormigón (día)', 'día', 52000],
+    ['alq-airless-d', 'Alquiler equipo pintor Airless profesional (día)', 'día', 62000],
+    ['alq-nivel-opt-d', 'Alquiler nivel óptico / láser rotativo c/trípode y mira (día)', 'día', 28500],
+    ['alq-est-tot-d', 'Alquiler estación total topográfica c/bastón y prisma (día)', 'día', 78000],
+    ['alq-perfor-diam', 'Alquiler perforadora sacatestigos diamante p/pases H° (día)', 'día', 72000],
+    ['alq-termofus-d', 'Alquiler termofusora profesional 20-63 mm c/boquillas (día)', 'día', 16500],
+    ['alq-esc-ext-d', 'Alquiler escalera extensible fibra/aluminio 9 m (día)', 'día', 18500],
+    ['alq-valla-m', 'Alquiler valla metálica cercado perimetral 2x2m (mes)', 'mes', 14200]
+  ].forEach(([id, mat, uni, ars]) => add(id, 'Alquiler de Máquinas y Equipos', mat, uni, ars, ALQ_REF));
+  // Extended multi-day/week/month packages for top rental gear
+  [
+    ['and-torre-6m', 'Alquiler torre andamio completa 6 m altura (cuerpos+tablones+ruedas)', 56000, 265000],
+    ['and-torre-9m', 'Alquiler torre andamio completa 9 m altura (cuerpos+tablones+estab.)', 84000, 395000],
+    ['demo-kit', 'Alquiler kit demolición (martillo 16kg + puntas + alargue industrial)', 48000, 225000],
+    ['comp-kit', 'Alquiler kit compactación (plancha 90kg + sapito 75kg)', 92000, 435000],
+    ['horm-kit', 'Alquiler kit hormigonado (trompito 150L + vibrador aguja 45mm)', 42000, 198000],
+    ['seco-kit', 'Alquiler kit terminación Durlock (lijadora jirafa + aspiradora + láser)', 54000, 248000],
+    ['elev-10m-kit', 'Alquiler plataforma tijera 10 m con traslado urbano ida/vuelta', 168000, 745000],
+    ['gen-15-kit', 'Alquiler grupo electrógeno 15 kVA con tablero y cableado', 129000, 580000],
+    ['bomba-3p', 'Alquiler motobomba achique 3" alto caudal naftera', 38500, 182000],
+    ['fres-piso', 'Alquiler fresadora / escarificadora de pisos hormigón', 79000, 375000],
+    ['desmalez', 'Alquiler desmalezadora profesional + motosierra limpieza terreno', 32000, 145000],
+    ['zanjadora', 'Alquiler zanjadora autopropulsada p/cañerías hasta 90 cm', 112000, 515000],
+    ['dobla-h', 'Alquiler dobladora / cortadora hidráulica de hierros hasta Ø25', 46000, 215000],
+    ['calef-ind', 'Alquiler cañón calefactor industrial gas/diésel secado obra', 34000, 158000]
+  ].forEach(([slug, desc, dia, sem]) => {
+    add(`alq-pkg-${slug}-d`, 'Alquiler de Máquinas y Equipos', `${desc} (por día)`, 'día', dia, ALQ_REF);
+    add(`alq-pkg-${slug}-s`, 'Alquiler de Máquinas y Equipos', `${desc} (por semana)`, 'semana', sem, ALQ_REF);
+  });
+
+  // =========================================================================
+  // 16. STEEL FRAMING Y SECO ESTRUCTURAL (~125 SKUs)
+  // =========================================================================
+  const SF_REF = 'Barbieri / Consul Steel / La Yesera Rosarina / Bercomat';
+  // PGC Structural C-profiles (6 m)
+  [
+    ['70', 70], ['100', 100], ['150', 150], ['200', 200], ['250', 250]
+  ].forEach(([lbl, mm]) => {
+    [
+      ['090', '0.90 mm', 1.0],
+      ['125', '1.25 mm', 1.38],
+      ['160', '1.60 mm', 1.76],
+      ['200', '2.00 mm', 2.22]
+    ].forEach(([es, espLbl, ef]) => {
+      const base = (mm === 70 ? 22500 : mm === 100 ? 27500 : mm === 150 ? 36800 : mm === 200 ? 45900 : 56200) * ef;
+      add(`sfr-pgc-${lbl}-${es}`, 'Steel Framing y Seco Estructural', `Perfil estructural galvanizado PGC ${lbl} x ${espLbl} x 6 m (Barbieri/Consul)`, 'perfil 6m', base, SF_REF);
+    });
+    [
+      ['090', '0.90 mm', 0.92],
+      ['125', '1.25 mm', 1.28],
+      ['160', '1.60 mm', 1.64]
+    ].forEach(([es, espLbl, ef]) => {
+      const base = (mm === 70 ? 21000 : mm === 100 ? 25800 : mm === 150 ? 34500 : mm === 200 ? 43000 : 52800) * ef;
+      add(`sfr-pgu-${lbl}-${es}`, 'Steel Framing y Seco Estructural', `Perfil guía estructural galvanizado PGU ${lbl} x ${espLbl} x 6 m`, 'perfil 6m', base, SF_REF);
+    });
+  });
+  // OSB, Cement boards, Siding, EIFS & Structural connectors
+  [
+    ['sfr-osb-95', 'Placa OSB estructural APA 9.5 mm 1.22x2.44 m (LP/Masisa)', 'placa', 33800],
+    ['sfr-osb-111', 'Placa OSB estructural APA 11.1 mm 1.22x2.44 m (rigidización muros)', 'placa', 38900],
+    ['sfr-osb-150', 'Placa OSB estructural APA 15 mm 1.22x2.44 m (entrepisos/techos)', 'placa', 51500],
+    ['sfr-osb-180', 'Placa OSB estructural APA 18 mm 1.22x2.44 m (entrepiso pesado)', 'placa', 62800],
+    ['sfr-osb-mach', 'Placa OSB machihembrada entrepiso 18 mm 1.22x2.44 m', 'placa', 68500],
+    ['sfr-fen-18', 'Placa terciado fenólico estructural 18 mm 1.22x2.44 m', 'placa', 64500],
+    ['sfr-sb-6', 'Placa cementicia exterior Superboard / Eternit 6 mm 1.20x2.40 m', 'placa', 35900],
+    ['sfr-sb-8', 'Placa cementicia exterior Superboard / Eternit 8 mm 1.20x2.40 m', 'placa', 46800],
+    ['sfr-sb-10', 'Placa cementicia exterior Superboard / Eternit 10 mm 1.20x2.40 m', 'placa', 58500],
+    ['sfr-sb-12', 'Placa cementicia exterior Superboard / Eternit 12 mm 1.20x2.40 m', 'placa', 71000],
+    ['sfr-sb-15', 'Placa cementicia entrepiso Superboard 15 mm 1.20x2.40 m', 'placa', 89500],
+    ['sfr-sb-pro', 'Placa cementicia borde rebajado Superboard Pro 8 mm 1.20x2.40 m', 'placa', 52500],
+    ['sfr-siding-ced', 'Tabla Siding fibrocemento textura cedro 8 mm 0.20x3.60 m', 'tabla', 16800],
+    ['sfr-siding-lis', 'Tabla Siding fibrocemento lisa 8 mm 0.20x3.60 m', 'tabla', 15900],
+    ['sfr-knauf-aqu', 'Placa cementicia Aquapanel Outdoor 12.5 mm 1.20x2.40 m (Knauf)', 'placa', 96500],
+    ['sfr-glasroc-x', 'Placa exterior Glasroc X 12.5 mm 1.20x2.40 m (Durlock/Saint-Gobain)', 'placa', 54900],
+    ['sfr-tyvek-30', 'Barrera de agua y viento Tyvek HomeWrap rollo 1.50x30 m (45 m²)', 'rollo', 142000],
+    ['sfr-tyvek-90', 'Barrera de agua y viento Tyvek HomeWrap rollo 2.74x30 m (82 m²)', 'rollo', 248000],
+    ['sfr-wichi-50', 'Barrera de agua y viento Wichi / Isolant rollo 1.50x33 m (50 m²)', 'rollo', 76500],
+    ['sfr-vapor-200', 'Barrera de vapor polietileno virgen 200 micrones 4x50 m', 'rollo', 124000],
+    ['sfr-eifs-eps20', 'Plancha EPS sistema EIFS densidad 20 kg/m³ esp. 20 mm 1x1 m', 'm²', 4950],
+    ['sfr-eifs-eps30', 'Plancha EPS sistema EIFS densidad 20 kg/m³ esp. 30 mm 1x1 m', 'm²', 7250],
+    ['sfr-eifs-eps40', 'Plancha EPS sistema EIFS densidad 20 kg/m³ esp. 40 mm 1x1 m', 'm²', 9450],
+    ['sfr-eifs-eps50', 'Plancha EPS sistema EIFS densidad 20 kg/m³ esp. 50 mm 1x1 m', 'm²', 11800],
+    ['sfr-eifs-malla', 'Malla fibra de vidrio álcali resistente EIFS 160 g/m² rollo 50 m²', 'rollo', 89500],
+    ['sfr-eifs-esq', 'Esquinero PVC con malla fibra de vidrio EIFS x 2.50 m', 'unidad', 5400],
+    ['sfr-eifs-got', 'Perfil gotero PVC con malla fibra de vidrio EIFS x 2.50 m', 'unidad', 7200],
+    ['sfr-eifs-base', 'Mortero Base Coat EIFS Weber / Parex / Sika x 25 kg', 'bolsa', 26800],
+    ['sfr-eifs-aran', 'Arandela plástica fijación EPS EIFS + tornillo (bolsa x 100 u)', 'bolsa x100', 19500],
+    ['sfr-anc-htt4', 'Anclaje estructural Hold-Down Simpson Strong-Tie HTT4 galvanizado', 'unidad', 48500],
+    ['sfr-anc-htt5', 'Anclaje estructural Hold-Down Simpson Strong-Tie HTT5 reforzado', 'unidad', 64000],
+    ['sfr-anc-sga', 'Anclaje mecánico camisa metálica expansión 1/2" x 110 mm', 'unidad', 3850],
+    ['sfr-anc-quim', 'Anclaje químico epoxi/viniléster Fischer FIS V 300 ml', 'cartucho', 39500],
+    ['sfr-anc-var12', 'Varilla roscada zincada Ø 1/2" x 1 m + tuercas y arandelas', 'unidad', 8900],
+    ['sfr-anc-var58', 'Varilla roscada zincada Ø 5/8" x 1 m + tuercas y arandelas', 'unidad', 13200],
+    ['sfr-fleje-50', 'Fleje acero galvanizado Cruz de San Andrés 50 mm x 0.90 mm (rollo 25 m)', 'rollo', 46500],
+    ['sfr-fleje-75', 'Fleje acero galvanizado Cruz de San Andrés 75 mm x 1.25 mm (rollo 25 m)', 'rollo', 74500],
+    ['sfr-cartela', 'Cartela / placa unión galvanizada 150x150 mm esp. 1.60 mm', 'unidad', 4800],
+    ['sfr-escuad-ref', 'Escuadra conectora reforzada acero galv. 90x90x65 mm', 'unidad', 4200],
+    ['sfr-omega-35', 'Perfil Omega galvanizado estructural 35x70 mm x 0.90 mm x 6 m', 'perfil 6m', 19800],
+    ['sfr-stiff-100', 'Perfil L angular rigidizador 40x40 mm x 0.90 mm x 6 m', 'perfil 6m', 15200],
+    ['sfr-banda-ac', 'Banda acústica autoadhesiva espuma PE 70 mm x 20 m (bajo solera)', 'rollo', 16400],
+    ['sfr-banda-100', 'Banda acústica autoadhesiva espuma PE 100 mm x 20 m', 'rollo', 21800],
+    ['sfr-tor-hex10', 'Tornillo hexagonal autoperforante #10x3/4" estructura Steel (caja x 500)', 'caja x500', 26500],
+    ['sfr-tor-hex12', 'Tornillo hexagonal autoperforante #12x1" estructura Steel (caja x 500)', 'caja x500', 34800],
+    ['sfr-tor-t1m', 'Tornillo T1 cabeza tanque punta mecha 8x1/2" (caja x 1000)', 'caja x1000', 28900],
+    ['sfr-tor-alas', 'Tornillo autoperforante con alas p/OSB y placa cementicia 8x1 1/4" (x 500)', 'caja x500', 32500],
+    ['sfr-tor-ala15', 'Tornillo con alas placa cementicia 10x1 1/2" (caja x 500)', 'caja x500', 38500],
+    ['sfr-tor-t2m', 'Tornillo T2 punta mecha acero estructural 6x1 1/4" (caja x 1000)', 'caja x1000', 26800],
+    ['sfr-tor-t3m', 'Tornillo T3 punta mecha acero estructural 6x1 5/8" (caja x 500)', 'caja x500', 22900],
+    ['sfr-cinta-pap', 'Cinta de papel microperforada juntas Durlock x 150 m', 'rollo', 14200],
+    ['sfr-cinta-tram', 'Cinta tramada fibra de vidrio autoadhesiva 50 mm x 90 m', 'rollo', 12900],
+    ['sfr-mas-durl32', 'Masilla lista para usar Durlock / Knauf balde x 32 kg', 'balde', 44500],
+    ['sfr-mas-ext', 'Masilla elástica poliuretánica juntas exteriores Superboard x 15 kg', 'balde', 68500],
+    ['sfr-cant-al', 'Cantonera metálica galvanizada 32x32 mm x 2.60 m', 'unidad', 4600],
+    ['sfr-buña-z', 'Buña perimetral Z galvanizada 15 mm x 2.60 m', 'unidad', 5900],
+    ['sfr-panel-sip', 'Panel SIP estructural OSB 11.1 + EPS 90mm + OSB 11.1 (1.22x2.44 m)', 'panel', 152000],
+    ['sfr-panel-techo', 'Panel techo sándwich chapa C25 + PIR 50mm + chapa (por m²)', 'm²', 78500],
+    ['sfr-panel-muro', 'Panel muro sándwich chapa prepintada + EPS 100mm (por m²)', 'm²', 72000],
+    ['sfr-sell-pu', 'Sellador poliuretánico juntas fachada Sika / Fischer 600 ml', 'salchicha', 18900]
+  ].forEach(([id, mat, uni, ars]) => add(id, 'Steel Framing y Seco Estructural', mat, uni, ars, SF_REF));
+
+  // =========================================================================
+  // 17. AISLACIONES E IMPERMEABILIZANTES (~115 SKUs)
+  // =========================================================================
+  const AIS_REF = 'Sika Tecno (Rosario) / Megaflex / Isover / Bercomat';
+  [
+    ['ais-mem-35al', 'Membrana asfáltica con aluminio 35 kg rollo 10 m² (Megaflex/Ormiflex)', 'rollo 10m²', 68500],
+    ['ais-mem-40al', 'Membrana asfáltica con aluminio 40 kg 4 mm no crack rollo 10 m²', 'rollo 10m²', 84500],
+    ['ais-mem-45al', 'Membrana asfáltica profesional 45 kg 4 mm aluminio flexible rollo 10 m²', 'rollo 10m²', 98500],
+    ['ais-mem-geo4', 'Membrana asfáltica geotextil transitable 4 mm rollo 10 m²', 'rollo 10m²', 108000],
+    ['ais-mem-auto', 'Membrana asfáltica autoadhesiva con aluminio 2 mm rollo 10 m²', 'rollo 10m²', 92500],
+    ['ais-mem-cinta10', 'Cinta tapagoteras asfáltica autoadhesiva 10 cm x 10 m', 'rollo', 16800],
+    ['ais-mem-cinta15', 'Cinta tapagoteras asfáltica autoadhesiva 15 cm x 10 m', 'rollo', 23900],
+    ['ais-mem-cinta25', 'Cinta tapagoteras asfáltica autoadhesiva 25 cm x 10 m', 'rollo', 37500],
+    ['ais-pint-asf4', 'Pintura asfáltica imprimación secado rápido x 4 L', 'lata 4L', 24500],
+    ['ais-pint-asf18', 'Pintura asfáltica imprimación secado rápido x 18 L', 'balde 18L', 89500],
+    ['ais-emul-asf18', 'Emulsión asfáltica base acuosa p/cimientos y techos x 18 kg', 'balde 18kg', 79500],
+    ['ais-alum-asf4', 'Pintura asfáltica aluminizada reflectiva x 4 L', 'lata 4L', 34500],
+    ['ais-alum-asf18', 'Pintura asfáltica aluminizada reflectiva x 18 L', 'balde 18L', 129000],
+    ['ais-venda-20', 'Venda geotextil refuerzo fisuras impermeabilización 20 cm x 25 m', 'rollo', 14800],
+    ['ais-manta-geo', 'Manta geotextil poliéster 100 g/m² para membrana líquida (rollo 50 m²)', 'rollo', 74500]
+  ].forEach(([id, mat, uni, ars]) => add(id, 'Aislaciones e Impermeabilizantes', mat, uni, ars, AIS_REF));
+  // Liquid membranes (4 / 10 / 20 kg) across top Argentine brands
+  [
+    ['sikafill', 'Membrana líquida fibrada SikaFill Techos', 136000],
+    ['sika-pu', 'Membrana líquida poliuretánica SikaFill Power / PU', 178000],
+    ['recup-tech', 'Membrana en pasta Recuplast Techos (Sinteplast)', 152000],
+    ['plav-fib', 'Membrana líquida Plavicon Fibrado techos', 144000],
+    ['plav-pu', 'Membrana poliuretánica Plavicon Sobrelosa / PU', 184000],
+    ['ters-mem', 'Membrana líquida elástica Tersuave Tersitech', 126000],
+    ['recup-fren', 'Impermeabilizante frentes Recuplast Frentes (Sinteplast)', 162000],
+    ['plav-fren', 'Impermeabilizante muros exteriores Plavicon Frentes', 148000]
+  ].forEach(([slug, name, p20]) => {
+    add(`ais-${slug}-4`, 'Aislaciones e Impermeabilizantes', `${name} x 4 kg`, 'balde 4kg', p20 * 0.28, AIS_REF);
+    add(`ais-${slug}-10`, 'Aislaciones e Impermeabilizantes', `${name} x 10 kg`, 'balde 10kg', p20 * 0.58, AIS_REF);
+    add(`ais-${slug}-20`, 'Aislaciones e Impermeabilizantes', `${name} x 20 kg`, 'balde 20kg', p20, AIS_REF);
+  });
+  // Mineral wool, Glass wool, Isolant, EPS, Polyurethane, Sealants
+  [
+    ['ais-lv-50al', 'Lana de vidrio Isover Rolac Plata 50 mm con aluminio (rollo 18 m²)', 'rollo 18m²', 92500],
+    ['ais-lv-80al', 'Lana de vidrio Isover Rolac Plata 80 mm con aluminio (rollo 14.4 m²)', 'rollo', 118500],
+    ['ais-lv-100al', 'Lana de vidrio Isover Rolac Plata 100 mm con aluminio (rollo 12 m²)', 'rollo', 132000],
+    ['ais-lv-50des', 'Lana de vidrio Isover Acustiver R 50 mm tabiques (rollo 21.6 m²)', 'rollo', 86500],
+    ['ais-lv-70des', 'Lana de vidrio Isover Acustiver R 70 mm tabiques (rollo 16.8 m²)', 'rollo', 96500],
+    ['ais-lv-100des', 'Lana de vidrio Isover Acustiver 100 mm cielorrasos (rollo 14.4 m²)', 'rollo', 116000],
+    ['ais-lr-50', 'Lana de roca mineral acústica/ignífuga 50 mm 40 kg/m³ (paquete 8.64 m²)', 'paquete', 124000],
+    ['ais-lr-75', 'Lana de roca mineral acústica/ignífuga 75 mm 50 kg/m³ (paquete 5.76 m²)', 'paquete', 142000],
+    ['ais-lr-100', 'Lana de roca mineral alta densidad 100 mm 70 kg/m³ (paquete 4.32 m²)', 'paquete', 158000],
+    ['ais-iso-tba5', 'Aislante espuma PE Isolant TBA 5 mm aluminio (rollo 20 m²)', 'rollo 20m²', 68500],
+    ['ais-iso-tba10', 'Aislante espuma PE Isolant TBA 10 mm aluminio (rollo 20 m²)', 'rollo 20m²', 108500],
+    ['ais-iso-da10', 'Aislante Isolant Doble Aluminio 10 mm bajo chapa (rollo 20 m²)', 'rollo 20m²', 138000],
+    ['ais-iso-atac', 'Aislante Isolant Atacama 10 mm alta reflectividad (rollo 20 m²)', 'rollo 20m²', 156000],
+    ['ais-iso-piso2', 'Manta bajo piso flotante espuma PE 2 mm (rollo 20 m²)', 'rollo 20m²', 24500],
+    ['ais-iso-acust', 'Manta acústica bajo carpeta Isolant Pisos 5 mm (rollo 20 m²)', 'rollo 20m²', 64000],
+    ['ais-poli-proy25', 'Poliuretano expandido proyectado esp. 25 mm (servicio por m²)', 'm²', 24500],
+    ['ais-poli-proy38', 'Poliuretano expandido proyectado esp. 38 mm (servicio por m²)', 'm²', 34500],
+    ['ais-poli-proy50', 'Poliuretano expandido proyectado esp. 50 mm (servicio por m²)', 'm²', 44000],
+    ['ais-celu-proy', 'Aislación térmica/acústica celulosa proyectada 50 mm (por m²)', 'm²', 22800],
+    ['ais-eps-20-15', 'Plancha telgopor EPS 15 kg/m³ esp. 20 mm (1x1 m)', 'm²', 3850],
+    ['ais-eps-30-15', 'Plancha telgopor EPS 15 kg/m³ esp. 30 mm (1x1 m)', 'm²', 5650],
+    ['ais-eps-50-15', 'Plancha telgopor EPS 15 kg/m³ esp. 50 mm (1x1 m)', 'm²', 9150],
+    ['ais-eps-50-25', 'Plancha telgopor EPS alta densidad 25 kg/m³ esp. 50 mm (1x1 m)', 'm²', 14200],
+    ['ais-eps-100-20', 'Plancha telgopor EPS 20 kg/m³ esp. 100 mm losa/cámara (1x1 m)', 'm²', 22800],
+    ['ais-eps-mol', 'Perlas de telgopor EPS molido p/hormigón liviano (bolsa 170 L)', 'bolsa', 18500],
+    ['ais-eps-lad10', 'Ladrillo telgopor EPS para losa viguetas alt. 10 cm x 1 m', 'unidad', 6400],
+    ['ais-eps-lad12', 'Ladrillo telgopor EPS para losa viguetas alt. 12 cm x 1 m', 'unidad', 7450],
+    ['ais-eps-lad16', 'Ladrillo telgopor EPS para losa viguetas alt. 16 cm x 1 m', 'unidad', 9800],
+    ['ais-esp-aer500', 'Espuma de poliuretano expansiva aerosol Sika/Fischer 500 ml', 'aerosol', 14500],
+    ['ais-esp-aer750', 'Espuma de poliuretano expansiva profesional pistola 750 ml', 'aerosol', 18900],
+    ['ais-sika-1a', 'Sellador poliuretánico Sikaflex 1A Plus juntas 300 ml', 'cartucho', 19800],
+    ['ais-sika-11fc', 'Adhesivo y sellador elástico Sikaflex 11 FC 300 ml', 'cartucho', 21400],
+    ['ais-sika-top107', 'Impermeabilizante cementicio bicomponente SikaTop Seal 107 x 25 kg', 'kit 25kg', 68500],
+    ['ais-sika-mur', 'Inyección antihumedad ascendente SikaMur InjectoCream 300 ml', 'cartucho', 34500],
+    ['ais-sika-hid', 'Mortero hidráulico obturador filtraciones Sika 4A / Waterplug x 5 kg', 'balde 5kg', 29500],
+    ['ais-silicona-n', 'Silicona neutra climática aberturas aluminio/DVH 280 ml', 'cartucho', 11200],
+    ['ais-burlete-ep', 'Burlete caucho EPDM autoadhesivo aberturas (rollo 10 m)', 'rollo', 14800],
+    ['ais-cinta-but', 'Cinta selladora butílica doble faz chapas/cumbreras 15 mm x 10 m', 'rollo', 16500],
+    ['ais-fonac-35', 'Placa acústica espuma fonoabsorbente Fonac Class 1 35 mm 1.22x0.61 m', 'placa', 34500],
+    ['ais-fonac-bar', 'Barrera acústica vinílica de alta densidad Fonac Barrier 3 mm (por m²)', 'm²', 42500]
+  ].forEach(([id, mat, uni, ars]) => add(id, 'Aislaciones e Impermeabilizantes', mat, uni, ars, AIS_REF));
+  // Additional waterproof coatings & primers across sizes
+  [
+    ['ais-hidrof-rep', 'Repelente de agua siliconado ladrillo visto / hormigón (SikaGuard)', 125000],
+    ['ais-epoxi-tanq', 'Pintura epoxi grado alimentario p/tanques de agua potable', 198000],
+    ['ais-cauch-piso', 'Membrana transitable poliuretánica alto tránsito balcones', 215000],
+    ['ais-muro-acril', 'Revestimiento plástico impermeable texturado fino/mediano', 118000],
+    ['ais-puente-adh', 'Puente de adherencia acrílico concentrado revoques/carpetas', 105000],
+    ['ais-curador-h', 'Curador químico de hormigón líquido base parafina/resina', 88000],
+    ['ais-desenco', 'Desencofrante líquido para moldes metálicos y fenólicos', 79000],
+    ['ais-plastif', 'Aditivo plastificante / superfluidificante hormigón H21-H30', 112000]
+  ].forEach(([slug, desc, p20]) => {
+    add(`${slug}-4`, 'Aislaciones e Impermeabilizantes', `${desc} x 4 L`, 'bidón 4L', p20 * 0.27, AIS_REF);
+    add(`${slug}-10`, 'Aislaciones e Impermeabilizantes', `${desc} x 10 L`, 'bidón 10L', p20 * 0.56, AIS_REF);
+    add(`${slug}-20`, 'Aislaciones e Impermeabilizantes', `${desc} x 20 L`, 'tambor 20L', p20, AIS_REF);
+  });
+
+  // =========================================================================
+  // 18. CLIMATIZACIÓN, SOLAR Y BOMBAS (~130 SKUs)
+  // =========================================================================
+  const CLI_REF = 'Clima Litoral (Paraná/Sta Fe) / Easy / Peisa / Rowa Oficial';
+  // Split Inverter A/C units
+  [
+    ['2600', '2600 W (2250 frigorías)', 745000],
+    ['3200', '3200 W (2750 frigorías)', 845000],
+    ['3500', '3500 W (3000 frigorías)', 915000],
+    ['4500', '4500 W (3900 frigorías)', 1185000],
+    ['5200', '5200 W (4500 frigorías)', 1345000],
+    ['6300', '6300 W (5400 frigorías)', 1620000],
+    ['7000', '7000 W (6000 frigorías)', 1890000]
+  ].forEach(([w, lbl, base]) => {
+    add(`cli-aa-std-${w}`, 'Climatización, Solar y Bombas', `Aire acondicionado Split Inverter F/C ${lbl} (BGH/Midea/Philco)`, 'equipo', base, CLI_REF);
+    add(`cli-aa-prm-${w}`, 'Climatización, Solar y Bombas', `Aire acondicionado Split Inverter F/C ${lbl} línea Premium (Surrey/LG/Daikin)`, 'equipo', base * 1.24, CLI_REF);
+  });
+  // Pre-installation copper pipe kits & heating/solar/pumps
+  [
+    ['cli-kit-pre14', 'Kit preinstalación aire acondicionado caño cobre 1/4" y 3/8" x 3 m + aislante', 'kit 3m', 48500],
+    ['cli-kit-pre12', 'Kit preinstalación aire acondicionado caño cobre 1/4" y 1/2" x 3 m + aislante', 'kit 3m', 58500],
+    ['cli-kit-pre58', 'Kit preinstalación aire acondicionado caño cobre 3/8" y 5/8" x 3 m + aislante', 'kit 3m', 74500],
+    ['cli-caja-pre', 'Caja de preinstalación embutir aire acondicionado con desagüe', 'unidad', 14800],
+    ['cli-mens-45', 'Par de ménsulas reforzadas para unidad exterior AA 45 cm', 'par', 16500],
+    ['cli-mens-55', 'Par de ménsulas reforzadas para unidad exterior AA 55 cm (4500-6300W)', 'par', 22500],
+    ['cli-cald-24d', 'Caldera mural dual tiro forzado 24.000 kcal/h (Peisa Diva / Baxi)', 'equipo', 1980000],
+    ['cli-cald-28d', 'Caldera mural dual condensación 28.000 kcal/h (Peisa / Ariston)', 'equipo', 2450000],
+    ['cli-cald-32d', 'Caldera mural dual 32.000 kcal/h calefacción + ACS (Baxi / Peisa)', 'equipo', 2680000],
+    ['cli-cald-solo', 'Caldera mural solo calefacción 30.000 kcal/h', 'equipo', 2180000],
+    ['cli-rad-el500', 'Radiador aluminio inyectado 500 mm (por elemento)', 'elemento', 29500],
+    ['cli-rad-el600', 'Radiador aluminio inyectado 600 mm (por elemento)', 'elemento', 34500],
+    ['cli-rad-8el', 'Batería radiador aluminio 500 mm x 8 elementos + kit válvulas', 'batería', 285000],
+    ['cli-rad-10el', 'Batería radiador aluminio 500 mm x 10 elementos + kit válvulas', 'batería', 345000],
+    ['cli-toall-80', 'Toallero radiador calefacción agua/eléctrico 80x50 cm cromo/blanco', 'unidad', 245000],
+    ['cli-toall-120', 'Toallero radiador calefacción agua/eléctrico 120x50 cm', 'unidad', 315000],
+    ['cli-pex-100', 'Caño PEX-a con barrera de oxígeno Ø 20 mm piso radiante (rollo 100 m)', 'rollo 100m', 245000],
+    ['cli-pex-200', 'Caño PEX-a con barrera de oxígeno Ø 20 mm piso radiante (rollo 200 m)', 'rollo 200m', 468000],
+    ['cli-col-4v', 'Colector piso radiante bronce/inox 4 circuitos con caudalímetros + gabinete', 'kit', 295000],
+    ['cli-col-6v', 'Colector piso radiante 6 circuitos con caudalímetros + gabinete', 'kit', 375000],
+    ['cli-col-8v', 'Colector piso radiante 8 circuitos con caudalímetros + gabinete', 'kit', 455000],
+    ['cli-col-10v', 'Colector piso radiante 10 circuitos con caudalímetros + gabinete', 'kit', 535000],
+    ['cli-film-pr', 'Placa aislante con tetones p/piso radiante EPS 25 mm (m²)', 'm²', 18500],
+    ['cli-term-wifi', 'Termostato digital programable WiFi caldera / piso radiante', 'unidad', 89500],
+    ['cli-est-2000', 'Estufa calefactor tiro balanceado 2.000 kcal/h (Eskabe / Longvie)', 'unidad', 278000],
+    ['cli-est-3000', 'Estufa calefactor tiro balanceado 3.000 kcal/h (Eskabe / Orbis)', 'unidad', 325000],
+    ['cli-est-4000', 'Estufa calefactor tiro balanceado 4.000 kcal/h (Longvie / Eskabe)', 'unidad', 385000],
+    ['cli-est-5000', 'Estufa calefactor tiro balanceado 5.000 kcal/h (Eskabe / Longvie)', 'unidad', 445000],
+    ['cli-est-6000', 'Estufa calefactor tiro balanceado 6.000 kcal/h', 'unidad', 515000],
+    ['cli-sala-9k', 'Salamandra a leña doble combustión 9.000 kcal (Tromen / Ñuke)', 'unidad', 645000],
+    ['cli-sala-15k', 'Salamandra a leña doble combustión 15.000 kcal + kit conductos', 'unidad', 985000],
+    ['cli-camp-60', 'Campana extractora cocina acero inox 60 cm motor doble turbina', 'unidad', 285000],
+    ['cli-camp-90', 'Campana extractora cocina acero inox 90 cm isla / pared', 'unidad', 465000],
+    ['cli-ext-bano', 'Extractor de aire silencioso p/baño Ø 100/120 mm c/persiana', 'unidad', 48500],
+    ['cli-sol-tt150', 'Termotanque solar tubos de vacío 150 L acero inox (3-4 personas)', 'equipo', 695000],
+    ['cli-sol-tt200', 'Termotanque solar tubos de vacío 200 L acero inox (4-5 personas)', 'equipo', 845000],
+    ['cli-sol-tt250', 'Termotanque solar tubos de vacío 250 L acero inox (5-6 personas)', 'equipo', 985000],
+    ['cli-sol-tt300', 'Termotanque solar tubos de vacío 300 L acero inox', 'equipo', 1145000],
+    ['cli-sol-hp200', 'Termotanque solar presurizado Heat Pipe 200 L (alta presión)', 'equipo', 1390000],
+    ['cli-sol-hp300', 'Termotanque solar presurizado Heat Pipe 300 L', 'equipo', 1780000],
+    ['cli-sol-res', 'Kit controlador digital + resistencia eléctrica apoyo termotanque solar', 'kit', 118000],
+    ['cli-sol-pan450', 'Panel solar fotovoltaico monocristalino Tier-1 450 W (Jinko/Canadian)', 'panel', 245000],
+    ['cli-sol-pan550', 'Panel solar fotovoltaico monocristalino PERC/N-Type 550 W', 'panel', 285000],
+    ['cli-sol-pan600', 'Panel solar fotovoltaico bifacial monocristalino 600 W', 'panel', 325000],
+    ['cli-sol-inv3k', 'Inversor solar híbrido 3 kW 24V MPPT (Growatt / GoodWe / Voltronic)', 'equipo', 1085000],
+    ['cli-sol-inv5k', 'Inversor solar híbrido / on-grid 5 kW 48V MPPT WiFi', 'equipo', 1680000],
+    ['cli-sol-inv8k', 'Inversor solar híbrido 8 kW 48V doble MPPT (vivienda completa)', 'equipo', 2650000],
+    ['cli-sol-inv10t', 'Inversor solar on-grid trifásico 10 kW comercial/industrial', 'equipo', 2980000],
+    ['cli-sol-bat5k', 'Batería litio LiFePO4 48V 100Ah (5.12 kWh) rack/pared Pylontech/Dyness', 'unidad', 2380000],
+    ['cli-sol-bat12v', 'Batería ciclo profundo AGM/Gel 12V 200Ah energía solar', 'unidad', 485000],
+    ['cli-sol-est4', 'Estructura aluminio anodizado montaje techo chapa/losa x 4 paneles', 'kit', 215000],
+    ['cli-sol-prot', 'Tablero protecciones DC/AC solar (DPS + fusibles + térmica)', 'tablero', 185000],
+    ['cli-sol-cab6', 'Cable solar fotovoltaico doble aislación UV 6 mm² (rollo 50 m)', 'rollo 50m', 148000],
+    ['cli-bom-rowa9', 'Bomba presurizadora Rowa Tango SFL 9 (hasta 2 baños)', 'equipo', 345000],
+    ['cli-bom-rowa14', 'Bomba presurizadora Rowa Tango SFL 14 (hasta 3 baños)', 'equipo', 418000],
+    ['cli-bom-rowa20', 'Bomba presurizadora Rowa Tango SFL 20 (hasta 4 baños)', 'equipo', 515000],
+    ['cli-bom-rowa24', 'Bomba presurizadora Rowa Inteligent 20/24 electrónica', 'equipo', 745000],
+    ['cli-bom-grun', 'Bomba presurizadora Grundfos UPA 15-90 / Scala2 inverter', 'equipo', 985000],
+    ['cli-bom-cen05', 'Bomba centrífuga elevadora 0.5 HP (Motorarg / Pedrollo / Czerweny)', 'equipo', 165000],
+    ['cli-bom-cen075', 'Bomba centrífuga elevadora 0.75 HP monofásica', 'equipo', 198000],
+    ['cli-bom-cen10', 'Bomba centrífuga elevadora 1 HP monofásica caudal alto', 'equipo', 238000],
+    ['cli-bom-cen15', 'Bomba centrífuga elevadora 1.5 HP edificio/riego', 'equipo', 318000],
+    ['cli-bom-cen20', 'Bomba centrífuga elevadora 2 HP trifásica/monofásica', 'equipo', 395000],
+    ['cli-bom-per05', 'Bomba periférica elevadora 0.5 HP uso doméstico', 'equipo', 98500],
+    ['cli-bom-sum10', 'Bomba sumergible pozo profundo 4" 1 HP + tablero arranque', 'equipo', 395000],
+    ['cli-bom-sum15', 'Bomba sumergible pozo profundo 4" 1.5 HP + tablero arranque', 'equipo', 485000],
+    ['cli-bom-sum20', 'Bomba sumergible pozo profundo 4" 2 HP perforación rural/barrio', 'equipo', 595000],
+    ['cli-bom-sum30', 'Bomba sumergible pozo profundo 4" 3 HP trifásica', 'equipo', 765000],
+    ['cli-bom-des05', 'Bomba sumergible desagote aguas limpias 0.5 HP con flotante', 'equipo', 148000],
+    ['cli-bom-clo10', 'Bomba sumergible cloacal / trituradora 1 HP hierro fundido', 'equipo', 385000],
+    ['cli-bom-hid24', 'Tanque hidroneumático membrana 24 L + presostato y manómetro', 'kit', 118000],
+    ['cli-bom-hid60', 'Tanque hidroneumático membrana 60 L vertical', 'unidad', 215000],
+    ['cli-bom-hid100', 'Tanque hidroneumático membrana 100 L vertical', 'unidad', 318000],
+    ['cli-bom-press', 'Controlador automático Presscontrol / flujo bomba agua', 'unidad', 56500],
+    ['cli-bom-flot', 'Automático de tanque flotante eléctrico con cable 3 m', 'unidad', 18500]
+  ].forEach(([id, mat, uni, ars]) => add(id, 'Climatización, Solar y Bombas', mat, uni, ars, CLI_REF));
+  // Additional HVAC ducts, grilles, copper coils & solar kits
+  [
+    ['cli-cobre-14', 'Caño de cobre refrigeración 1/4" rollo x 15 m', 'rollo 15m', 82500],
+    ['cli-cobre-38', 'Caño de cobre refrigeración 3/8" rollo x 15 m', 'rollo 15m', 124000],
+    ['cli-cobre-12', 'Caño de cobre refrigeración 1/2" rollo x 15 m', 'rollo 15m', 168000],
+    ['cli-cobre-58', 'Caño de cobre refrigeración 5/8" rollo x 15 m', 'rollo 15m', 218000],
+    ['cli-cond-flex', 'Conducto flexible aislado aluminio Ø 200 mm x 10 m (aire central)', 'caja 10m', 94500],
+    ['cli-rej-dif', 'Difusor / rejilla inyección aire aluminio 30x15 cm', 'unidad', 38500],
+    ['cli-vrv-14k', 'Equipo central baja silueta / conductos Inverter 14.000 kcal', 'equipo', 4250000],
+    ['cli-kit-sol3k', 'Kit solar fotovoltaico completo 3 kW (6 paneles 550W + inversor + est.)', 'kit completo', 3250000],
+    ['cli-kit-sol5k', 'Kit solar fotovoltaico completo 5 kW (10 paneles 550W + inversor + bat.)', 'kit completo', 7450000],
+    ['cli-carg-ev7', 'Cargador vehicular eléctrico Wallbox 7.4 kW monofásico Tipo 2', 'equipo', 1180000],
+    ['cli-vent-ind', 'Extractor eólico techo galvanizado Ø 400 mm (galpones)', 'unidad', 142000],
+    ['cli-vent-600', 'Extractor eólico techo galvanizado Ø 600 mm (nave industrial)', 'unidad', 228000],
+    ['cli-calef-el', 'Panel calefactor eléctrico bajo consumo vitroconvector 2000W', 'unidad', 185000],
+    ['cli-cort-aire', 'Cortina de aire comercial 120 cm con control remoto', 'equipo', 345000],
+    ['cli-deshum', 'Deshumidificador eléctrico ambientes/obra 20 L/día', 'equipo', 485000],
+    ['cli-termo-el80', 'Termotanque eléctrico alta recuperación 80 L (Rheem/Señorial)', 'equipo', 365000],
+    ['cli-termo-el120', 'Termotanque eléctrico 120 L pie/colgar (Rheem/Saiar)', 'equipo', 445000],
+    ['cli-termo-gas80', 'Termotanque gas multigas 80 L (Rheem/Eskabe/Saiar)', 'equipo', 425000],
+    ['cli-termo-gas120', 'Termotanque gas alta recuperación 120 L (Rheem/Sherman)', 'equipo', 545000],
+    ['cli-termo-gas160', 'Termotanque gas alta recuperación 160 L (Rheem)', 'equipo', 725000],
+    ['cli-calefon-14', 'Calefón a gas 14 L tiro natural / forzado sin piloto (Orbis/Longvie)', 'equipo', 465000],
+    ['cli-abland-30', 'Ablandador de agua automático resina 30 L (sarro vivienda)', 'equipo', 845000],
+    ['cli-filtro-sed', 'Filtro de sedimentos / carbón activado entrada de casa 10" + cartucho', 'kit', 68500],
+    ['cli-uv-agua', 'Esterilizador de agua UV 6 GPM p/agua de pozo', 'equipo', 245000],
+    ['cli-osmosis', 'Purificador ósmosis inversa bajo mesada 5 etapas', 'equipo', 365000],
+    ['cli-valv-mez', 'Válvula mezcladora termostática solar 3/4" (protección quemaduras)', 'unidad', 64500],
+    ['cli-vaso-exp18', 'Vaso de expansión calefacción / solar 18 L', 'unidad', 89500],
+    ['cli-bomba-circ', 'Bomba circuladora calefacción / solar 3 velocidades Grundfos/Wilo', 'equipo', 215000],
+    ['cli-caño-c110', 'Conducto acero inox doble pared salamandra Ø 6" x 1 m', 'tramo 1m', 48500],
+    ['cli-sombr-in', 'Sombrerete venturi acero inox chimenea / salamandra Ø 6"', 'unidad', 44500],
+    ['cli-estufa-pat', 'Calefactor exterior hongo gas garrafa 10.000 kcal', 'equipo', 385000],
+    ['cli-piso-elec', 'Malla calefactora eléctrica bajo piso radiante 150 W/m² (kit 5 m²)', 'kit 5m²', 295000],
+    ['cli-piso-elec10', 'Malla calefactora eléctrica bajo piso radiante 150 W/m² (kit 10 m²)', 'kit 10m²', 525000],
+    ['cli-recuper', 'Recuperador de calor ventilación mecánica vivienda', 'equipo', 1480000],
+    ['cli-bomba-calor', 'Bomba de calor aerotermia agua caliente sanitaria 200 L', 'equipo', 2450000],
+    ['cli-kit-sol-bom', 'Kit bomba solar sumergible pozo 1 HP + 3 paneles + controlador MPPT', 'kit completo', 1890000],
+    ['cli-grupo-gas', 'Generador a gas natural/envasado automático 10 kVA vivienda', 'equipo', 5450000],
+    ['cli-tab-transf', 'Tablero transferencia automática (TTA) grupo electrógeno 63A', 'tablero', 485000],
+    ['cli-ups-3kva', 'UPS online senoidal pura 3 kVA respaldo estudio/domótica', 'equipo', 895000],
+    ['cli-domo-rel', 'Módulo relé WiFi domótica riel DIN / caja 16A (Sonoff/Tuya)', 'unidad', 24500],
+    ['cli-domo-med', 'Medidor inteligente consumo eléctrico trifásico WiFi riel DIN', 'unidad', 98500]
+  ].forEach(([id, mat, uni, ars]) => add(id, 'Climatización, Solar y Bombas', mat, uni, ars, CLI_REF));
+
+  // =========================================================================
+  // 19. PISCINAS, EXTERIORES Y SUELOS (~135 SKUs)
+  // =========================================================================
+  const EXT_REF = 'Vulcano Oficial / Premoldeados Litoral / Bercomat / Ferrocons';
+  [
+    ['ext-pis-vc10', 'Filtro de piscina Vulcano VC-10 soplado c/multiválvula (hasta 25 m³)', 'unidad', 325000],
+    ['ext-pis-vc20', 'Filtro de piscina Vulcano VC-20 soplado c/multiválvula (hasta 40 m³)', 'unidad', 395000],
+    ['ext-pis-vc30', 'Filtro de piscina Vulcano VC-30 soplado c/multiválvula (hasta 65 m³)', 'unidad', 485000],
+    ['ext-pis-vc50', 'Filtro de piscina Vulcano VC-50 laminado (hasta 100 m³)', 'unidad', 645000],
+    ['ext-pis-b05', 'Bomba autocebante piscina Vulcano BAE 050 0.5 HP', 'equipo', 295000],
+    ['ext-pis-b075', 'Bomba autocebante piscina Vulcano BAE 075 0.75 HP', 'equipo', 345000],
+    ['ext-pis-b10', 'Bomba autocebante piscina Vulcano BAE 100 1 HP', 'equipo', 398000],
+    ['ext-pis-b15', 'Bomba autocebante piscina Vulcano BAE 150 1.5 HP', 'equipo', 485000],
+    ['ext-pis-skim', 'Skimmer boca ancha piscina Vulcano ABS hormigón', 'unidad', 68500],
+    ['ext-pis-ret', 'Retorno orientable piscina ABS 1 1/2" (Vulcano)', 'unidad', 14500],
+    ['ext-pis-fondo', 'Toma de fondo antivórtice piscina ABS', 'unidad', 22500],
+    ['ext-pis-asp', 'Toma de aspiración barrefondo piscina', 'unidad', 15800],
+    ['ext-pis-led18', 'Luminaria subacuática LED RGB 18W acero inox + nicho 12V', 'unidad', 118000],
+    ['ext-pis-led35', 'Luminaria subacuática LED RGB 35W alta potencia + control WiFi', 'unidad', 175000],
+    ['ext-pis-trafo', 'Transformador seguridad 220V/12V 100W estanco luces piscina', 'unidad', 54500],
+    ['ext-pis-casil', 'Casilla premoldeada / PRFV enterrable p/equipo filtrado piscina', 'unidad', 285000],
+    ['ext-pis-cuarz', 'Arena de cuarzo calibrada filtro piscina bolsa x 25 kg', 'bolsa 25kg', 16500],
+    ['ext-pis-clor', 'Clorador salino automático p/piscina hasta 50 m³', 'equipo', 1180000],
+    ['ext-pis-cal-s', 'Colector solar climatizador piscina polipropileno 1.20x3 m (módulo)', 'módulo', 185000],
+    ['ext-pis-bc10', 'Bomba de calor inverter climatización piscina 10 kW (hasta 40 m³)', 'equipo', 2450000],
+    ['ext-pis-bc15', 'Bomba de calor inverter climatización piscina 15 kW (hasta 65 m³)', 'equipo', 3250000],
+    ['ext-pis-calg', 'Caldera climatizadora de piscina a gas 35.000 kcal (Peisa/Caldaia)', 'equipo', 2180000],
+    ['ext-pis-ven-m', 'Revestimiento venecita mezcla celeste/azul piscina (por m²)', 'm²', 44500],
+    ['ext-pis-ven-b', 'Revestimiento venecita Bali / verde piedra piscina (por m²)', 'm²', 56500],
+    ['ext-pis-past', 'Pastina impermeable epoxi / piscina Klaukol / Weber x 5 kg', 'bolsa 5kg', 29500],
+    ['ext-pis-pint4', 'Pintura piscina caucho clorado / base acuosa Plavicon/Tersuave x 4 L', 'lata 4L', 58500],
+    ['ext-pis-pint20', 'Pintura piscina caucho clorado / acrílica x 20 L', 'balde 20L', 248000],
+    ['ext-pis-borde', 'Borde atérmico antideslizante tipo ballena 50x50 cm (unidad)', 'unidad', 14800],
+    ['ext-pis-borl', 'Borde atérmico tipo L recto moderno 50x50 cm (unidad)', 'unidad', 16500],
+    ['ext-pis-esq', 'Esquinero atérmico antideslizante piscina 50x50 cm', 'unidad', 18900],
+    ['ext-pis-sol', 'Baldosa solarium atérmica antideslizante 50x50 cm (por m² · 4 u)', 'm²', 48500],
+    ['ext-pis-esc3', 'Escalera piscina acero inoxidable 3 peldaños antideslizantes', 'unidad', 295000],
+    ['ext-pis-casc', 'Cascada acero inoxidable espejo de agua 60 cm p/piscina', 'unidad', 345000],
+    ['ext-pis-manta', 'Manta térmica solar burbuja 400 micrones piscina (por m²)', 'm²', 16800],
+    ['ext-pis-cerco', 'Cerco perimetral removible seguridad niños piscina (por ml instalado)', 'ml', 64500],
+    ['ext-pis-fib6', 'Casco piscina fibra de vidrio PRFV 6x3 m (sin excavación)', 'casco', 4650000],
+    ['ext-pis-fib8', 'Casco piscina fibra de vidrio PRFV 8x4 m (sin excavación)', 'casco', 6850000],
+    ['ext-ado-hol6g', 'Adoquín intertrabado hormigón Holanda 6 cm gris tránsito liviano (m²)', 'm²', 23800],
+    ['ext-ado-hol6c', 'Adoquín intertrabado hormigón Holanda 6 cm color rojo/negro (m²)', 'm²', 27500],
+    ['ext-ado-uni8g', 'Adoquín intertrabado hormigón Uni 8 cm tránsito pesado (m²)', 'm²', 29800],
+    ['ext-ado-uni8c', 'Adoquín intertrabado hormigón Uni 8 cm color (m²)', 'm²', 34500],
+    ['ext-ado-cesp', 'Block césped hormigón premoldeado estacionamiento 40x40x8 cm (m²)', 'm²', 26500],
+    ['ext-cordon-h', 'Cordón cuneta / bordeador hormigón premoldeado 100x25x10 cm', 'unidad', 14800],
+    ['ext-los-40g', 'Loseta hormigón vereda 40x40 cm gris 4 panes / bastón (m²)', 'm²', 21500],
+    ['ext-los-40c', 'Loseta granítica pulida vereda 40x40 cm (m²)', 'm²', 34500],
+    ['ext-podo-guia', 'Baldosa podotáctil guía / prevención Ley 24.314 40x40 cm (unidad)', 'unidad', 9800],
+    ['ext-porfido', 'Adoquín piedra pórfido patagónico 10x10 cm (por m²)', 'm²', 49500],
+    ['ext-laja-sl', 'Piedra laja San Luis / Neuquén irregular revestimiento/piso (m²)', 'm²', 36500],
+    ['ext-deck-wpc', 'Deck sintético WPC co-extruido libre mantenimiento (por m² tabla)', 'm²', 89500],
+    ['ext-deck-viga', 'Viga / clavador WPC o aluminio base deck exterior x 2.20 m', 'tira', 19500],
+    ['ext-deck-clip', 'Kit clips ocultos acero inox + tornillos para deck WPC (bolsa x 50)', 'bolsa x50', 24500],
+    ['ext-deck-lap', 'Deck madera dura Lapacho / Guayubira 1"x4" cepillado (por m²)', 'm²', 96500],
+    ['ext-deck-euc', 'Deck madera Eucalyptus Grandis impregnado CCA 1"x4" (por m²)', 'm²', 42500],
+    ['ext-cesp-s20', 'Césped sintético decorativo 20 mm tráfico medio (por m²)', 'm²', 24500],
+    ['ext-cesp-s30', 'Césped sintético alta densidad 30 mm 4 tonos UV (por m²)', 'm²', 34500],
+    ['ext-cesp-s40', 'Césped sintético premium 40 mm jardín/solarium (por m²)', 'm²', 46500],
+    ['ext-tej-150', 'Tejido alambre romboidal galvanizado alt. 1.50 m cal. 14.5 (rollo 10 m)', 'rollo 10m', 74500],
+    ['ext-tej-180', 'Tejido alambre romboidal galvanizado alt. 1.80 m cal. 14.5 (rollo 10 m)', 'rollo 10m', 89500],
+    ['ext-tej-200', 'Tejido alambre romboidal galvanizado alt. 2.00 m cal. 14 (rollo 10 m)', 'rollo 10m', 108500],
+    ['ext-reja-mod', 'Panel reja electrosoldada plegada 2.50x2.00 m pintada negra/verde', 'panel', 92500],
+    ['ext-post-h24', 'Poste hormigón premoldeado recto 2.40 m p/cerco olímpico', 'unidad', 21500],
+    ['ext-post-hol', 'Poste hormigón premoldeado olímpico c/brazo 45° 2.80 m', 'unidad', 28500],
+    ['ext-post-esq', 'Poste hormigón esquinero / refuerzo pesado 2.80 m', 'unidad', 38500],
+    ['ext-zoc-h', 'Placa zócalo hormigón premoldeado 2.00x0.30 m base tejido', 'unidad', 18500],
+    ['ext-tap-prem', 'Tapial / cerco premoldeado hormigón liso o ladrillo (por m²)', 'm²', 42500],
+    ['ext-concert', 'Alambre concertina acero inoxidable doble vuelta Ø 45 cm (rollo 10 m)', 'rollo 10m', 78500],
+    ['ext-cerco-el', 'Kit cerco eléctrico perimetral energizador 10.000V + 40 m 6 hilos', 'kit', 365000],
+    ['ext-mot-c500', 'Motor portón corredizo PPA / SEG 500 kg + 3 m cremallera + 2 controles', 'kit', 345000],
+    ['ext-mot-c800', 'Motor portón corredizo rápido JetFlex / 800 kg + 4 m cremallera', 'kit', 485000],
+    ['ext-mot-c1200', 'Motor portón corredizo industrial 1200 kg piñón acero', 'kit', 685000],
+    ['ext-mot-lev', 'Motor portón levadizo torsión PPA / SEG + 2 controles', 'kit', 425000],
+    ['ext-mot-bat', 'Kit motor doble brazo portón batiente 2 hojas hasta 3 m', 'kit', 565000],
+    ['ext-crem-m', 'Cremallera nylon/acero para portón corredizo x 1 m', 'metro', 14800],
+    ['ext-geo-150', 'Geotextil no tejido 150 g/m² drenajes y suelos (por m²)', 'm²', 3400],
+    ['ext-geo-200', 'Geotextil no tejido 200 g/m² vial/estabilización (por m²)', 'm²', 4400],
+    ['ext-geo-300', 'Geotextil no tejido 300 g/m² alta resistencia (por m²)', 'm²', 6200],
+    ['ext-dren-110', 'Caño corrugado perforado drenaje pluvial Ø 110 mm (rollo 50 m)', 'rollo 50m', 198000],
+    ['ext-dren-160', 'Caño corrugado perforado drenaje pluvial Ø 160 mm (rollo 50 m)', 'rollo 50m', 345000],
+    ['ext-rej-lin1', 'Canaleta desagüe lineal PVC + rejilla acero inox/aluminio 1 m', 'metro', 34500],
+    ['ext-rej-veh', 'Canaleta desagüe lineal hormigón polímero + rejilla fundición tránsito', 'metro', 78500],
+    ['ext-cam-sep1', 'Cámara séptica premoldeada hormigón / PEAD 1.000 L', 'unidad', 265000],
+    ['ext-cam-sep2', 'Cámara séptica PEAD reforzada 2.000 L', 'unidad', 445000],
+    ['ext-bio-600', 'Biodigestor autolimpiable Rotoplas 600 L (hasta 5 personas)', 'unidad', 565000],
+    ['ext-bio-1300', 'Biodigestor autolimpiable Rotoplas 1.300 L (hasta 10 personas)', 'unidad', 895000],
+    ['ext-bio-3000', 'Biodigestor autolimpiable Rotoplas 3.000 L (complejo/cabinas)', 'unidad', 1850000],
+    ['ext-cist-1100', 'Tanque cisterna enterrable tricapa Rotoplas/Affinity 1.100 L', 'unidad', 385000],
+    ['ext-cist-2500', 'Tanque cisterna enterrable reforzado 2.500 L', 'unidad', 795000],
+    ['ext-cist-5000', 'Tanque cisterna enterrable / reserva incendio 5.000 L', 'unidad', 1580000],
+    ['ext-pozo-an', 'Anillo hormigón premoldeado p/pozo absorbente Ø 1.20x0.50 m', 'unidad', 42500],
+    ['ext-tapa-pozo', 'Tapa hormigón armado p/pozo absorbente Ø 1.30 m c/inspección', 'unidad', 64500],
+    ['ext-rieg-prog', 'Programador riego automático 4/6 zonas exterior (Hunter/Rain Bird)', 'unidad', 165000],
+    ['ext-rieg-wifi', 'Programador riego automático WiFi 8 zonas inteligente', 'unidad', 295000],
+    ['ext-rieg-eval', 'Electroválvula riego automático 1" 24V (Hunter PGV / Rain Bird)', 'unidad', 54500],
+    ['ext-rieg-asp', 'Aspersor emergente Pop-Up rotor alcance 6-12 m (Hunter PGP)', 'unidad', 34500],
+    ['ext-rieg-tob', 'Tobera emergente riego 4" + boquilla regulable MP Rotator', 'unidad', 18500],
+    ['ext-rieg-k6', 'Manguera polietileno riego K6 Ø 25 mm (rollo 100 m)', 'rollo 100m', 112000],
+    ['ext-rieg-got', 'Manguera riego por goteo integrado c/30 cm Ø 16 mm (rollo 100 m)', 'rollo 100m', 74500],
+    ['ext-rieg-arq', 'Arqueta / caja portaválvulas subterránea jardín rectangular', 'unidad', 48500],
+    ['ext-tierra-m3', 'Tierra negra fértil zarandeada para parquización (por m³)', 'm³', 38500],
+    ['ext-grama-m2', 'Césped natural en panes / champas Grama Bahiana (por m²)', 'm²', 9500],
+    ['ext-berm-m2', 'Césped natural en panes Bermuda / Tifway sol pleno (por m²)', 'm²', 10800],
+    ['ext-grava-dec', 'Piedra decorativa mármol blanco / granza jardín bolsa x 25 kg', 'bolsa 25kg', 14800],
+    ['ext-durm-q', 'Durmiente quebracho colorado paisajismo/escalón 2.70 m', 'unidad', 78500],
+    ['ext-perg-euc', 'Pérgola estructura madera laminada / hierro galería (material por m²)', 'm²', 128000],
+    ['ext-parr-prem', 'Parrilla premoldeada hormigón refractario 1.40 m con campana', 'unidad', 485000],
+    ['ext-parr-her', 'Herraje parrilla enlozado / inox 1.20 m con elevador manivela', 'unidad', 295000],
+    ['ext-horno-bar', 'Horno de barro / tromen gourmet refractario exterior Ø 90 cm', 'unidad', 565000],
+    ['ext-pil-luz', 'Pilar premoldeado de luz monofásico reglamentario ENERSA/EPE', 'unidad', 245000],
+    ['ext-pil-trif', 'Pilar premoldeado de luz trifásico reglamentario c/gabinete', 'unidad', 345000],
+    ['ext-gab-gas', 'Gabinete nicho medidor gas natural aprobado 50x40x30 cm puerta inox', 'unidad', 78500]
+  ].forEach(([id, mat, uni, ars]) => add(id, 'Piscinas, Exteriores y Suelos', mat, uni, ars, EXT_REF));
+  // Additional precast slabs, pavers & perimeter steel/concrete elements
+  [
+    ['ext-alc-40', 'Caño hormigón armado alcantarilla Ø 400 mm x 1 m', 'unidad', 64500],
+    ['ext-alc-60', 'Caño hormigón armado alcantarilla Ø 600 mm x 1 m', 'unidad', 112000],
+    ['ext-alc-80', 'Caño hormigón armado alcantarilla Ø 800 mm x 1 m', 'unidad', 178000],
+    ['ext-gav-1x1', 'Gavión malla hexagonal triple torsión galvanizado 2x1x1 m', 'unidad', 128000],
+    ['ext-malla-som', 'Media sombra 80% / 90% protección UV 4.20 m ancho (por ml)', 'ml', 12400],
+    ['ext-vela-som', 'Toldo vela tensada sombra impermeable 4x4 m + kit anclaje inox', 'kit', 148000],
+    ['ext-farol-led', 'Columna / farola LED exterior jardín 3 m aluminio negro 50W', 'unidad', 185000],
+    ['ext-bol-led', 'Bolardo luminaria LED sendero exterior 60 cm IP65 12W', 'unidad', 62500],
+    ['ext-ref-sol100', 'Reflector LED solar autónomo c/panel 100W alumbrado obra/patio', 'unidad', 89500],
+    ['ext-ref-sol200', 'Reflector LED solar autónomo c/panel 200W alumbrado perimetral', 'unidad', 135000],
+    ['ext-bco-horm', 'Banco urbano hormigón visto premoldeado 1.80 m', 'unidad', 195000],
+    ['ext-mac-fib', 'Macetero arquitectónico fibrocemento cúbico 60x60 cm', 'unidad', 84500],
+    ['ext-bord-cesp', 'Bordeador separador césped/piedra PVC flexible rollo x 10 m', 'rollo 10m', 24500],
+    ['ext-malla-ant', 'Malla antimaleza geotextil negra 100 g/m² 2 m ancho (por ml)', 'ml', 4800],
+    ['ext-pied-boch', 'Canto rodado bocha blanca decorativa bolsa x 25 kg', 'bolsa 25kg', 16800],
+    ['ext-corteza', 'Corteza de pino chips paisajismo bolsa x 50 dm³', 'bolsa', 14200],
+    ['ext-piso-goma', 'Baldosa caucho reciclado antigolpe 50x50 cm esp. 25 mm (m²)', 'm²', 54500],
+    ['ext-est-suel', 'Servicio estudio de suelos geotécnico (3 sondeos SPT + informe)', 'estudio', 1450000],
+    ['ext-mensura', 'Honorario referencia agrimensura / amojonamiento lote urbano', 'servicio', 680000],
+    ['ext-perf-agua', 'Perforación pozo de agua encamisado PVC 115 mm (por metro)', 'metro', 98000],
+    ['ext-est-mol', 'Alquiler / servicio topografía relevamiento planialtimétrico lote', 'servicio', 385000],
+    ['ext-demol-m2', 'Servicio demolición estructura tradicional con retiro escombros (m²)', 'm²', 92000],
+    ['ext-exc-pis', 'Servicio excavación mecánica pileta + retiro tierra (por m³)', 'm³', 32500],
+    ['ext-nivel-m2', 'Servicio nivelación, destape y compactación terreno c/tosca (m²)', 'm²', 16800],
+    ['ext-platea-m2', 'Referencia mano de obra + hormigón platea H21 15 cm armada (m²)', 'm²', 148000]
+  ].forEach(([id, mat, uni, ars]) => add(id, 'Piscinas, Exteriores y Suelos', mat, uni, ars, EXT_REF));
 
   // Deduplicate by id just in case
   const seen = new Set();
