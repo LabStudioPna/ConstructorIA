@@ -632,3 +632,127 @@ table.obra-table tr:last-child td { border-bottom: 0; }
   .hide-mobile { display: none !important; }
   .app-main { padding: var(--sp-2) 12px 110px; }
 }
+
+/* ==========================================================================
+   CIFRAS REFERENCE HUB (m² · UOCRA · Unitarios · CAC · API Pública)
+   ========================================================================== */
+.cifras-subnav {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 4px 2px 12px;
+  margin-bottom: 14px;
+}
+.cifras-subnav::-webkit-scrollbar { display: none; }
+
+.cifras-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-glass-light);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.16s ease;
+}
+.cifras-pill:hover {
+  border-color: var(--brand-bright, #C87D2F);
+  color: var(--text);
+}
+.cifras-pill.active {
+  background: linear-gradient(135deg, #8A5A2B, #6B4226);
+  border-color: #C87D2F;
+  color: #FFFDF8 !important;
+  box-shadow: 0 4px 12px rgba(107, 66, 38, 0.28);
+}
+
+.cifras-subview { display: none; }
+.cifras-subview.active { display: block; animation: fadeSlide 0.2s ease; }
+
+.m2-tip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.m2-tip-card {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-glass-light);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.16s ease, transform 0.16s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.m2-tip-card:hover {
+  border-color: var(--brand-bright, #C87D2F);
+  transform: translateY(-1px);
+}
+.m2-tip-card.active {
+  border-color: #C87D2F;
+  box-shadow: inset 0 0 0 1px #C87D2F;
+}
+.m2-tip-card small { font-size: 11px; color: var(--text-muted); }
+.m2-tip-card strong { font-size: 15px; color: var(--text); }
+.m2-tip-card .m2-tip-price { font-size: 16px; font-weight: 700; color: var(--brand-bright, #C87D2F); }
+
+.inc-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.inc-bar {
+  flex: 1;
+  min-width: 54px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.22);
+  overflow: hidden;
+}
+.inc-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #8A5A2B, #E09132);
+}
+
+.api-code-box {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.92);
+  color: #E2E8F0;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 360px;
+}
+.api-endpoint-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-glass-light);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  word-break: break-all;
+}
+

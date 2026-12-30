@@ -10,6 +10,7 @@
   const N8N = {
     PRECIOS_MACRO: 'https://vps-6064485-x.dattaweb.com/webhook/constructoria-precios',
     INDICE: 'https://vps-6064485-x.dattaweb.com/webhook/constructoria-indice',
+    API_REF: 'https://vps-6064485-x.dattaweb.com/webhook/constructoria-api',
     BUSCAR: 'https://vps-6064485-x.dattaweb.com/webhook/constructoria-buscar',
     WAZE: 'https://vps-6064485-x.dattaweb.com/webhook/constructoria-waze',
     AUTH: 'https://vps-6064485-x.dattaweb.com/webhook/constructoria-auth',
@@ -442,12 +443,30 @@
     populateBudgetDropdown();
   }
 
+  function mergeLiveIndex(liveObj) {
+    const base = SEED ? SEED.buildIndex(selectedProv, dolarOficial) : { provincia: selectedProv, dolar_oficial_ref: dolarOficial, materiales: FALLBACK_INDEX };
+    if (!liveObj || !Array.isArray(liveObj.materiales)) return base;
+    const liveMap = new Map(liveObj.materiales.map(m => [m.id, m]));
+    const merged = base.materiales.map(m => liveMap.has(m.id) ? Object.assign({}, m, liveMap.get(m.id)) : m);
+    liveObj.materiales.forEach(m => {
+      if (!merged.some(x => x.id === m.id)) merged.push(m);
+    });
+    return Object.assign({}, base, liveObj, {
+      total_catalogo: merged.length,
+      categorias: [...new Set(merged.map(x => x.categoria))],
+      materiales: merged
+    });
+  }
+
+  let onCifrasSync = () => {};
+
   async function refreshPrecios() {
     if (SEED) {
       indiceData = SEED.buildIndex(selectedProv, dolarOficial);
       populateAppCategories(indiceData.materiales);
       appVisibleLimit = 80;
       renderIndexUI();
+      onCifrasSync();
     }
     $('appIdxUpdated').textContent = 'Actualizando...';
     try {
@@ -457,15 +476,18 @@
       ]);
       if (rM && rM.ok) { macroData = rM; writeJSON('constructoria_macro_v3', macroData); renderMacroUI(); }
       if (rI && rI.ok && Array.isArray(rI.materiales) && rI.materiales.length > 500) {
-        indiceData = rI;
+        indiceData = mergeLiveIndex(rI);
         populateAppCategories(indiceData.materiales);
-        $('appIdxUpdated').textContent = 'Hoy ' + new Date(rI.actualizado).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
+        $('appIdxUpdated').textContent = 'Hoy ' + new Date(rI.actualizado || Date.now()).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
         renderIndexUI();
+        onCifrasSync();
       } else {
         $('appIdxUpdated').textContent = `Offline (${(indiceData.materiales || []).length.toLocaleString('es-AR')} ítems)`;
+        onCifrasSync();
       }
     } catch (_) {
       $('appIdxUpdated').textContent = `Offline (${(indiceData.materiales || []).length.toLocaleString('es-AR')} ítems)`;
+      onCifrasSync();
     }
   }
 
@@ -485,7 +507,7 @@
       const box = $('appLiveBox');
       if (q.length < 2) {
         box.style.display = 'block';
-        box.textContent = 'Escribí primero un artículo en el buscador (ej: tornillo T2, destornillador Bahco, tuerca M10) y volvé a presionar Buscar en Mercado Libre.';
+        box.textContent = 'Escribí primero un artículo en el buscador (ej: tornillo T2, andamio, PGC 100, membrana, bomba Rowa) y volvé a presionar Buscar en Mercado Libre.';
         $('appSearchMat').focus();
         return;
       }
@@ -498,10 +520,10 @@
           box.innerHTML = `<strong>🌐 En vivo para "${d.consulta}" (${d.muestras} publicaciones):</strong> Mín ${fmtARS(d.minimo)} · Prom <strong>${fmtARS(d.promedio)}</strong> · Máx ${fmtARS(d.maximo)}<br><span style="color:var(--ok);">🏷️ Más barato: ${d.ref_barata}</span> ${d.ref_url ? `<a href="${d.ref_url}" target="_blank" rel="noopener" style="color:var(--accent-bright);text-decoration:underline;">Ver ↗</a>` : ''} · <button type="button" id="addLiveToBudgetBtn" class="icon-btn" style="height:28px;font-size:12px;margin-left:6px;">+ Sumar al Presupuesto</button>`;
           $('addLiveToBudgetBtn')?.addEventListener('click', () => { addBudgetItem(d.consulta, 1, 'unidad', d.promedio); switchTab('presupuesto'); });
         } else {
-          box.textContent = `ℹ️ ${d?.fuente || 'Mostrando coincidencias desde el Súper Acopio de 1.644 ítems.'}`;
+          box.textContent = `ℹ️ ${d?.fuente || 'Mostrando coincidencias desde el Súper Acopio de 2.211 ítems (19 rubros).'}`;
         }
       } catch (_) {
-        box.textContent = 'ℹ️ Buscador externo no disponible ahora; ya tenés los 1.644 ítems disponibles offline abajo.';
+        box.textContent = 'ℹ️ Buscador externo no disponible ahora; ya tenés los 2.211 ítems disponibles offline abajo.';
       }
     });
   }
@@ -1363,11 +1385,397 @@ ${refSample}
   });
 
   // =========================================================================
+  // CIFRAS REFERENCE HUB (COSTO m² · UOCRA · UNITARIOS · CAC · API PÚBLICA)
+  // =========================================================================
+  const CIFRAS = window.CONSTRUCTORIA_CIFRAS;
+
+  function downloadCsvFile(filename, csvText) {
+    const blob = new Blob([csvText], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function switchCifrasSub(subName) {
+    document.querySelectorAll('.cifras-pill').forEach(p => {
+      const act = p.dataset.sub === subName;
+      p.classList.toggle('active', act);
+      p.setAttribute('aria-selected', act ? 'true' : 'false');
+    });
+    document.querySelectorAll('.cifras-subview').forEach(v => {
+      v.classList.toggle('active', v.id === 'sub-' + subName);
+    });
+  }
+
+  function initCifrasHub() {
+    if (!CIFRAS) return;
+
+    document.querySelectorAll('.cifras-pill').forEach(btn => {
+      btn.addEventListener('click', () => switchCifrasSub(btn.dataset.sub));
+    });
+
+    // Export current filtered materials to CSV
+    $('appExportMatCsvBtn')?.addEventListener('click', () => {
+      const mats = indiceData?.materiales || FALLBACK_INDEX;
+      const q = norm($('appSearchMat')?.value || '').trim();
+      const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+      const cat = $('appCatSel')?.value || '';
+      const filtered = mats.filter(m => {
+        if (cat && m.categoria !== cat) return false;
+        if (terms.length) {
+          const hay = norm(m.material + ' ' + m.categoria + ' ' + m.unidad + ' ' + (m.ref_barata || ''));
+          if (!terms.every(t => hay.includes(t))) return false;
+        }
+        return true;
+      });
+      const csv = CIFRAS.toCSV(filtered, [
+        { label: 'ID', key: 'id' },
+        { label: 'Rubro', key: 'categoria' },
+        { label: 'Artículo', key: 'material' },
+        { label: 'Unidad', key: 'unidad' },
+        { label: 'Mínimo ARS', key: 'minimo' },
+        { label: 'Promedio ARS', key: 'promedio' },
+        { label: 'Máximo ARS', key: 'maximo' },
+        { label: 'Ref. Más Barata', key: 'ref_barata' }
+      ]);
+      downloadCsvFile(`ConstructorIA-Materiales-${(selectedProv || 'Nacional').replace(/\s+/g, '_')}.csv`, csv);
+    });
+
+    // ---- 1. COSTO m² POR TIPOLOGÍA ----
+    const tipSel = $('m2TipologiaSel');
+    if (tipSel) {
+      tipSel.innerHTML = CIFRAS.TIPOLOGIAS.map(t => `<option value="${t.id}">${t.icono} ${t.nombre} (ref. ${t.m2Ref} m²)</option>`).join('');
+      tipSel.addEventListener('change', () => {
+        const t = CIFRAS.TIPOLOGIAS.find(x => x.id === tipSel.value);
+        if (t && $('m2SupInput')) $('m2SupInput').value = t.m2Ref;
+        renderM2Hub();
+      });
+    }
+    ['m2NivelSel', 'm2SupInput', 'm2ParInput', 'm2HonInput'].forEach(id => {
+      $(id)?.addEventListener('input', renderM2Hub);
+      $(id)?.addEventListener('change', renderM2Hub);
+    });
+
+    let lastM2Calc = null;
+    function renderM2Hub() {
+      if (!tipSel) return;
+      const calc = CIFRAS.calculateM2Budget({
+        tipologia: tipSel.value,
+        nivel: $('m2NivelSel')?.value || 'medio',
+        m2: Number($('m2SupInput')?.value || 130),
+        provincia: selectedProv || 'Entre Ríos',
+        dolarOficial,
+        parPct: Number($('m2ParInput')?.value || 0),
+        honorariosPct: Number($('m2HonInput')?.value ?? 6)
+      });
+      lastM2Calc = calc;
+      $('m2ProvBadge').textContent = `${calc.provincia} · Dólar ${fmtARS(dolarOficial)}`;
+      $('m2TipDesc').textContent = `${calc.tipologia.detalle} · Nivel ${calc.nivel.nombre}: ${calc.nivel.desc}`;
+      $('m2KpiArsM2').textContent = fmtARS(calc.arsM2);
+      $('m2KpiUsdM2').textContent = `USD ${calc.usdM2.toLocaleString('es-AR')} / m²`;
+      $('m2KpiTotal').textContent = fmtARS(calc.totalObraArs);
+      $('m2KpiTotalUsd').textContent = `USD ${calc.totalObraUsd.toLocaleString('es-AR')} · Plazo ${calc.tipologia.plazoMeses}`;
+      $('m2KpiMatMo').textContent = `${Math.round(calc.tipologia.matShare * 100)}% / ${Math.round(calc.tipologia.moShare * 100)}%`;
+      $('m2KpiMatMoSub').textContent = `Mat ${fmtARS(calc.materialesArs)} · MO ${fmtARS(calc.manoObraArs)}`;
+      $('m2HonLbl').textContent = `${calc.honorariosPct}%`;
+      $('m2KpiGrandTotal').textContent = fmtARS(calc.totalConHonorariosArs);
+      $('m2KpiHonVal').textContent = `Hon.: ${fmtARS(calc.honorariosArs)} (USD ${calc.totalConHonorariosUsd.toLocaleString('es-AR')})`;
+
+      $('m2IncBody').innerHTML = calc.incidencias.map(r => `<tr>
+        <td><strong>${r.rubro}</strong></td>
+        <td><div class="inc-bar-wrap"><span style="width:42px;font-weight:600;">${r.pct.toFixed(1)}%</span><div class="inc-bar"><div class="inc-bar-fill" style="width:${Math.min(100, r.pct * 3.5)}%;"></div></div></div></td>
+        <td class="num-col">${fmtARS(r.arsM2)}</td>
+        <td class="num-col"><strong>${fmtARS(r.ars)}</strong></td>
+        <td class="num-col" style="color:var(--text-secondary);">USD ${r.usd.toLocaleString('es-AR')}</td>
+      </tr>`).join('');
+
+      // Quick 8-typology comparison grid
+      $('m2CompNivelBadge').textContent = `${calc.nivel.nombre} · ${calc.provincia}`;
+      const grid = $('m2CompareGrid');
+      if (grid) {
+        grid.innerHTML = CIFRAS.TIPOLOGIAS.map(t => {
+          const c = CIFRAS.calculateM2Budget({
+            tipologia: t.id,
+            nivel: calc.nivel.id,
+            m2: t.m2Ref,
+            provincia: calc.provincia,
+            dolarOficial,
+            parPct: calc.parPct
+          });
+          return `<button type="button" class="m2-tip-card${t.id === calc.tipologia.id ? ' active' : ''}" data-tip="${t.id}">
+            <small>${t.icono} ${t.plazoMeses} · ref ${t.m2Ref} m²</small>
+            <strong>${t.corto}</strong>
+            <span class="m2-tip-price">${fmtARS(c.arsM2)} / m²</span>
+            <small>USD ${c.usdM2.toLocaleString('es-AR')}/m² · Total ${fmtARS(c.totalObraArs)}</small>
+          </button>`;
+        }).join('');
+        grid.querySelectorAll('.m2-tip-card').forEach(card => {
+          card.addEventListener('click', () => {
+            tipSel.value = card.dataset.tip;
+            const t = CIFRAS.TIPOLOGIAS.find(x => x.id === card.dataset.tip);
+            if (t) $('m2SupInput').value = t.m2Ref;
+            renderM2Hub();
+          });
+        });
+      }
+    }
+
+    $('btnM2ToBudget')?.addEventListener('click', () => {
+      if (!lastM2Calc) return;
+      const replace = budgetItems.length > 0 && confirm(`¿Reemplazar los ${budgetItems.length} ítems actuales del Presupuestador por los ${lastM2Calc.incidencias.length} rubros de "${lastM2Calc.tipologia.nombre}" (${lastM2Calc.m2} m² · ${lastM2Calc.nivel.nombre})?\n\nCancelar = sumarlos al final.`);
+      if (replace) budgetItems = [];
+      lastM2Calc.incidencias.forEach(r => {
+        budgetItems.push({
+          id: 'bi-m2-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          desc: `${r.rubro} (${lastM2Calc.tipologia.corto} ${lastM2Calc.nivel.nombre} · ${r.pct}%)`,
+          cant: lastM2Calc.m2,
+          unidad: 'm²',
+          precio: r.arsM2
+        });
+      });
+      if ($('bManoObraPct')) $('bManoObraPct').value = 0;
+      writeJSON('constructoria_budget_v3', budgetItems);
+      renderBudget();
+      switchTab('presupuesto');
+      alert(`✅ Se cargaron ${lastM2Calc.incidencias.length} rubros (Costo Directo Mat+MO) en el Presupuestador.\nDejamos Mano de Obra extra en 0% para no duplicar.`);
+    });
+
+    $('btnM2ExportCsv')?.addEventListener('click', () => {
+      if (!lastM2Calc) return;
+      const csv = CIFRAS.toCSV(lastM2Calc.incidencias, [
+        { label: 'Rubro', key: 'rubro' },
+        { label: 'Incidencia %', key: 'pct' },
+        { label: 'ARS por m2', key: 'arsM2' },
+        { label: `Subtotal ARS (${lastM2Calc.m2} m2)`, key: 'ars' },
+        { label: 'Subtotal USD', key: 'usd' }
+      ]);
+      downloadCsvFile(`ConstructorIA-m2-${lastM2Calc.tipologia.id}-${lastM2Calc.m2}m2.csv`, csv);
+    });
+
+    // ---- 2. UOCRA & 32 COSTOS UNITARIOS ----
+    const unitRubroSel = $('unitRubroSel');
+    if (unitRubroSel) {
+      const rubros = [...new Set(CIFRAS.COSTOS_UNITARIOS.map(c => c.rubro))];
+      unitRubroSel.innerHTML = `<option value="">Todos los rubros (${CIFRAS.COSTOS_UNITARIOS.length} tareas)</option>` +
+        rubros.map(r => `<option value="${r}">${r}</option>`).join('');
+    }
+    $('uocraZonaSel')?.addEventListener('change', renderUocraAndUnit);
+    $('unitSearch')?.addEventListener('input', renderUocraAndUnit);
+    $('unitRubroSel')?.addEventListener('change', renderUocraAndUnit);
+
+    function renderUocraAndUnit() {
+      const zona = $('uocraZonaSel')?.value || 'A';
+      const uData = CIFRAS.getUocraTable(zona, dolarOficial);
+      if ($('uocraTableBody')) {
+        $('uocraTableBody').innerHTML = uData.escalas.map(u => `<tr>
+          <td><strong>${u.categoria}</strong><br><span style="font-size:11px;color:var(--text-muted);">${u.codigo} · ${u.nota}</span></td>
+          <td class="num-col">${fmtARS(u.horaBasica)}</td>
+          <td class="num-col">${fmtARS(u.horaConPres)}</td>
+          <td class="num-col"><strong>${fmtARS(u.jornal8h)}</strong></td>
+          <td class="num-col" style="color:var(--brand-bright);font-weight:700;">${fmtARS(u.costoEmpresaJornal)}</td>
+          <td class="num-col"><button type="button" class="icon-btn add-uocra-btn" data-cat="${u.categoria}" data-val="${u.costoEmpresaJornal}" style="height:30px;padding:0 10px;font-size:12px;">+ Jornal</button></td>
+        </tr>`).join('');
+        $('uocraTableBody').querySelectorAll('.add-uocra-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            addBudgetItem(`Mano de obra UOCRA ${btn.dataset.cat} (Jornal 8h c/cargas Zona ${zona})`, 1, 'jornal', Number(btn.dataset.val));
+            btn.textContent = '✓ Sumado';
+            setTimeout(() => { btn.textContent = '+ Jornal'; }, 1100);
+          });
+        });
+      }
+
+      if ($('unitProvBadge')) $('unitProvBadge').textContent = selectedProv || 'Nacional';
+      const units = CIFRAS.getUnitCosts(selectedProv || 'Entre Ríos', dolarOficial);
+      const q = norm($('unitSearch')?.value || '').trim();
+      const rSel = $('unitRubroSel')?.value || '';
+      const filtered = units.filter(c => {
+        if (rSel && c.rubro !== rSel) return false;
+        if (q && !norm(c.tarea + ' ' + c.rubro + ' ' + c.unidad).includes(q)) return false;
+        return true;
+      });
+      if ($('unitTableBody')) {
+        $('unitTableBody').innerHTML = filtered.map(c => `<tr>
+          <td><strong>${c.tarea}</strong><br><span style="font-size:11px;color:var(--text-muted);">${c.rubro}</span></td>
+          <td style="color:var(--text-muted);">${c.unidad}</td>
+          <td class="num-col">${fmtARS(c.matArs)}</td>
+          <td class="num-col">${fmtARS(c.moArs)}</td>
+          <td class="num-col"><strong>${fmtARS(c.totalArs)}</strong></td>
+          <td style="font-size:11.5px;color:var(--text-muted);">${c.rend}</td>
+          <td class="num-col"><button type="button" class="icon-btn add-unit-btn" data-id="${c.id}" style="height:30px;padding:0 10px;font-size:12px;">+ Presup.</button></td>
+        </tr>`).join('') || '<tr><td colspan="7" style="text-align:center;padding:18px;color:var(--text-muted);">Sin tareas unitarias para ese filtro.</td></tr>';
+        $('unitTableBody').querySelectorAll('.add-unit-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const item = units.find(x => x.id === btn.dataset.id);
+            if (!item) return;
+            addBudgetItem(`${item.tarea} (Mat + MO)`, 10, item.unidad, item.totalArs);
+            btn.textContent = '✓ Sumado';
+            setTimeout(() => { btn.textContent = '+ Presup.'; }, 1100);
+          });
+        });
+      }
+    }
+
+    $('btnExportUocraCsv')?.addEventListener('click', () => {
+      const zona = $('uocraZonaSel')?.value || 'A';
+      const uData = CIFRAS.getUocraTable(zona, dolarOficial);
+      const csv = CIFRAS.toCSV(uData.escalas, [
+        { label: 'Categoría', key: 'categoria' },
+        { label: 'Código', key: 'codigo' },
+        { label: 'Hora Básica ARS', key: 'horaBasica' },
+        { label: 'Hora c/Presentismo ARS', key: 'horaConPres' },
+        { label: 'Jornal 8h ARS', key: 'jornal8h' },
+        { label: 'Costo Empresa Jornal ARS', key: 'costoEmpresaJornal' }
+      ]);
+      downloadCsvFile(`ConstructorIA-UOCRA-Zona-${zona}.csv`, csv);
+    });
+
+    $('btnExportUnitCsv')?.addEventListener('click', () => {
+      const units = CIFRAS.getUnitCosts(selectedProv || 'Entre Ríos', dolarOficial);
+      const csv = CIFRAS.toCSV(units, [
+        { label: 'Rubro', key: 'rubro' },
+        { label: 'Tarea', key: 'tarea' },
+        { label: 'Unidad', key: 'unidad' },
+        { label: 'Materiales ARS', key: 'matArs' },
+        { label: 'Mano de Obra ARS', key: 'moArs' },
+        { label: 'Total Directo ARS', key: 'totalArs' },
+        { label: 'Rendimiento', key: 'rend' }
+      ]);
+      downloadCsvFile(`ConstructorIA-Costos-Unitarios-${(selectedProv || 'Nacional').replace(/\s+/g, '_')}.csv`, csv);
+    });
+
+    // ---- 3. ÍNDICE CAC & REDETERMINACIÓN ----
+    const selDesde = $('cacMesDesde'), selHasta = $('cacMesHasta');
+    if (selDesde && selHasta) {
+      const opts = CIFRAS.SERIE_CAC.map(s => `<option value="${s.mes}">${s.label} (Gral: ${s.general.toLocaleString('es-AR')})</option>`).join('');
+      selDesde.innerHTML = opts;
+      selHasta.innerHTML = opts;
+      selDesde.value = CIFRAS.SERIE_CAC[Math.max(0, CIFRAS.SERIE_CAC.length - 7)].mes;
+      selHasta.value = CIFRAS.SERIE_CAC[CIFRAS.SERIE_CAC.length - 1].mes;
+    }
+    ['cacMontoInput', 'cacMesDesde', 'cacMesHasta', 'cacTipoSel'].forEach(id => {
+      $(id)?.addEventListener('input', renderCacHub);
+      $(id)?.addEventListener('change', renderCacHub);
+    });
+
+    function renderCacHub() {
+      if (!selDesde || !selHasta) return;
+      const res = CIFRAS.calculateRedeterminacion({
+        monto: Number($('cacMontoInput')?.value || 0),
+        mesDesde: selDesde.value,
+        mesHasta: selHasta.value,
+        indice: $('cacTipoSel')?.value || 'general'
+      });
+      $('cacResCoef').textContent = `× ${res.coeficiente.toFixed(4)}`;
+      $('cacResVar').textContent = `Variación acumulada: ${res.variacionPct >= 0 ? '+' : ''}${res.variacionPct.toFixed(2)}%`;
+      $('cacResTotal').textContent = fmtARS(res.montoActualizado);
+      $('cacResDiff').textContent = `Diferencia: ${res.diferencia >= 0 ? '+' : ''}${fmtARS(res.diferencia)} (≈ USD ${Math.round(res.montoActualizado / dolarOficial).toLocaleString('es-AR')})`;
+
+      if ($('cacSerieBody')) {
+        $('cacSerieBody').innerHTML = [...CIFRAS.SERIE_CAC].reverse().map(s => `<tr>
+          <td><strong>${s.label}</strong></td>
+          <td class="num-col"><strong>${s.general.toLocaleString('es-AR')}</strong></td>
+          <td class="num-col">${s.materiales.toLocaleString('es-AR')}</td>
+          <td class="num-col">${s.mano_obra.toLocaleString('es-AR')}</td>
+          <td class="num-col" style="color:var(--ok);">+${s.var_mes_pct.toFixed(1)}%</td>
+        </tr>`).join('');
+      }
+    }
+
+    $('btnExportCacCsv')?.addEventListener('click', () => {
+      const csv = CIFRAS.toCSV(CIFRAS.SERIE_CAC, [
+        { label: 'Mes', key: 'mes' },
+        { label: 'Período', key: 'label' },
+        { label: 'CAC General', key: 'general' },
+        { label: 'CAC Materiales', key: 'materiales' },
+        { label: 'CAC Mano de Obra', key: 'mano_obra' },
+        { label: 'Variación Mensual %', key: 'var_mes_pct' }
+      ]);
+      downloadCsvFile('ConstructorIA-Serie-Indice-CAC.csv', csv);
+    });
+
+    // ---- 4. API PÚBLICA DE REFERENCIA ----
+    function buildCurrentApiUrl() {
+      const rec = $('apiRecursoSel')?.value || 'resumen';
+      const q = ($('apiQueryInput')?.value || '').trim();
+      const fmt = $('apiFormatSel')?.value || 'json';
+      const params = { provincia: selectedProv || 'Entre Ríos' };
+      if (fmt === 'csv') params.formato = 'csv';
+      if (q) {
+        if (rec === 'm2') params.tipologia = q;
+        else params.q = q;
+      }
+      return CIFRAS.buildApiUrl(rec, params);
+    }
+
+    function updateApiSnippets() {
+      const url = buildCurrentApiUrl();
+      const csvUrl = url.includes('formato=csv') ? url : url + '&formato=csv';
+      if ($('apiLiveUrlText')) $('apiLiveUrlText').textContent = url;
+      if ($('btnApiOpenRaw')) $('btnApiOpenRaw').href = url;
+      if ($('apiSheetsSnippet')) $('apiSheetsSnippet').textContent = `=IMPORTDATA("${csvUrl}")`;
+      if ($('apiJsSnippet')) {
+        $('apiJsSnippet').textContent = `const res = await fetch("${url.replace('&formato=csv', '')}");\nconst data = await res.json();\nconsole.log(data);`;
+      }
+    }
+
+    ['apiRecursoSel', 'apiQueryInput', 'apiFormatSel'].forEach(id => {
+      $(id)?.addEventListener('input', updateApiSnippets);
+      $(id)?.addEventListener('change', updateApiSnippets);
+    });
+
+    $('btnApiCopyUrl')?.addEventListener('click', () => {
+      navigator.clipboard?.writeText(buildCurrentApiUrl()).catch(() => {});
+      $('btnApiCopyUrl').textContent = '✓ Copiada';
+      setTimeout(() => { $('btnApiCopyUrl').textContent = '📋 Copiar URL'; }, 1200);
+    });
+
+    $('btnApiCopySheets')?.addEventListener('click', () => {
+      const txt = $('apiSheetsSnippet')?.textContent || '';
+      navigator.clipboard?.writeText(txt).catch(() => {});
+      $('btnApiCopySheets').textContent = '✓ Fórmula copiada';
+      setTimeout(() => { $('btnApiCopySheets').textContent = '📋 Copiar fórmula Google Sheets'; }, 1300);
+    });
+
+    $('btnApiTestLive')?.addEventListener('click', async () => {
+      const url = buildCurrentApiUrl();
+      const out = $('apiLiveOutput');
+      out.textContent = `⏳ Consultando en vivo ${url} ...`;
+      try {
+        const r = await fetch(url);
+        const text = await r.text();
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        try {
+          const parsed = JSON.parse(text);
+          out.textContent = JSON.stringify(parsed, null, 2).slice(0, 8000);
+        } catch {
+          out.textContent = text.slice(0, 8000);
+        }
+      } catch (e) {
+        out.textContent = `⚠️ Error consultando la API (${e.message}). Verificá tu conexión o probá abrir la URL directa.`;
+      }
+    });
+
+    onCifrasSync = () => {
+      renderM2Hub();
+      renderUocraAndUnit();
+      renderCacHub();
+      updateApiSnippets();
+    };
+    onCifrasSync();
+  }
+
+  // =========================================================================
   // BOOTSTRAP & URL DEEP LINKS (?add=<matId> · ?checkout=trimestral · #tab)
   // =========================================================================
   initProvSelect();
   renderMacroUI();
   renderIndexUI();
+  initCifrasHub();
   syncBrandInputs();
   renderBudget();
   renderObras();
@@ -1383,7 +1791,11 @@ ${refSample}
     if (m) addBudgetItem(m.material, 10, m.unidad, m.promedio);
   }
   const hashTab = (window.location.hash || '').replace('#', '');
-  if (['precios', 'planos', 'presupuesto', 'obras', 'computos', 'proveedores'].includes(hashTab)) {
+  if (hashTab.startsWith('precios-')) {
+    switchTab('precios');
+    const sub = hashTab.replace('precios-', '');
+    if (['materiales', 'm2', 'uocra', 'cac', 'api'].includes(sub)) switchCifrasSub(sub);
+  } else if (['precios', 'planos', 'presupuesto', 'obras', 'computos', 'proveedores'].includes(hashTab)) {
     switchTab(hashTab);
   }
   if (params.get('checkout')) {

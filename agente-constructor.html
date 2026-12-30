@@ -117,13 +117,13 @@
     <span class="lab-pwa-body-cta">Instalar</span>
   </button>
   <!-- ======================================================================
-       TAB 1: PRECIOS HOY (ÍNDICE CONSTRUCTORIA + MACRO + ACTUALIZADOR IPC)
+       TAB 1: PRECIOS HOY (SÚPER ACOPIO + COSTO m² + UOCRA + CAC + API)
        ====================================================================== -->
   <section class="tab-panel active" id="panel-precios">
     <div class="panel-header">
       <div>
-        <h1>Precios Hoy — Súper Acopio Región Centro &amp; Litoral (+1.640 Ítems)</h1>
-        <p>1.644 artículos en 14 rubros (obra gruesa, tornillos, tuercas, bulones, destornilladores, herramientas, pinturas, ventanas, puertas, baños, electricidad y plomería) con parámetro del corralón o ferretería más barata.</p>
+        <h1>Precios Hoy — Referencia de Obra &amp; API (+2.210 Ítems · 19 Rubros)</h1>
+        <p>Súper acopio con alquiler de máquinas, steel framing, aislaciones, solar y piscinas + Costo m² por tipología, escala UOCRA, costos unitarios, índice CAC y API pública JSON/Excel.</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button type="button" class="btn btn-outline" id="btnRefreshPrecios">↻ Actualizar Hoy</button>
@@ -132,7 +132,7 @@
     </div>
 
     <!-- Macro + Costo m2 KPIs -->
-    <div class="grid-4" style="margin-bottom:24px;">
+    <div class="grid-4" style="margin-bottom:16px;">
       <div class="kpi-tile">
         <small>Dólar Oficial / Blue / MEP</small>
         <strong id="appDolarOf">—</strong>
@@ -150,95 +150,412 @@
       </div>
       <div class="kpi-tile">
         <small>Súper Acopio ConstructorIA</small>
-        <strong id="appIdxCount">1.644 ítems</strong>
-        <span id="appIdxSource">14 rubros · Centro/Litoral</span>
+        <strong id="appIdxCount">2.211 ítems</strong>
+        <span id="appIdxSource">19 rubros · Centro/Litoral</span>
       </div>
     </div>
 
-    <div class="grid-2-wide">
-      <div class="card">
+    <!-- SUB-NAVIGATION PILLS (Cifras-style Reference Hub) -->
+    <div class="cifras-subnav" role="tablist" aria-label="Vistas de Referencia de Obra">
+      <button type="button" class="cifras-pill active" data-sub="materiales" aria-selected="true">📦 Materiales (+2.210)</button>
+      <button type="button" class="cifras-pill" data-sub="m2" aria-selected="false">🏠 Costo m² Tipologías</button>
+      <button type="button" class="cifras-pill" data-sub="uocra" aria-selected="false">👷 UOCRA &amp; Unitarios</button>
+      <button type="button" class="cifras-pill" data-sub="cac" aria-selected="false">📈 Índice CAC</button>
+      <button type="button" class="cifras-pill" data-sub="api" aria-selected="false">🔌 API Referencia (JSON/Excel)</button>
+    </div>
+
+    <!-- SUB-VIEW 1: MATERIALES (+2.210 ÍTEMS · 19 RUBROS) -->
+    <div class="cifras-subview active" id="sub-materiales">
+      <div class="grid-2-wide">
+        <div class="card">
+          <div class="card-title">
+            <span>Súper Acopio: +2.210 Artículos, Alquileres y Equipos</span>
+            <span class="badge badge-copper" id="appIdxUpdated">En vivo</span>
+          </div>
+          <div class="form-grid-3" style="margin-bottom:10px;">
+            <div class="field">
+              <label for="appSearchMat">Buscar entre 2.211 artículos</label>
+              <input id="appSearchMat" type="search" placeholder="Andamio, PGC 100, membrana, bomba, tornillo...">
+            </div>
+            <div class="field">
+              <label for="appProvSel">Provincia / Región</label>
+              <select id="appProvSel"></select>
+            </div>
+            <div class="field">
+              <label for="appCatSel">Rubro (19 categorías)</label>
+              <select id="appCatSel"></select>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:10px;">
+            <span id="appIdxCountSummary" style="font-size:12px;color:var(--text-secondary);font-weight:600;"></span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="icon-btn" id="appExportMatCsvBtn" style="height:32px;font-size:12px;">⬇️ Excel CSV</button>
+              <button type="button" class="icon-btn" id="appLiveSearchBtn" style="height:32px;font-size:12px;">🌐 Buscar en Mercado Libre</button>
+            </div>
+          </div>
+          <div id="appLiveBox" class="ai-output" style="display:none;min-height:auto;margin:0 0 12px 0;"></div>
+          <div class="table-wrap" style="max-height:540px;overflow-y:auto;">
+            <table class="obra-table">
+              <thead>
+                <tr>
+                  <th>Artículo / Parámetro Más Barato</th>
+                  <th>Unidad</th>
+                  <th class="num-col">Mínimo</th>
+                  <th class="num-col">Promedio</th>
+                  <th class="num-col">Máximo</th>
+                  <th class="num-col">Acción</th>
+                </tr>
+              </thead>
+              <tbody id="appIndexBody"></tbody>
+            </table>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;">
+            <p style="font-size:11.5px;color:var(--text-muted);flex:1;">🏷️ La línea verde indica el corralón, bulonera o tienda oficial más barata relevada como parámetro. Verificá stock y flete directo con el proveedor.</p>
+            <button type="button" class="btn btn-outline" id="appLoadMoreBtn" style="min-height:36px;padding:0 14px;font-size:12.5px;display:none;">Ver 100 más ↓</button>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <!-- Actualizador de Presupuestos por IPC -->
+          <div class="card">
+            <div class="card-title">
+              <span>Actualizar Presupuesto por IPC</span>
+              <span class="badge badge-ok">INDEC</span>
+            </div>
+            <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:12px;">¿Pasaste un presupuesto hace unos meses y querés saber cuánto equivale hoy según inflación acumulada?</p>
+            <div class="form-grid">
+              <div class="field">
+                <label for="ajMonto">Monto original (ARS)</label>
+                <input id="ajMonto" type="number" placeholder="Ej: 15000000" value="15000000">
+              </div>
+              <div class="field">
+                <label for="ajMes">Mes del presupuesto</label>
+                <select id="ajMes"></select>
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary" id="btnCalcAjuste" style="width:100%;margin-top:12px;">Calcular Equivalente Hoy</button>
+            <div id="ajResultBox" class="ai-output" style="display:none;min-height:auto;"></div>
+          </div>
+
+          <!-- Corralones Destacados en la Provincia -->
+          <div class="card">
+            <div class="card-title">
+              <span>Corralones Destacados</span>
+              <span class="badge badge-copper" id="corralonProvBadge">Entre Ríos</span>
+            </div>
+            <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;">Espacio verificado para corralones locales. Pedí presupuesto directo por WhatsApp sin intermediarios.</p>
+            <div style="display:flex;flex-direction:column;gap:10px;" id="corralonesDestacadosList">
+              <div class="corralon-card">
+                <div>
+                  <strong style="display:block;font-size:14.5px;">Tu Corralón puede aparecer aquí</strong>
+                  <span style="font-size:12.5px;color:var(--text-secondary);">Presencia destacada provincial frente a arquitectos y contratistas · USD 39/mes.</span>
+                </div>
+                <a href="https://wa.me/5493435344597?text=Hola!%20Quiero%20sumar%20mi%20corral%C3%B3n%20destacado%20en%20ConstructorIA" target="_blank" rel="noopener" class="btn btn-copper" style="min-height:38px;padding:0 14px;font-size:12.5px;">Destacar mi Corralón →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB-VIEW 2: COSTOS DEL m² POR TIPOLOGÍA (ESTILO CIFRAS) -->
+    <div class="cifras-subview" id="sub-m2">
+      <div class="card" style="margin-bottom:16px;">
         <div class="card-title">
-          <span>Súper Acopio: +1.640 Artículos de Obra y Ferretería</span>
-          <span class="badge badge-copper" id="appIdxUpdated">En vivo</span>
+          <span>🏠 Costo Sugerido del m² por Tipología y Nivel (Estilo Cifras)</span>
+          <span class="badge badge-copper" id="m2ProvBadge">Entre Ríos</span>
         </div>
-        <div class="form-grid-3" style="margin-bottom:10px;">
+        <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:12px;">Calculá el costo directo de obra por tipología (8 modelos), elegí calidad de terminación, aplicá P.A.R. (Porcentaje de Ajuste a la Realidad) y pasá los 16 rubros en 1 clic al Presupuestador.</p>
+        <div class="form-grid-3" style="margin-bottom:12px;">
           <div class="field">
-            <label for="appSearchMat">Buscar entre 1.644 artículos</label>
-            <input id="appSearchMat" type="search" placeholder="Tornillo, tuerca, destornillador, pintura...">
+            <label for="m2TipologiaSel">Tipología de Obra</label>
+            <select id="m2TipologiaSel"></select>
           </div>
           <div class="field">
-            <label for="appProvSel">Provincia / Región</label>
-            <select id="appProvSel"></select>
+            <label for="m2NivelSel">Nivel de Terminación</label>
+            <select id="m2NivelSel">
+              <option value="basico">Básico / Económico (-18%)</option>
+              <option value="medio" selected>Medio / Estándar (Base)</option>
+              <option value="superior">Superior (+22%)</option>
+              <option value="premium">Premium / Diseño (+48%)</option>
+            </select>
           </div>
           <div class="field">
-            <label for="appCatSel">Rubro (14 categorías)</label>
-            <select id="appCatSel"></select>
+            <label for="m2SupInput">Superficie a construir (m²)</label>
+            <input id="m2SupInput" type="number" min="1" step="1" value="130">
           </div>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:10px;">
-          <span id="appIdxCountSummary" style="font-size:12px;color:var(--text-secondary);font-weight:600;"></span>
-          <button type="button" class="icon-btn" id="appLiveSearchBtn" style="height:32px;font-size:12px;">🌐 Buscar en Mercado Libre</button>
+        <div class="form-grid" style="margin-bottom:14px;">
+          <div class="field">
+            <label for="m2ParInput">P.A.R. — Ajuste a la Realidad (% · ej: -10 a +30)</label>
+            <input id="m2ParInput" type="number" min="-30" max="60" step="1" value="0">
+          </div>
+          <div class="field">
+            <label for="m2HonInput">Honorarios Proyecto y Dirección (%)</label>
+            <input id="m2HonInput" type="number" min="0" max="20" step="0.5" value="6">
+          </div>
         </div>
-        <div id="appLiveBox" class="ai-output" style="display:none;min-height:auto;margin:0 0 12px 0;"></div>
-        <div class="table-wrap" style="max-height:540px;overflow-y:auto;">
+        <p id="m2TipDesc" style="font-size:12.5px;color:var(--text-muted);margin-bottom:14px;"></p>
+
+        <div class="grid-4" style="margin-bottom:14px;">
+          <div class="kpi-tile">
+            <small>Costo Directo / m²</small>
+            <strong id="m2KpiArsM2">—</strong>
+            <span id="m2KpiUsdM2">USD — / m²</span>
+          </div>
+          <div class="kpi-tile">
+            <small>Total Obra Directa</small>
+            <strong id="m2KpiTotal">—</strong>
+            <span id="m2KpiTotalUsd">USD — · Plazo —</span>
+          </div>
+          <div class="kpi-tile">
+            <small>Materiales / Mano de Obra</small>
+            <strong id="m2KpiMatMo">—</strong>
+            <span id="m2KpiMatMoSub">Mat — · MO —</span>
+          </div>
+          <div class="kpi-tile" style="border-color:var(--brand-bright);">
+            <small>Total + Honorarios (<span id="m2HonLbl">6%</span>)</small>
+            <strong id="m2KpiGrandTotal">—</strong>
+            <span id="m2KpiHonVal">Honorarios: —</span>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+          <button type="button" class="btn btn-copper" id="btnM2ToBudget">➕ Pasar desglose de rubros al Presupuestador →</button>
+          <button type="button" class="btn btn-outline" id="btnM2ExportCsv">⬇️ Descargar Desglose Excel (CSV)</button>
+        </div>
+
+        <div class="table-wrap">
           <table class="obra-table">
             <thead>
               <tr>
-                <th>Artículo / Parámetro Más Barato</th>
-                <th>Unidad</th>
-                <th class="num-col">Mínimo</th>
-                <th class="num-col">Promedio</th>
-                <th class="num-col">Máximo</th>
-                <th class="num-col">Acción</th>
+                <th>Rubro de Obra</th>
+                <th style="min-width:120px;">Incidencia %</th>
+                <th class="num-col">ARS / m²</th>
+                <th class="num-col">Subtotal ARS</th>
+                <th class="num-col">Subtotal USD</th>
               </tr>
             </thead>
-            <tbody id="appIndexBody"></tbody>
+            <tbody id="m2IncBody"></tbody>
           </table>
-        </div>
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;">
-          <p style="font-size:11.5px;color:var(--text-muted);flex:1;">🏷️ La línea verde indica el corralón, bulonera o tienda oficial más barata relevada como parámetro. Verificá stock y flete directo con el proveedor.</p>
-          <button type="button" class="btn btn-outline" id="appLoadMoreBtn" style="min-height:36px;padding:0 14px;font-size:12.5px;display:none;">Ver 100 más ↓</button>
         </div>
       </div>
 
-      <div style="display:flex;flex-direction:column;gap:16px;">
-        <!-- Actualizador de Presupuestos por IPC -->
+      <div class="card">
+        <div class="card-title">
+          <span>Comparativa Rápida: 8 Tipologías Hoy</span>
+          <span class="badge badge-ok" id="m2CompNivelBadge">Nivel Medio</span>
+        </div>
+        <div class="m2-tip-grid" id="m2CompareGrid"></div>
+      </div>
+    </div>
+
+    <!-- SUB-VIEW 3: MANO DE OBRA UOCRA + 32 COSTOS UNITARIOS -->
+    <div class="cifras-subview" id="sub-uocra">
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-title">
+          <span>👷 Escala Salarial UOCRA (CCT 76/75 · Costo Real de Obra)</span>
+          <span class="badge badge-copper">Referencia Oficial</span>
+        </div>
+        <div class="form-grid" style="margin-bottom:12px;">
+          <div class="field">
+            <label for="uocraZonaSel">Zona Salarial UOCRA</label>
+            <select id="uocraZonaSel">
+              <option value="A" selected>Zona A — Entre Ríos, Santa Fe, Córdoba, CABA, PBA, Centro y Norte</option>
+              <option value="B">Zona B — Neuquén, Río Negro, Chubut (+11%)</option>
+              <option value="C">Zona C — Santa Cruz (+42%)</option>
+              <option value="C-Austral">Zona C-Austral — Tierra del Fuego (+58%)</option>
+            </select>
+          </div>
+          <div class="field" style="justify-content:flex-end;">
+            <label>&nbsp;</label>
+            <button type="button" class="btn btn-outline" id="btnExportUocraCsv" style="min-height:42px;">⬇️ Exportar Escala UOCRA (CSV)</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="obra-table">
+            <thead>
+              <tr>
+                <th>Categoría UOCRA</th>
+                <th class="num-col">Hora Básica</th>
+                <th class="num-col">Hora c/Pres. (+20%)</th>
+                <th class="num-col">Jornal 8h</th>
+                <th class="num-col">Costo Emp. Jornal (+62% CS/ART)</th>
+                <th class="num-col">Acción</th>
+              </tr>
+            </thead>
+            <tbody id="uocraTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>🧱 Análisis de Costos Unitarios de Ejecución (Materiales + Mano de Obra)</span>
+          <span class="badge badge-ok" id="unitProvBadge">Entre Ríos</span>
+        </div>
+        <div class="form-grid-3" style="margin-bottom:12px;">
+          <div class="field">
+            <label for="unitSearch">Buscar tarea / ítem unitario</label>
+            <input id="unitSearch" type="search" placeholder="Ej: mampostería, revoque, porcelanato, boca...">
+          </div>
+          <div class="field">
+            <label for="unitRubroSel">Rubro</label>
+            <select id="unitRubroSel"></select>
+          </div>
+          <div class="field" style="justify-content:flex-end;">
+            <label>&nbsp;</label>
+            <button type="button" class="btn btn-outline" id="btnExportUnitCsv" style="min-height:42px;">⬇️ Exportar Unitarios (CSV)</button>
+          </div>
+        </div>
+        <div class="table-wrap" style="max-height:520px;overflow-y:auto;">
+          <table class="obra-table">
+            <thead>
+              <tr>
+                <th>Tarea / Rubro</th>
+                <th>Unid.</th>
+                <th class="num-col">Materiales</th>
+                <th class="num-col">Mano de Obra</th>
+                <th class="num-col">Total Directo</th>
+                <th>Rend.</th>
+                <th class="num-col">Acción</th>
+              </tr>
+            </thead>
+            <tbody id="unitTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB-VIEW 4: ÍNDICE CAC & CALCULADORA DE REDETERMINACIÓN -->
+    <div class="cifras-subview" id="sub-cac">
+      <div class="grid-2">
         <div class="card">
           <div class="card-title">
-            <span>Actualizar Presupuesto por IPC</span>
-            <span class="badge badge-ok">INDEC</span>
+            <span>📐 Calculadora de Redeterminación (Índice CAC)</span>
+            <span class="badge badge-copper">Contratos &amp; Certificados</span>
           </div>
-          <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:12px;">¿Pasaste un presupuesto hace unos meses y querés saber cuánto equivale hoy según inflación acumulada?</p>
+          <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:12px;">Actualizá contratos de obra, cuotas de fideicomiso o certificados de avance entre cualquier par de meses usando el Índice CAC (General, Materiales o Mano de Obra).</p>
           <div class="form-grid">
-            <div class="field">
-              <label for="ajMonto">Monto original (ARS)</label>
-              <input id="ajMonto" type="number" placeholder="Ej: 15000000" value="15000000">
+            <div class="field full">
+              <label for="cacMontoInput">Monto Base del Contrato / Certificado (ARS)</label>
+              <input id="cacMontoInput" type="number" step="10000" value="25000000">
             </div>
             <div class="field">
-              <label for="ajMes">Mes del presupuesto</label>
-              <select id="ajMes"></select>
+              <label for="cacMesDesde">Mes Base (Origen)</label>
+              <select id="cacMesDesde"></select>
+            </div>
+            <div class="field">
+              <label for="cacMesHasta">Mes de Actualización (Destino)</label>
+              <select id="cacMesHasta"></select>
+            </div>
+            <div class="field full">
+              <label for="cacTipoSel">Sub-índice CAC</label>
+              <select id="cacTipoSel">
+                <option value="general" selected>CAC General (Costo Construcción)</option>
+                <option value="materiales">CAC Materiales</option>
+                <option value="mano_obra">CAC Mano de Obra</option>
+              </select>
             </div>
           </div>
-          <button type="button" class="btn btn-primary" id="btnCalcAjuste" style="width:100%;margin-top:12px;">Calcular Equivalente Hoy</button>
-          <div id="ajResultBox" class="ai-output" style="display:none;min-height:auto;"></div>
+          <div class="grid-2" style="margin-top:14px;">
+            <div class="kpi-tile">
+              <small>Coeficiente / Variación</small>
+              <strong id="cacResCoef">—</strong>
+              <span id="cacResVar">Variación: —</span>
+            </div>
+            <div class="kpi-tile" style="border-color:var(--brand-bright);">
+              <small>Monto Redeterminado Hoy</small>
+              <strong id="cacResTotal">—</strong>
+              <span id="cacResDiff">Dif: —</span>
+            </div>
+          </div>
         </div>
 
-        <!-- Corralones Destacados en la Provincia -->
         <div class="card">
           <div class="card-title">
-            <span>Corralones Destacados</span>
-            <span class="badge badge-copper" id="corralonProvBadge">Entre Ríos</span>
+            <span>📊 Serie Histórica Índice CAC (Últimos 15 Meses)</span>
+            <button type="button" class="icon-btn" id="btnExportCacCsv" style="height:30px;font-size:12px;">⬇️ CSV</button>
           </div>
-          <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;">Espacio verificado para corralones locales. Pedí presupuesto directo por WhatsApp sin intermediarios.</p>
-          <div style="display:flex;flex-direction:column;gap:10px;" id="corralonesDestacadosList">
-            <div class="corralon-card">
-              <div>
-                <strong style="display:block;font-size:14.5px;">Tu Corralón puede aparecer aquí</strong>
-                <span style="font-size:12.5px;color:var(--text-secondary);">Presencia destacada provincial frente a arquitectos y contratistas · USD 39/mes.</span>
-              </div>
-              <a href="https://wa.me/5493435344597?text=Hola!%20Quiero%20sumar%20mi%20corral%C3%B3n%20destacado%20en%20ConstructorIA" target="_blank" rel="noopener" class="btn btn-copper" style="min-height:38px;padding:0 14px;font-size:12.5px;">Destacar mi Corralón →</a>
-            </div>
+          <div class="table-wrap" style="max-height:420px;overflow-y:auto;">
+            <table class="obra-table">
+              <thead>
+                <tr>
+                  <th>Período</th>
+                  <th class="num-col">General</th>
+                  <th class="num-col">Materiales</th>
+                  <th class="num-col">Mano Obra</th>
+                  <th class="num-col">Var. Mes</th>
+                </tr>
+              </thead>
+              <tbody id="cacSerieBody"></tbody>
+            </table>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB-VIEW 5: API PÚBLICA DE REFERENCIA PARA ARQUITECTOS Y ESTUDIOS -->
+    <div class="cifras-subview" id="sub-api">
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-title">
+          <span>🔌 API Pública de Referencia ConstructorIA (JSON &amp; CSV para Excel / Estudios)</span>
+          <span class="badge badge-ok">CORS * · Sin API Key</span>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:12px;">Conectá los precios de referencia de materiales, alquileres de máquinas, costos del m² por tipología, escala UOCRA e índice CAC directamente en tus planillas de <strong>Excel (Power Query)</strong>, <strong>Google Sheets</strong>, ERP, BIM o sistemas propios de estudio.</p>
+
+        <div class="form-grid-3" style="margin-bottom:12px;">
+          <div class="field">
+            <label for="apiRecursoSel">Recurso / Endpoint</label>
+            <select id="apiRecursoSel">
+              <option value="resumen">resumen — Índice general y macro hoy</option>
+              <option value="m2">m2 — Costo m² por tipología y 16 rubros</option>
+              <option value="materiales">materiales — Catálogo de productos y precios</option>
+              <option value="alquileres">alquileres — Alquiler de máquinas y equipos</option>
+              <option value="mano_obra">mano_obra — Escala salarial UOCRA</option>
+              <option value="unitarios">unitarios — 32 Costos unitarios (Mat + MO)</option>
+              <option value="indices">indices — Serie CAC y redeterminación</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="apiQueryInput">Filtro opcional (q / tipología)</label>
+            <input id="apiQueryInput" type="text" placeholder="Ej: cemento, andamio, steel_frame...">
+          </div>
+          <div class="field">
+            <label for="apiFormatSel">Formato de salida</label>
+            <select id="apiFormatSel">
+              <option value="json" selected>JSON (Web / Apps / Python / JS)</option>
+              <option value="csv">CSV (Excel / Google Sheets directo)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="api-endpoint-pill" style="margin-bottom:12px;">
+          <code id="apiLiveUrlText" style="flex:1;">https://vps-6064485-x.dattaweb.com/webhook/constructoria-api?recurso=resumen</code>
+          <button type="button" class="icon-btn" id="btnApiCopyUrl" style="height:30px;font-size:12px;">📋 Copiar URL</button>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          <button type="button" class="btn btn-copper" id="btnApiTestLive">▶ Probar API en Vivo</button>
+          <a id="btnApiOpenRaw" href="https://vps-6064485-x.dattaweb.com/webhook/constructoria-api?recurso=resumen" target="_blank" rel="noopener" class="btn btn-outline">Abrir en pestaña ↗</a>
+          <button type="button" class="btn btn-outline" id="btnApiCopySheets">📋 Copiar fórmula Google Sheets</button>
+        </div>
+
+        <pre class="api-code-box" id="apiLiveOutput">// Tocá "▶ Probar API en Vivo" para ver la respuesta real JSON/CSV del servidor en tiempo real.</pre>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title"><span>📊 Conectar en Excel / Google Sheets</span></div>
+          <p style="font-size:13px;color:var(--text-secondary);margin-bottom:8px;"><strong>En Google Sheets:</strong> pegá esta fórmula en la celda <code>A1</code> y se actualiza sola:</p>
+          <pre class="api-code-box" id="apiSheetsSnippet" style="margin-bottom:12px;">=IMPORTDATA("https://vps-6064485-x.dattaweb.com/webhook/constructoria-api?recurso=m2&formato=csv")</pre>
+          <p style="font-size:13px;color:var(--text-secondary);margin-bottom:8px;"><strong>En Microsoft Excel:</strong> menú <em>Datos → Obtener datos → Desde la Web</em> y pegá la URL con <code>&amp;formato=csv</code> (o JSON para Power Query).</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>💻 Ejemplo JavaScript / Sistemas Propios</span></div>
+          <pre class="api-code-box" id="apiJsSnippet">const res = await fetch("https://vps-6064485-x.dattaweb.com/webhook/constructoria-api?recurso=m2&provincia=Entre+R%C3%ADos");
+const data = await res.json();
+console.log(data.tipologias);</pre>
         </div>
       </div>
     </div>
@@ -350,8 +667,8 @@
           </div>
           <div class="form-grid-3" style="margin-bottom:12px;">
             <div class="field">
-              <label for="bCatalogFilter">Filtrar catálogo (1.644 ítems)</label>
-              <input id="bCatalogFilter" type="search" placeholder="Ej: tornillo, pintura, ventana...">
+              <label for="bCatalogFilter">Filtrar catálogo (2.211 ítems · 19 rubros)</label>
+              <input id="bCatalogFilter" type="search" placeholder="Ej: andamio, PGC, membrana, tornillo...">
             </div>
             <div class="field">
               <label for="bAddSelect">Elegir artículo (<span id="bProvTag">Entre Ríos</span>)</label>
@@ -846,6 +1163,7 @@
 </div>
 
 <script src="indice-seed.js" defer></script>
+<script src="cifras-reference.js" defer></script>
 <script src="constructor-app.js" defer></script>
 <script src="bot-widget.js" defer></script>
   <footer style="text-align:center;padding:14px 16px 24px;font-size:12.5px;opacity:.75;display:flex;justify-content:center;gap:16px;flex-wrap:wrap;">

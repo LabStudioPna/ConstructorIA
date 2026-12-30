@@ -186,21 +186,21 @@
         <span class="eyebrow">LABStudio.pna · Referente Región Centro &amp; Litoral · PWA de Obra</span>
         <h1 class="display-title">Del plano al <em>presupuesto real</em>, al precio de hoy.</h1>
         <p class="hero-lead">
-          Súper acopio vivo de <strong>+1.640 artículos de construcción, bulonería, herramientas, pinturas, ventanas, puertas y sanitarios</strong> con parámetro del corralón o ferretería más barata en Entre Ríos, Santa Fe, Rosario, Córdoba y Corrientes. Planos IA, cómputos offline y presupuestos PDF con tu logo. Sin API keys y cero-logs.
+          Súper acopio vivo de <strong>+2.210 artículos en 19 rubros (materiales, alquiler de máquinas, steel framing, aislaciones, solar, piscinas, bulonería y herramientas)</strong> + <strong>Costos m² por tipología, escala UOCRA, índice CAC y API pública JSON/Excel</strong> para arquitectos y constructores. Sin API keys y cero-logs.
         </p>
         <div class="hero-actions">
           <a href="agente-constructor.html" class="btn btn-copper">Probar 5 días gratis →</a>
           <button type="button" class="btn btn-glass" data-install-pwa>📲 Instalar App (Celular / PC)</button>
-          <a href="#precios-hoy" class="btn btn-glass">Ver +1.640 Precios Hoy</a>
+          <a href="#precios-hoy" class="btn btn-glass">Ver +2.210 Precios y API</a>
         </div>
         <div class="hero-trust-strip">
           <div class="trust-metric">
-            <strong>+1.640 Ítems</strong>
-            <span>14 rubros: obra, tornillos, pinturas y más</span>
+            <strong>+2.210 Ítems</strong>
+            <span>19 rubros + Alquileres, Steel y Solar</span>
           </div>
           <div class="trust-metric">
-            <strong>Centro &amp; Litoral</strong>
-            <span>ER · Sta Fe · Rosario · Cba · Ctes</span>
+            <strong>m² · UOCRA · CAC</strong>
+            <span>8 tipologías · 4 niveles · API Excel/JSON</span>
           </div>
           <div class="trust-metric">
             <strong>0 API Keys</strong>
@@ -250,8 +250,8 @@
               <b id="heroHierro10">$20.025</b>
             </div>
             <div class="hg-kpi">
-              <small>Envío cliente</small>
-              <b style="color:#F2C68A;">WhatsApp</b>
+              <small>API Referencia</small>
+              <b style="color:#F2C68A;">JSON / CSV</b>
             </div>
           </div>
         </div>
@@ -267,9 +267,9 @@
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Súper Acopio Público Gratuito · Referente Región Centro &amp; Litoral</span>
-        <h2 class="section-title">Índice ConstructorIA: +1.640 Precios de Obra, Ferretería y Pintura</h2>
+        <h2 class="section-title">Índice ConstructorIA: +2.210 Precios, Costos m² y API de Obra</h2>
         <p class="section-lead">
-          Buscá al instante entre <strong>1.644 artículos en 14 rubros</strong> (cemento, hierros, chapas, ventanas, puertas, tornillos, tuercas, bulones, destornilladores, herramientas, pinturas, electricidad, plomería y sanitarios) — con parámetro del corralón o ferretería más barata y buscador en vivo en Mercado Libre.
+          Buscá al instante entre <strong>2.211 artículos en 19 rubros</strong> (incluyendo alquiler de máquinas, steel framing, aislaciones, climatización/solar y piscinas), consultá costos sugeridos del m² por tipología, escala UOCRA, índice CAC y conectá nuestra API abierta en Excel o Google Sheets.
         </p>
       </div>
 
@@ -316,7 +316,7 @@
 
         <!-- Filters -->
         <div class="index-controls">
-          <input type="search" id="idxSearch" class="index-input" placeholder="Buscar entre 1.644 ítems (tornillo T2, tuerca M8, destornillador PH2, pintura 20L, ventana módena)...">
+          <input type="search" id="idxSearch" class="index-input" placeholder="Buscar entre 2.211 ítems (andamio, PGC 100, membrana, bomba Rowa, tornillo T2, ventana módena)...">
           <select id="idxProvincia" class="index-select" aria-label="Seleccionar provincia o región">
             <option value="">Promedio Nacional (24 provincias)</option>
             <option value="Entre Ríos" selected>Entre Ríos (Paraná / ER)</option>
@@ -382,6 +382,30 @@
           <a href="agente-constructor.html#presupuesto" style="color:var(--accent-bright);font-weight:600;">Armar Presupuesto PDF con estos precios →</a>
         </div>
       </div>
+
+      <!-- COSTOS DEL m² POR TIPOLOGÍA (ESTILO CIFRAS) + API PÚBLICA DE REFERENCIA -->
+      <div class="glass-panel index-shell" style="margin-top:24px;" id="referencia-cifras">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
+          <div>
+            <span class="eyebrow" style="margin-bottom:4px;">Referencia para Arquitectos y Constructores · Estilo Cifras</span>
+            <h3 style="font-size:22px;margin:0;">Costos Sugeridos del m² Hoy (<span id="landM2Prov">Entre Ríos</span>) + API Abierta</h3>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a href="agente-constructor.html#precios-m2" class="btn btn-copper" style="min-height:40px;padding:0 14px;font-size:13px;">🏠 Calculadora m² (16 Rubros)</a>
+            <a href="agente-constructor.html#precios-uocra" class="btn btn-outline" style="min-height:40px;padding:0 14px;font-size:13px;">👷 UOCRA &amp; Unitarios</a>
+            <a href="agente-constructor.html#precios-cac" class="btn btn-outline" style="min-height:40px;padding:0 14px;font-size:13px;">📈 Índice CAC</a>
+          </div>
+        </div>
+        <div id="landingM2Grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px;margin-bottom:18px;"></div>
+        <div style="padding:14px 16px;border-radius:12px;border:1px solid rgba(242,198,138,0.34);background:rgba(200,125,47,0.10);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+          <div style="flex:1;min-width:240px;">
+            <strong style="display:block;font-size:14.5px;margin-bottom:4px;">🔌 API Pública de Referencia ConstructorIA (JSON &amp; CSV para Excel / Sheets / Estudios)</strong>
+            <span style="font-size:12.5px;color:var(--text-secondary);">Consultá <code>recurso=materiales | m2 | mano_obra | unitarios | alquileres | indices</code> con CORS abierto y sin API key.</span><br>
+            <code style="font-size:11.5px;color:var(--accent-bright);word-break:break-all;">https://vps-6064485-x.dattaweb.com/webhook/constructoria-api?recurso=m2&amp;provincia=Entre+R%C3%ADos</code>
+          </div>
+          <a href="agente-constructor.html#precios-api" class="btn btn-primary" style="min-height:40px;padding:0 16px;font-size:13px;">Probar API en Vivo →</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -402,14 +426,14 @@
             <div class="module-icon">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
             </div>
-            <span class="module-step">01 / PRECIOS HOY</span>
+            <span class="module-step">01 / PRECIOS, m² &amp; API</span>
           </div>
-          <h3>Índice ConstructorIA &amp; Macro</h3>
-          <p>45 materiales base con Mín/Prom/Máx nacional y provincial, Dólar Oficial/Blue/MEP, UVA, Inflación INDEC, Costo m² y calculadora de actualización de presupuestos.</p>
+          <h3>Súper Acopio + Costos m² + API</h3>
+          <p>+2.210 ítems en 19 rubros (incl. alquileres, steel framing, aislaciones, solar y piscinas), costos m² por tipología, escala UOCRA, 32 unitarios, índice CAC y API JSON/CSV.</p>
           <div class="module-tags">
-            <span class="tag">Mercado Libre API</span>
-            <span class="tag">24 Provincias</span>
-            <span class="tag">Actualizador IPC</span>
+            <span class="tag">+2.210 Ítems</span>
+            <span class="tag">m² · UOCRA · CAC</span>
+            <span class="tag">API Excel/JSON</span>
           </div>
         </article>
 
@@ -758,6 +782,7 @@
 </script>
 
 <script src="indice-seed.js"></script>
+<script src="cifras-reference.js"></script>
 <script>
 (function () {
   'use strict';
@@ -796,6 +821,7 @@
 
   const fmtARS = (n) => '$' + Math.round(Number(n || 0)).toLocaleString('es-AR');
   const SEED = window.CONSTRUCTORIA_SEED;
+  const CIFRAS = window.CONSTRUCTORIA_CIFRAS;
 
   const tbody = document.getElementById('landingIndexBody');
   const selProv = document.getElementById('idxProvincia');
@@ -804,6 +830,30 @@
 
   let currentMacro = SEED.MACRO_DEFAULT;
   let allMaterials = SEED.buildIndex(selProv.value, currentMacro.dolar.oficial.venta).materiales;
+
+  function renderLandingM2Cards(prov) {
+    const grid = document.getElementById('landingM2Grid');
+    const lbl = document.getElementById('landM2Prov');
+    if (!grid || !CIFRAS) return;
+    const provName = prov || 'Promedio Nacional';
+    if (lbl) lbl.textContent = provName;
+    const dol = Number(currentMacro?.dolar?.oficial?.venta || 1655);
+    grid.innerHTML = CIFRAS.TIPOLOGIAS.map(t => {
+      const c = CIFRAS.calculateM2Budget({
+        tipologia: t.id,
+        nivel: 'medio',
+        m2: t.m2Ref,
+        provincia: prov || 'Entre Ríos',
+        dolarOficial: dol
+      });
+      return `<a href="agente-constructor.html#precios-m2" style="padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface-glass-light);display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit;">
+        <span style="font-size:11.5px;color:var(--text-muted);">${t.icono} Ref. ${t.m2Ref} m² · ${t.plazoMeses}</span>
+        <strong style="font-size:14.5px;">${t.corto}</strong>
+        <span style="font-size:16px;font-weight:700;color:var(--accent-bright);">${fmtARS(c.arsM2)} / m²</span>
+        <span style="font-size:11.5px;color:var(--text-secondary);">USD ${c.usdM2.toLocaleString('es-AR')}/m² · Mat ${Math.round(t.matShare * 100)}% / MO ${Math.round(t.moShare * 100)}%</span>
+      </a>`;
+    }).join('');
+  }
 
   function paintMacro(d) {
     if (!d || !d.dolar) return;
@@ -827,6 +877,7 @@
     document.getElementById('arsPro').textContent = `≈ ARS ${fmtARS(r100(55 * ofVenta))}/mes (Dólar Oficial hoy)`;
     document.getElementById('arsTrim').textContent = `≈ ARS ${fmtARS(r100(149 * ofVenta))} total (equiv. USD 49,6/mes)`;
     document.getElementById('arsCorralon').textContent = `≈ ARS ${fmtARS(r100(39 * ofVenta))}/mes (Dólar Oficial hoy)`;
+    renderLandingM2Cards(selProv.value);
   }
 
   let visibleLimit = 80;
@@ -845,6 +896,7 @@
     populateCategories(allMaterials);
     visibleLimit = 80;
     renderTable();
+    renderLandingM2Cards(prov);
     if (d.costo_m2?.estandar) {
       document.getElementById('heroM2Std').textContent = fmtARS(d.costo_m2.estandar);
       document.getElementById('heroProvChip').textContent = (prov || 'Argentina') + ' · En vivo';
@@ -853,8 +905,9 @@
     const h10 = d.materiales.find(x => x.id === 'ace-adn-10' || x.id === 'hierro-10');
     if (cem) document.getElementById('heroCemento').textContent = fmtARS(cem.promedio);
     if (h10) document.getElementById('heroHierro10').textContent = fmtARS(h10.promedio);
+    const numCats = new Set(d.materiales.map(x => x.categoria)).size;
     document.getElementById('idxMetaStatus').textContent =
-      `Súper Acopio ConstructorIA (${d.provincia}) · ${d.materiales.length.toLocaleString('es-AR')} artículos en 14 rubros · Costo m² Estándar: ${fmtARS(d.costo_m2?.estandar)}.`;
+      `Súper Acopio ConstructorIA (${d.provincia}) · ${d.materiales.length.toLocaleString('es-AR')} artículos en ${numCats} rubros · Costo m² Estándar: ${fmtARS(d.costo_m2?.estandar)}.`;
   }
 
   function renderTable() {
@@ -914,7 +967,7 @@
     const box = document.getElementById('idxLiveBox');
     if (q.length < 2) {
       box.style.display = 'block';
-      box.innerHTML = '✏️ Escribí primero un artículo en el buscador (ej: <em>tornillo T2</em>, <em>destornillador Bahco</em>, <em>pintura epoxi 4L</em>, <em>cerradura Kallay</em>) y volvé a tocar <strong>🌐 Buscar En Vivo</strong>.';
+      box.innerHTML = '✏️ Escribí primero un artículo en el buscador (ej: <em>andamio</em>, <em>PGC 100</em>, <em>membrana</em>, <em>bomba Rowa</em>, <em>tornillo T2</em>) y volvé a tocar <strong>🌐 Buscar En Vivo</strong>.';
       inpSearch.focus();
       return;
     }
@@ -933,10 +986,10 @@
           <a href="agente-constructor.html#presupuesto" class="btn btn-copper" style="min-height:36px;padding:0 14px;font-size:12.5px;">Usar en Presupuesto →</a>
         </div>`;
       } else {
-        box.textContent = `ℹ️ ${d?.fuente || 'Mostrando resultados desde el Súper Acopio de 1.644 artículos de abajo.'}`;
+        box.textContent = `ℹ️ ${d?.fuente || 'Mostrando resultados desde el Súper Acopio de 2.211 artículos (19 rubros) de abajo.'}`;
       }
     } catch (_) {
-      box.textContent = 'ℹ️ Buscador externo no disponible en este instante; ya podés filtrar los 1.644 artículos del Súper Acopio abajo.';
+      box.textContent = 'ℹ️ Buscador externo no disponible en este instante; ya podés filtrar los 2.211 artículos del Súper Acopio abajo.';
     }
   });
 
@@ -969,12 +1022,17 @@
   async function loadIndice() {
     const prov = selProv.value;
     syncRegionPills();
-    paintIndexData(SEED.buildIndex(prov, currentMacro.dolar?.oficial?.venta), prov);
+    const base = SEED.buildIndex(prov, currentMacro.dolar?.oficial?.venta);
+    paintIndexData(base, prov);
     const url = 'https://vps-6064485-x.dattaweb.com/webhook/constructoria-indice?limit=all' + (prov ? '&provincia=' + encodeURIComponent(prov) : '');
     try {
       const res = await fetch(url);
       const d = await res.json();
-      if (d && d.ok && Array.isArray(d.materiales) && d.materiales.length > 500) paintIndexData(d, prov);
+      if (d && d.ok && Array.isArray(d.materiales) && d.materiales.length > 500) {
+        const liveMap = new Map(d.materiales.map(m => [m.id, m]));
+        const merged = base.materiales.map(m => liveMap.has(m.id) ? Object.assign({}, m, liveMap.get(m.id)) : m);
+        paintIndexData(Object.assign({}, base, d, { materiales: merged, total_catalogo: merged.length }), prov);
+      }
     } catch (_) {}
   }
 

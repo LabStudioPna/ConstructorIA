@@ -1,6 +1,6 @@
 /* ConstructorIA PWA Service Worker v3.0 — Offline-First Site Mode & Zero-Logs Privacy
    Caches static app shell for offline construction-site use; NEVER caches webhooks, AI responses, or auth tokens. */
-const CACHE_NAME = 'constructoria-fisco-light-v6';
+const CACHE_NAME = 'constructoria-fisco-light-v7';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -14,14 +14,18 @@ const STATIC_ASSETS = [
   './agente-constructor.css',
   './constructor-app.js',
   './indice-seed.js',
+  './cifras-reference.js',
   './bot-widget.js',
   './tracker.js',
   './manifest.json',
   './hero-obra.jpg',
   './favicon.svg',
   './favicon.ico',
+  './icon.svg',
   './icon-192.png',
+  './icon-192-maskable.png',
   './icon-512.png',
+  './icon-512-maskable.png',
   './apple-touch-icon.png'
 ];
 
