@@ -421,3 +421,143 @@ body.app-body[data-theme="sun"] {
   border-radius: 11px !important;
 }
 [data-theme="sun"] .kpi-tile { background: #F8FAFC !important; border-color: #DCE1E8 !important; }
+
+
+/* ==========================================================================
+   FISCOIA BRIGHT LIGHT WORKSPACE BY DEFAULT (100% distinct from dark web!)
+   - Default = crisp bright SaaS light mode (#F4F6F9 canvas, #FFFFFF cards)
+   - Deep Blueprint Slate topbar (#11223D) + Amber (#F59E0B) brand accents
+   ========================================================================== */
+:root:not([data-theme="sun"]) {
+  --bg: #F4F6F9 !important;
+  --bg-elevated: #FFFFFF !important;
+  --surface: #FFFFFF !important;
+  --surface-glass: #FFFFFF !important;
+  --surface-glass-strong: #FFFFFF !important;
+  --surface-glass-light: #F8FAFC !important;
+  --text: #0F172A !important;
+  --text-secondary: #334155 !important;
+  --text-muted: #64748B !important;
+  --border: #D5DEE8 !important;
+  --border-strong: #B8C5D4 !important;
+  --accent-bright: #B45309 !important;
+}
+:root:not([data-theme="sun"]) body.app-body {
+  background: #F4F6F9 !important;
+  color: #0F172A !important;
+}
+:root:not([data-theme="sun"]) .app-topbar {
+  background: #11223D !important;
+  border-bottom: 1px solid #0A1629 !important;
+  color: #FFFFFF !important;
+}
+:root:not([data-theme="sun"]) .app-brand-name { color: #FFFFFF !important; }
+:root:not([data-theme="sun"]) .app-brand-name em { color: #FBBF24 !important; }
+:root:not([data-theme="sun"]) .app-topbar .status-pill,
+:root:not([data-theme="sun"]) .app-topbar .icon-btn,
+:root:not([data-theme="sun"]) .lab-menu-toggle {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  color: #FFFFFF !important;
+}
+:root:not([data-theme="sun"]) .tab-rail {
+  background: #FFFFFF !important;
+  border-bottom: 1px solid #D5DEE8 !important;
+}
+:root:not([data-theme="sun"]) .lab-tabs-shell::before { background: linear-gradient(90deg, #FFFFFF 40%, transparent) !important; }
+:root:not([data-theme="sun"]) .lab-tabs-shell::after { background: linear-gradient(270deg, #FFFFFF 40%, transparent) !important; }
+:root:not([data-theme="sun"]) .lab-tab-arrow {
+  background: #FFFFFF !important;
+  color: #11223D !important;
+  border-color: #B8C5D4 !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14) !important;
+}
+:root:not([data-theme="sun"]) .tab-btn { color: #475569 !important; }
+:root:not([data-theme="sun"]) .tab-btn.active {
+  background: #FFFBEB !important;
+  border-color: #D97706 !important;
+  color: #92400E !important;
+}
+:root:not([data-theme="sun"]) .card {
+  background: #FFFFFF !important;
+  border: 1px solid #D5DEE8 !important;
+  color: #0F172A !important;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06) !important;
+}
+:root:not([data-theme="sun"]) .kpi-tile {
+  background: #F8FAFC !important;
+  border: 1px solid #D5DEE8 !important;
+  color: #0F172A !important;
+}
+:root:not([data-theme="sun"]) input,
+:root:not([data-theme="sun"]) select,
+:root:not([data-theme="sun"]) textarea {
+  background: #FFFFFF !important;
+  color: #0F172A !important;
+  border-color: #CBD5E1 !important;
+}
+:root:not([data-theme="sun"]) .lab-mobile-drawer {
+  background: #FFFFFF !important;
+  color: #0F172A !important;
+  border-color: #CBD5E1 !important;
+}
+:root:not([data-theme="sun"]) .lab-mobile-drawer > button,
+:root:not([data-theme="sun"]) .lab-mobile-drawer > a,
+:root:not([data-theme="sun"]) .lab-mobile-drawer > span {
+  background: #F1F5F9 !important;
+  color: #0F172A !important;
+  border-color: #CBD5E1 !important;
+}
+
+/* Hide Install App buttons 100% automatically when opened as an installed PWA */
+@media (display-mode: standalone), (display-mode: window-controls-overlay), (display-mode: fullscreen) {
+  [data-install-pwa], [data-pwa-install], #appInstallPwaBtn, #installPwaBtn, #landingInstallPwaBtn {
+    display: none !important;
+  }
+}
+.lab-is-standalone [data-install-pwa],
+.lab-is-standalone [data-pwa-install],
+.lab-is-standalone #appInstallPwaBtn,
+.lab-is-standalone #installPwaBtn,
+.lab-is-standalone #landingInstallPwaBtn {
+  display: none !important;
+}
+
+/* Signature Mercado Pago Electric Sky-Blue Pay Buttons */
+.lab-mp-btn,
+a[href="index.html#precios"],
+.plan-pay-btn {
+  background: linear-gradient(135deg, #009EE3, #007EB5) !important;
+  color: #FFFFFF !important;
+  border: 2px solid #FFE600 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 14px rgba(0, 158, 227, 0.32) !important;
+}
+
+
+/* Crisp Pro Dark Mode when user clicks the theme toggle (data-theme="sun" inverted cleanly) */
+[data-theme="sun"] {
+  --bg: #080C14 !important;
+  --bg-elevated: #111A2B !important;
+  --surface: #111A2B !important;
+  --surface-glass: #111A2B !important;
+  --surface-glass-strong: #111A2B !important;
+  --surface-glass-light: #162136 !important;
+  --text: #F1F5F9 !important;
+  --text-secondary: #CBD5E1 !important;
+  --text-muted: #94A3B8 !important;
+  --border: #1F2D45 !important;
+  --border-strong: #2C3E5E !important;
+  --accent-bright: #FBBF24 !important;
+}
+[data-theme="sun"] body.app-body { background: #080C14 !important; color: #F1F5F9 !important; }
+[data-theme="sun"] .app-topbar { background: #0D1320 !important; border-bottom-color: #1F2D45 !important; color: #F8FAFC !important; }
+[data-theme="sun"] .tab-rail { background: #101827 !important; border-bottom-color: #1F2D45 !important; }
+[data-theme="sun"] .card { background: #111A2B !important; border-color: #1F2D45 !important; color: #F1F5F9 !important; }
+[data-theme="sun"] .kpi-tile { background: #162136 !important; border-color: #1F2D45 !important; color: #F1F5F9 !important; }
+[data-theme="sun"] .lab-tabs-shell::before { background: linear-gradient(90deg, #101827 40%, transparent) !important; }
+[data-theme="sun"] .lab-tabs-shell::after { background: linear-gradient(270deg, #101827 40%, transparent) !important; }
+[data-theme="sun"] .lab-tab-arrow { background: #162136 !important; color: #FBBF24 !important; border-color: #2C3E5E !important; }
+[data-theme="sun"] .tab-btn { color: #CBD5E1 !important; }
+[data-theme="sun"] .tab-btn.active { background: rgba(245, 158, 11, 0.18) !important; border-color: #F59E0B !important; color: #FEF3C7 !important; }
+[data-theme="sun"] .lab-mobile-drawer { background: #111A2B !important; color: #F1F5F9 !important; border-color: #2C3E5E !important; }
