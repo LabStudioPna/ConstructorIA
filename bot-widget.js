@@ -11,15 +11,27 @@
 
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
     });
   }
 
-  let deferredPrompt = null;
+  let deferredPrompt = window.__labDeferredPrompt || null;
   const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+  const isIOS = (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) && !window.MSStream;
 
-  window.addEventListener('beforeinstallprompt', (e) => {
+  
+  window.addEventListener("lab-pwa-ready", () => {
+    if (window.__labDeferredPrompt) {
+      deferredPrompt = window.__labDeferredPrompt;
+      document.querySelectorAll("[data-install-pwa], #landingInstallPwaBtn, #installPwaBtn, #appInstallPwaBtn, #campoPwaBtn").forEach((b) => {
+        if (b) b.style.display = "inline-flex";
+      });
+    }
+  });
+  if (window.__labDeferredPrompt) {
+    deferredPrompt = window.__labDeferredPrompt;
+  }
+window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredPrompt = e;
     document.querySelectorAll('#landingInstallPwaBtn, #appInstallPwaBtn').forEach((btn) => {

@@ -114,6 +114,24 @@
 }
 </script>
 <script src="tracker.js" defer></script>
+<!-- PWA Early Bootstrap (iOS / iPadOS / Android / PC) -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ConstructorIA">
+<script>
+(function(){
+  window.__labDeferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    window.__labDeferredPrompt = e;
+    window.dispatchEvent(new CustomEvent('lab-pwa-ready'));
+  });
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function(){});
+  }
+})();
+</script>
 </head>
 <body>
 
