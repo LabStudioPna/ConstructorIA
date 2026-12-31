@@ -108,7 +108,7 @@ module.exports = {
         <h3>🎯 Qué puedes hacer:</h3>
         <ul>
           <li>💰 Crear presupuestos en minutos</li>
-          <li>🤖 Chat inteligente con IA</li>
+          <li>Chat inteligente con IA</li>
           <li>📊 Control de costos en tiempo real</li>
           <li>📱 Acceso en cualquier dispositivo</li>
           <li>🔐 100% seguro y privado</li>

@@ -76,7 +76,10 @@
     const guideLink = document.createElement('a');
     guideLink.href = 'guia-completa.html';
     guideLink.className = 'icon-btn';
-    guideLink.textContent = '📖 Guía Completa';
+    guideLink.innerHTML = '<svg style="width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z" fill="currentColor" fill-opacity="0.16"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z" fill="currentColor" fill-opacity="0.1"/></svg><span>Guía Completa</span>';
+    guideLink.style.display = 'inline-flex';
+    guideLink.style.alignItems = 'center';
+    guideLink.style.gap = '6px';
     drawer.appendChild(guideLink);
 
     document.body.appendChild(drawer);

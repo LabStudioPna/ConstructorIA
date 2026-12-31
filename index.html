@@ -362,7 +362,7 @@
             <option value="Tierra del Fuego">Tierra del Fuego</option>
           </select>
           <select id="idxCategoria" class="index-select" aria-label="Filtrar por rubro"></select>
-          <button type="button" id="idxLiveSearchBtn" class="btn btn-outline" style="min-height:44px;padding:0 14px;font-size:13px;">🌐 Buscar En Vivo</button>
+          <button type="button" id="idxLiveSearchBtn" class="btn btn-outline" style="min-height:44px;padding:0 14px;font-size:13px;display:inline-flex;align-items:center;gap:6px;"><svg style="width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.15"/><path d="M2 12h20"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/></svg>Buscar En Vivo</button>
         </div>
 
         <div id="idxLiveBox" style="display:none;margin-bottom:14px;padding:14px 16px;border-radius:12px;border:1px solid rgba(242,198,138,0.4);background:rgba(200,125,47,0.12);font-size:13.5px;"></div>
@@ -407,16 +407,16 @@
             <h3 style="font-size:22px;margin:0;">Costos Sugeridos del m² Hoy (<span id="landM2Prov">Entre Ríos</span>) + API Abierta</h3>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <a href="agente-constructor.html#precios-m2" class="btn btn-copper" style="min-height:40px;padding:0 14px;font-size:13px;">🏠 Calculadora m² (16 Rubros)</a>
-            <a href="agente-constructor.html#precios-uocra" class="btn btn-outline" style="min-height:40px;padding:0 14px;font-size:13px;">👷 UOCRA &amp; Unitarios</a>
-            <a href="agente-constructor.html#precios-cac" class="btn btn-outline" style="min-height:40px;padding:0 14px;font-size:13px;">📈 Índice CAC</a>
+            <a href="agente-constructor.html#precios-m2" class="btn btn-copper" style="min-height:40px;padding:0 14px;font-size:13px;display:inline-flex;align-items:center;gap:6px;"><svg style="width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" fill="currentColor" fill-opacity="0.18"/><polyline points="9 21 9 13 15 13 15 21"/></svg>Calculadora m² (16 Rubros)</a>
+            <a href="agente-constructor.html#precios-uocra" class="btn btn-outline" style="min-height:40px;padding:0 14px;font-size:13px;display:inline-flex;align-items:center;gap:6px;"><svg style="width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M4 15a8 8 0 0 1 16 0z" fill="currentColor" fill-opacity="0.18"/><path d="M2 15h20"/><path d="M12 7v-3"/><path d="M6 19h12"/></svg>UOCRA &amp; Unitarios</a>
+            <a href="agente-constructor.html#precios-cac" class="btn btn-outline" style="min-height:40px;padding:0 14px;font-size:13px;display:inline-flex;align-items:center;gap:6px;"><svg style="width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>Índice CAC</a>
           </div>
         </div>
         <div id="landingM2Grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px;margin-bottom:18px;"></div>
         <div style="padding:14px 16px;border-radius:12px;border:1px solid rgba(242,198,138,0.34);background:rgba(200,125,47,0.10);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
           <div style="flex:1;min-width:240px;">
-            <strong style="display:block;font-size:14.5px;margin-bottom:4px;">🔌 API Pública de Referencia ConstructorIA (JSON &amp; CSV para Excel / Sheets / Estudios)</strong>
-            <span style="font-size:12.5px;color:var(--text-secondary);">Consultá <code>recurso=materiales | m2 | mano_obra | unitarios | alquileres | indices</code> con CORS abierto y sin API key.</span><br>
+            <strong style="display:inline-flex;align-items:center;gap:6px;font-size:14.5px;margin-bottom:4px;"><svg style="width:16px;height:16px;stroke:var(--accent-bright);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z" fill="var(--accent-bright)" fill-opacity="0.2"/></svg>API Pública de Referencia ConstructorIA (JSON &amp; CSV para Excel / Sheets / Estudios)</strong>
+            <span style="display:block;font-size:12.5px;color:var(--text-secondary);">Consultá <code>recurso=materiales | m2 | mano_obra | unitarios | alquileres | indices</code> con CORS abierto y sin API key.</span>
             <code style="font-size:11.5px;color:var(--accent-bright);word-break:break-all;">https://vps-6064485-x.dattaweb.com/webhook/constructoria-api?recurso=m2&amp;provincia=Entre+R%C3%ADos</code>
           </div>
           <a href="agente-constructor.html#precios-api" class="btn btn-primary" style="min-height:40px;padding:0 16px;font-size:13px;">Probar API en Vivo →</a>

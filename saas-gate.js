@@ -183,10 +183,15 @@
     if (!document.getElementById('labSaasGate')) {
       const gate = document.createElement('div');
       gate.id = 'labSaasGate';
+      const SVG_SPARK = '<svg style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M12 3l1.8 4.8L18.6 9.6l-4.8 1.8L12 16.2l-1.8-4.8L5.4 9.6l4.8-1.8L12 3z" fill="currentColor" fill-opacity="0.22"/></svg>';
+      const SVG_CARD = '<svg style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2" fill="currentColor" fill-opacity="0.18"/><line x1="2" y1="10" x2="22" y2="10"/></svg>';
+      const SVG_STAR = '<svg style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="currentColor" fill-opacity="0.22"/></svg>';
+      const SVG_REFRESH = '<svg style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>';
+      const SVG_LOCK = '<svg style="width:13px;height:13px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2" fill="currentColor" fill-opacity="0.18"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
       gate.innerHTML = `
         <div class="lab-gate-card">
           <img class="lab-gate-logo" src="${CFG.icon}" alt="${CFG.name}">
-          <div id="labGatePill" class="lab-gate-pill">✨ 5 días gratis · Acceso completo sin tarjeta</div>
+          <div id="labGatePill" class="lab-gate-pill" style="display:inline-flex;align-items:center;gap:6px;">${SVG_SPARK}<span>5 días gratis · Acceso completo sin tarjeta</span></div>
           <h2 id="labGateTitle">Ingresá a ${CFG.name}</h2>
           <p id="labGateDesc">Iniciá sesión en 1 clic con tu cuenta de Google para activar tu prueba gratuita de 5 días. Al día 6 elegís si activás tu plan con Mercado Pago.</p>
 
@@ -200,20 +205,20 @@
 
           <div id="labGatePayBlock" style="display:none;">
             <div class="lab-gate-plans">
-              <button type="button" class="lab-mp-btn" data-mp-plan="mensual" style="width:100%;">
-                💳 Pagar Plan Mensual (${CFG.plan1Label}) · Mercado Pago
+              <button type="button" class="lab-mp-btn" data-mp-plan="mensual" style="width:100%;display:inline-flex;align-items:center;justify-content:center;gap:6px;">
+                ${SVG_CARD}Pagar Plan Mensual (${CFG.plan1Label}) · Mercado Pago
               </button>
-              <button type="button" class="lab-mp-btn" data-mp-plan="${CFG.plan2Key}" style="width:100%;">
-                ⭐ Pagar ${CFG.plan2Label} · Mercado Pago
+              <button type="button" class="lab-mp-btn" data-mp-plan="${CFG.plan2Key}" style="width:100%;display:inline-flex;align-items:center;justify-content:center;gap:6px;">
+                ${SVG_STAR}Pagar ${CFG.plan2Label} · Mercado Pago
               </button>
             </div>
-            <button id="labGateRecheckBtn" type="button" class="lab-gate-sec-btn" style="margin-bottom:8px;">🔄 Ya pagué — Verificar mi acceso</button>
+            <button id="labGateRecheckBtn" type="button" class="lab-gate-sec-btn" style="margin-bottom:8px;display:inline-flex;align-items:center;justify-content:center;gap:6px;">${SVG_REFRESH}Ya pagué — Verificar mi acceso</button>
             <button id="labGateSwitchBtn" type="button" class="lab-gate-sec-btn" style="background:transparent;">Cambiar cuenta / ingresar otra clave</button>
           </div>
 
           <div id="labGateMsg" class="lab-gate-msg"></div>
-          <div class="lab-gate-foot">
-            🔒 Arquitectura Cero-Logs · <a href="index.html">Volver a la web</a>
+          <div class="lab-gate-foot" style="display:inline-flex;align-items:center;justify-content:center;gap:5px;width:100%;">
+            ${SVG_LOCK}<span>Arquitectura Cero-Logs · <a href="index.html">Volver a la web</a></span>
           </div>
         </div>
       `;
@@ -221,21 +226,23 @@
     }
 
     if (!document.getElementById('labPayModal')) {
+      const SVG_CARD = '<svg style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2" fill="currentColor" fill-opacity="0.18"/><line x1="2" y1="10" x2="22" y2="10"/></svg>';
+      const SVG_STAR = '<svg style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="currentColor" fill-opacity="0.22"/></svg>';
       const pm = document.createElement('div');
       pm.id = 'labPayModal';
       pm.innerHTML = `
         <div class="lab-gate-card" style="position:relative;">
           <button id="labPayClose" type="button" style="position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:8px;border:1px solid #CBD5E1;background:#F8FAFC;cursor:pointer;font-size:15px;">✕</button>
           <img class="lab-gate-logo" src="${CFG.icon}" alt="${CFG.name}">
-          <div class="lab-gate-pill" style="background:#E0F2FE;color:#0369A1;border-color:#7DD3FC;">💳 Checkout oficial Mercado Pago</div>
+          <div class="lab-gate-pill" style="background:#E0F2FE;color:#0369A1;border-color:#7DD3FC;display:inline-flex;align-items:center;gap:6px;">${SVG_CARD}Checkout oficial Mercado Pago</div>
           <h2>Activá ${CFG.name} Pro</h2>
           <p>Pagás en pesos al dólar oficial del día con tarjeta, transferencia o dinero en cuenta de Mercado Pago. Activación automática al instante.</p>
           <div class="lab-gate-plans">
-            <button type="button" class="lab-mp-btn" data-mp-plan="mensual" style="width:100%;">
-              💳 Plan Mensual (${CFG.plan1Label}) · Mercado Pago
+            <button type="button" class="lab-mp-btn" data-mp-plan="mensual" style="width:100%;display:inline-flex;align-items:center;justify-content:center;gap:6px;">
+              ${SVG_CARD}Plan Mensual (${CFG.plan1Label}) · Mercado Pago
             </button>
-            <button type="button" class="lab-mp-btn" data-mp-plan="${CFG.plan2Key}" style="width:100%;">
-              ⭐ ${CFG.plan2Label} · Mercado Pago
+            <button type="button" class="lab-mp-btn" data-mp-plan="${CFG.plan2Key}" style="width:100%;display:inline-flex;align-items:center;justify-content:center;gap:6px;">
+              ${SVG_STAR}${CFG.plan2Label} · Mercado Pago
             </button>
           </div>
           <div id="labPayMsg" class="lab-gate-msg"></div>
@@ -248,11 +255,13 @@
     }
 
     if (!document.getElementById('labTrialStrip')) {
+      const SVG_CARD = '<svg style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2" fill="currentColor" fill-opacity="0.18"/><line x1="2" y1="10" x2="22" y2="10"/></svg>';
+      const SVG_CLOCK = '<svg style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.16"/><polyline points="12 7 12 12 15 15"/></svg>';
       const strip = document.createElement('div');
       strip.id = 'labTrialStrip';
       strip.innerHTML = `
-        <span id="labTrialText">⏳ Prueba gratuita activa</span>
-        <button type="button" class="lab-mp-btn" id="labTrialPayBtn">💳 Activar Plan · Mercado Pago</button>
+        <span id="labTrialText" style="display:inline-flex;align-items:center;gap:6px;">${SVG_CLOCK}<span>Prueba gratuita activa</span></span>
+        <button type="button" class="lab-mp-btn" id="labTrialPayBtn" style="display:inline-flex;align-items:center;gap:6px;">${SVG_CARD}Activar Plan · Mercado Pago</button>
       `;
       const anchor = document.querySelector('.tab-rail, .lab-nav-wrap, .app-nav, .app-topbar');
       if (anchor && anchor.parentNode) {
@@ -283,14 +292,14 @@
     const payBlk = document.getElementById('labGatePayBlock');
 
     if (mode === 'expired') {
-      pill.textContent = '🔒 Prueba gratuita de 5 días finalizada';
+      pill.innerHTML = '<svg style="width:13px;height:13px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2" fill="currentColor" fill-opacity="0.18"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Prueba gratuita de 5 días finalizada</span>';
       pill.className = 'lab-gate-pill expired';
       title.textContent = `Activá tu plan de ${CFG.name}`;
       desc.textContent = detailMsg || 'Tu período de prueba de 5 días terminó. Elegí tu plan y pagá seguro con Mercado Pago para seguir usando todas las herramientas.';
       loginBlk.style.display = 'none';
       payBlk.style.display = 'block';
     } else {
-      pill.textContent = '✨ 5 días gratis · Acceso completo sin tarjeta';
+      pill.innerHTML = '<svg style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M12 3l1.8 4.8L18.6 9.6l-4.8 1.8L12 16.2l-1.8-4.8L5.4 9.6l4.8-1.8L12 3z" fill="currentColor" fill-opacity="0.22"/></svg><span>5 días gratis · Acceso completo sin tarjeta</span>';
       pill.className = 'lab-gate-pill';
       title.textContent = `Ingresá a ${CFG.name}`;
       desc.textContent = 'Iniciá sesión en 1 clic con Google para activar tu prueba gratuita de 5 días (mismas funciones que el plan pago).';
@@ -323,7 +332,7 @@
     if (strip) {
       if (!isFounder && !isPaid) {
         const d = s.diasRestantes != null ? s.diasRestantes : 5;
-        document.getElementById('labTrialText').textContent = `⏳ Prueba gratuita: te quedan ${d} día${d === 1 ? '' : 's'} de acceso completo`;
+        document.getElementById('labTrialText').innerHTML = `<svg style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.16"/><polyline points="12 7 12 12 15 15"/></svg><span>Prueba gratuita: te quedan ${d} día${d === 1 ? '' : 's'} de acceso completo</span>`;
         strip.classList.add('show');
       } else {
         strip.classList.remove('show');
