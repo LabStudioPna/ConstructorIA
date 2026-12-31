@@ -1,7 +1,7 @@
 {
   "name": "ConstructorIA — Precios de Obra, Planos y Presupuestos IA",
   "short_name": "ConstructorIA",
-  "description": "PWA mobile-first para construcción argentina: Índice de 45 materiales por provincia, Planos IA cero-logs, Presupuestador PDF con logo, Waze corralones, Carpetas de Obra y Cómputos offline.",
+  "description": "PWA mobile-first para construcción argentina: Precios por provincia, Planos IA, Presupuestador PDF y Cómputos offline.",
   "start_url": "./agente-constructor.html?source=pwa",
   "scope": "./",
   "display": "standalone",
@@ -16,61 +16,40 @@
   ],
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     },
     {
-      "src": "./icon-192-maskable.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "./icon-512.png",
+      "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon-512-maskable.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any maskable"
     }
   ],
   "shortcuts": [
     {
-      "name": "Precios Hoy",
-      "short_name": "Precios",
-      "url": "./agente-constructor.html#precios"
+      "name": "Abrir Agente Obra",
+      "short_name": "Obra IA",
+      "url": "./agente-constructor.html",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     },
     {
-      "name": "Presupuestador PDF",
-      "short_name": "Presupuesto",
-      "url": "./agente-constructor.html#presupuesto"
-    },
-    {
-      "name": "Cómputos Offline",
-      "short_name": "Cómputos",
-      "url": "./agente-constructor.html#computos"
-    }
-  ],
-  "id": "./",
-  "display_override": [
-    "window-controls-overlay",
-    "standalone",
-    "minimal-ui"
-  ],
-  "prefer_related_applications": false,
-  "screenshots": [
-    {
-      "src": "./og-image.png",
-      "sizes": "1200x630",
-      "type": "image/png",
-      "form_factor": "wide",
-      "label": "ConstructorIA — Escritorio"
+      "name": "Guía Completa",
+      "short_name": "Guía",
+      "url": "./guia-completa.html",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }
