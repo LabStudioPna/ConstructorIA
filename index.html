@@ -142,17 +142,33 @@
       <span class="brand-wordmark">Constructor<em>IA</em></span>
     </a>
     <ul class="nav-links">
-      <li><a href="#precios-hoy">Precios Hoy</a></li>
-      <li><a href="#modulos">6 Módulos</a></li>
-      <li><a href="#privacidad">Privacidad &amp; PWA</a></li>
-      <li><a href="#precios">Planes y Corralones</a></li>
-      <li><a href="#faq">Preguntas</a></li>
-      <li><a href="guia-completa.html">Guía</a></li>
+      <li><a href="#precios-hoy" class="nav-pill-link">Precios Hoy</a></li>
+      <li class="nav-dropdown" data-dropdown>
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+          Producto <span class="nav-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="#modulos" role="menuitem"><strong>6 Módulos de Obra</strong><span>Cómputos, planos IA, PDF y acopio</span></a>
+          <a href="#privacidad" role="menuitem"><strong>Privacidad &amp; PWA</strong><span>Cero-logs y modo offline en obra</span></a>
+          <a href="guia-completa.html" role="menuitem"><strong>Guía Completa</strong><span>Manual paso a paso + API pública</span></a>
+          <a href="terminos.html" role="menuitem"><strong>Términos y privacidad</strong><span>Condiciones del servicio</span></a>
+        </div>
+      </li>
+      <li class="nav-dropdown" data-dropdown>
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+          Planes <span class="nav-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="#precios" role="menuitem"><strong>Planes y Corralones</strong><span>Mensual, Trimestral y Sponsors</span></a>
+          <a href="#faq" role="menuitem"><strong>Preguntas frecuentes</strong><span>Dudas sobre pagos, CAC y UOCRA</span></a>
+          <a href="#contacto" role="menuitem"><strong>Contacto directo</strong><span>Escribinos desde Paraná, ER</span></a>
+        </div>
+      </li>
     </ul>
     <div class="nav-actions">
       <button type="button" class="theme-toggle" id="themeToggle" aria-label="Alternar Modo Obra al Sol">
         <span id="themeIcon">☀️</span>
-        <span id="themeLabel">Modo Sol</span>
+        <span id="themeLabel">Sol</span>
       </button>
       <a href="agente-constructor.html" class="btn btn-primary nav-cta nav-cta-desktop">Abrir PWA →</a>
       <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Abrir menú" aria-expanded="false">
@@ -797,11 +813,11 @@
     if (t === 'sun') {
       root.setAttribute('data-theme', 'sun');
       themeIcon.textContent = '🌙';
-      themeLabel.textContent = 'Modo Obra Oscuro';
+      themeLabel.textContent = 'Oscuro';
     } else {
       root.removeAttribute('data-theme');
       themeIcon.textContent = '☀️';
-      themeLabel.textContent = 'Modo Sol';
+      themeLabel.textContent = 'Sol';
     }
     localStorage.setItem('constructoria_theme', t);
   }
@@ -809,6 +825,30 @@
   themeBtn.addEventListener('click', () => {
     applyTheme(root.getAttribute('data-theme') === 'sun' ? 'dark' : 'sun');
   });
+
+  // Dropdown menus (click/tap friendly for iPad Air & desktop)
+  const navDrops = document.querySelectorAll('[data-dropdown]');
+  function closeDrops(except) {
+    navDrops.forEach(d => {
+      if (d !== except) {
+        d.classList.remove('open');
+        d.querySelector('.nav-drop-btn')?.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+  navDrops.forEach(drop => {
+    const btn = drop.querySelector('.nav-drop-btn');
+    btn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !drop.classList.contains('open');
+      closeDrops(drop);
+      drop.classList.toggle('open', willOpen);
+      btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    });
+    drop.querySelectorAll('a').forEach(a => a.addEventListener('click', () => closeDrops(null)));
+  });
+  document.addEventListener('click', () => closeDrops(null));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrops(null); });
 
   // Mobile drawer
   const ham = document.getElementById('hamburgerBtn');
