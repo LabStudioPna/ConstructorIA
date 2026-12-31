@@ -110,9 +110,12 @@
 
 <main class="app-main">
   <button type="button" id="appInstallPwaBtn" data-install-pwa class="lab-pwa-body-bar">
-    <span class="lab-pwa-body-info">
-      <strong>📲 Instalá ConstructorIA como App</strong>
-      <small>Usala en pantalla completa y sin señal en obra, celular, tablet o PC</small>
+    <span style="display:inline-flex;align-items:center;gap:11px;min-width:0;">
+      <span style="width:36px;height:36px;border-radius:10px;background:rgba(245,158,11,0.16);color:#F59E0B;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;"><svg style="width:20px;height:20px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3" fill="currentColor" fill-opacity="0.16"/><path d="M12 7v7m0 0-3-3m3 3 3-3M9 18h6"/></svg></span>
+      <span class="lab-pwa-body-info">
+        <strong>Instalá ConstructorIA como App</strong>
+        <small>Usala en pantalla completa y sin señal en obra, celular, tablet o PC</small>
+      </span>
     </span>
     <span class="lab-pwa-body-cta">Instalar</span>
   </button>
@@ -863,8 +866,8 @@ console.log(data.tipologias);</pre>
         </div>
 
         <div class="subtabs">
-          <button type="button" class="subtab-btn active" data-obratab="hojas">📋 Hojas Diarias</button>
-          <button type="button" class="subtab-btn" data-obratab="certificados">📑 Certificados de Avance</button>
+          <button type="button" class="subtab-btn active" data-obratab="hojas" style="display:inline-flex;align-items:center;gap:6px;"><svg style="width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" fill="currentColor" fill-opacity="0.14"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg> Hojas Diarias</button>
+          <button type="button" class="subtab-btn" data-obratab="certificados" style="display:inline-flex;align-items:center;gap:6px;"><svg style="width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="currentColor" fill-opacity="0.14"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg> Certificados de Avance</button>
         </div>
 
         <!-- Subpanel Hojas Diarias -->
