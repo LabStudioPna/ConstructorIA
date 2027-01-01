@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ObraIA PWA — Escritorio de Obra con IA (Precios · Planos · Presupuestos · Cómputos)</title>
-<meta name="description" content="Aplicación PWA offline-first de ObraIA: Índice de 45 materiales por provincia, Planos y Chat IA cero-logs, Presupuestador PDF con logo + Efecto Waze, Carpetas de Obra, Cómputos valorizados hoy y Proveedores.">
+<title>ConstruyoIA PWA — Escritorio de Obra con IA (Precios · Planos · Presupuestos · Cómputos)</title>
+<meta name="description" content="Aplicación PWA offline-first de ConstruyoIA: Índice de 45 materiales por provincia, Planos y Chat IA cero-logs, Presupuestador PDF con logo + Efecto Waze, Carpetas de Obra, Cómputos valorizados hoy y Proveedores.">
 
 <!-- PWA & Icons -->
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -15,7 +15,7 @@
 <link rel="manifest" href="manifest.json?v=fisco1">
 <meta name="theme-color" content="#0A0F18">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="ObraIA">
+<meta name="apple-mobile-web-app-title" content="ConstruyoIA">
 
 <!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,7 +36,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="ObraIA">
+<meta name="apple-mobile-web-app-title" content="ConstruyoIA">
 <script>
 (function(){
   window.__labDeferredPrompt = null;
@@ -58,8 +58,8 @@
 <!-- TOP BAR -->
 <header class="app-topbar">
   <a href="index.html" class="app-brand" title="Volver al inicio">
-    <img src="icon-192.png" alt="ObraIA">
-    <span class="app-brand-name">Obra<em>IA</em> <span class="lab-app-badge">APP OBRA</span></span>
+    <img src="icon-192.png" alt="ConstruyoIA">
+    <span class="app-brand-name">Construyo<em>IA</em> <span class="lab-app-badge">APP OBRA</span></span>
   </a>
 
   <div class="app-status-group">
@@ -68,7 +68,7 @@
       <span id="netStatusText">En línea</span>
     </span>
     <span class="status-pill hide-mobile tabular" id="macroTopPill">Oficial: — · m²: —</span>
-    <button type="button" class="status-pill plan-pro" id="accountBtn" title="Tu cuenta y plan ObraIA">
+    <button type="button" class="status-pill plan-pro" id="accountBtn" title="Tu cuenta y plan ConstruyoIA">
       <span id="accountBtnLabel">Ingresar con Google (5d gratis)</span>
     </button>
     <button type="button" class="icon-btn" id="appThemeBtn" aria-label="Alternar Modo Obra al Sol">
@@ -79,7 +79,7 @@
 </header>
 
 <!-- 6 CLEAN MOBILE-FIRST TABS RAIL -->
-<nav class="tab-rail" aria-label="Módulos de ObraIA">
+<nav class="tab-rail" aria-label="Módulos de ConstruyoIA">
   <div class="tab-rail-inner" role="tablist">
     <button type="button" class="tab-btn active" role="tab" data-tab="precios" aria-selected="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
@@ -113,7 +113,7 @@
     <span style="display:inline-flex;align-items:center;gap:11px;min-width:0;">
       <span style="width:36px;height:36px;border-radius:10px;background:rgba(245,158,11,0.16);color:#F59E0B;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;"><svg style="width:20px;height:20px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3" fill="currentColor" fill-opacity="0.16"/><path d="M12 7v7m0 0-3-3m3 3 3-3M9 18h6"/></svg></span>
       <span class="lab-pwa-body-info">
-        <strong>Instalá ObraIA como App</strong>
+        <strong>Instalá ConstruyoIA como App</strong>
         <small>Usala en pantalla completa y sin señal en obra, celular, tablet o PC</small>
       </span>
     </span>
@@ -152,7 +152,7 @@
         <span id="appM2Range">Econ. — · Prem. —</span>
       </div>
       <div class="kpi-tile">
-        <small>Súper Acopio ObraIA</small>
+        <small>Súper Acopio ConstruyoIA</small>
         <strong id="appIdxCount">2.525 ítems</strong>
         <span id="appIdxSource">24 rubros · Centro/Litoral</span>
       </div>
@@ -502,7 +502,7 @@
     <div class="cifras-subview" id="sub-api">
       <div class="card" style="margin-bottom:16px;">
         <div class="card-title">
-          <span style="display:inline-flex;align-items:center;gap:7px;"><svg style="width:16px;height:16px;stroke:var(--accent-bright);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z" fill="var(--accent-bright)" fill-opacity="0.2"/></svg>API Pública de Referencia ObraIA (JSON &amp; CSV para Excel / Estudios)</span>
+          <span style="display:inline-flex;align-items:center;gap:7px;"><svg style="width:16px;height:16px;stroke:var(--accent-bright);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z" fill="var(--accent-bright)" fill-opacity="0.2"/></svg>API Pública de Referencia ConstruyoIA (JSON &amp; CSV para Excel / Estudios)</span>
           <span class="badge badge-ok">CORS * · Sin API Key</span>
         </div>
         <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:12px;">Conectá los precios de referencia de materiales, alquileres de máquinas, costos del m² por tipología, escala UOCRA e índice CAC directamente en tus planillas de <strong>Excel (Power Query)</strong>, <strong>Google Sheets</strong>, ERP, BIM o sistemas propios de estudio.</p>
@@ -560,7 +560,7 @@
         <p style="font-size:13px;color:var(--text-secondary);margin-bottom:10px;">
           El uso de esta API es <strong>gratuito</strong> para estudios, planillas, medios, portales y aplicaciones. Si publicás o mostrás estos datos en un sitio público, app o informe, debés incluir la mención visible con enlace a la fuente:
         </p>
-        <pre class="api-code-box" id="apiBadgeSnippet" style="margin-bottom:10px;">&lt;a href="https://labstudiopna.github.io/ConstructorIA/" target="_blank" rel="noopener"&gt;Precios de referencia: Índice ObraIA (LABStudio.pna)&lt;/a&gt;</pre>
+        <pre class="api-code-box" id="apiBadgeSnippet" style="margin-bottom:10px;">&lt;a href="https://labstudiopna.github.io/ConstructorIA/" target="_blank" rel="noopener"&gt;Precios de referencia: Índice ConstruyoIA (LABStudio.pna)&lt;/a&gt;</pre>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <button type="button" class="btn btn-outline" id="btnApiCopyBadge" style="min-height:36px;padding:0 13px;font-size:12.5px;">Copiar HTML de atribución</button>
           <span style="font-size:12px;color:var(--text-muted);">Cada respuesta JSON, CSV y encabezado HTTP (<code>X-Data-Source</code> / <code>X-License</code>) incluye esta licencia y registra el uso del servicio.</span>
@@ -654,7 +654,7 @@ console.log(data.tipologias);</pre>
         </div>
         <div class="chat-box">
           <div class="chat-msgs" id="chatMsgs">
-            <div class="cmsg ai">¡Hola! Soy tu asistente técnico de obra en Argentina (ObraIA). Consultame sobre dosificaciones, normativa CIRSOC / AEA 90364 / NAG-200, rendimientos de mano de obra, patologías constructivas o redacción de pliegos.</div>
+            <div class="cmsg ai">¡Hola! Soy tu asistente técnico de obra en Argentina (ConstruyoIA). Consultame sobre dosificaciones, normativa CIRSOC / AEA 90364 / NAG-200, rendimientos de mano de obra, patologías constructivas o redacción de pliegos.</div>
           </div>
           <form class="chat-bar" id="chatForm">
             <textarea id="chatInput" rows="1" placeholder="Escribí tu consulta de obra..."></textarea>
@@ -764,7 +764,7 @@ console.log(data.tipologias);</pre>
             <span class="badge badge-ok">100% Anónimo</span>
           </div>
           <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:12px;">
-            Subí foto/PDF o pegá la lista que te pasó un corralón. La IA extrae los precios, te dice si están caros o baratos frente al Índice ObraIA y te permite actualizar anónimamente el promedio de tu provincia (sin cliente ni obra).
+            Subí foto/PDF o pegá la lista que te pasó un corralón. La IA extrae los precios, te dice si están caros o baratos frente al Índice ConstruyoIA y te permite actualizar anónimamente el promedio de tu provincia (sin cliente ni obra).
           </p>
           <div class="form-grid">
             <div class="field">
@@ -968,7 +968,7 @@ console.log(data.tipologias);</pre>
     <div class="panel-header">
       <div>
         <h1>Cómputos Offline Valorizados Hoy &amp; Verificador Normativo</h1>
-        <p>Calculá materiales exactos de obra y kg de acero 100% offline. Se valorizan automáticamente con tus proveedores o con el Índice ObraIA de hoy.</p>
+        <p>Calculá materiales exactos de obra y kg de acero 100% offline. Se valorizan automáticamente con tus proveedores o con el Índice ConstruyoIA de hoy.</p>
       </div>
       <span class="badge badge-ok">100% Offline</span>
     </div>
@@ -1143,7 +1143,7 @@ console.log(data.tipologias);</pre>
 <div class="modal-backdrop" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
   <div class="modal-card">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
-      <h2 id="accountModalTitle" style="font-size:22px;">Tu Cuenta ObraIA</h2>
+      <h2 id="accountModalTitle" style="font-size:22px;">Tu Cuenta ConstruyoIA</h2>
       <button type="button" class="icon-btn" id="closeAccountModal" aria-label="Cerrar">×</button>
     </div>
 

@@ -1,8 +1,8 @@
-# ObraIA v3.0 — LABStudio.pna (Paraná, Entre Ríos)
+# ConstruyoIA v3.0 — LABStudio.pna (Paraná, Entre Ríos)
 
 Plataforma SaaS **PWA mobile-first** con Inteligencia Artificial para arquitectos, ingenieros civiles, maestros mayores de obra, contratistas y corralones de Argentina.
 
-- **Web pública (Índice ObraIA):** https://labstudiopna.github.io/ConstructorIA/
+- **Web pública (Índice ConstruyoIA):** https://labstudiopna.github.io/ConstructorIA/
 - **Aplicación PWA (6 pestañas limpias):** https://labstudiopna.github.io/ConstructorIA/agente-constructor.html
 
 ## Estándar LABStudio.pna (Primo de FiscoIA y CampoIA)

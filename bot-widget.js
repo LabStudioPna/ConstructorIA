@@ -41,7 +41,7 @@ window.addEventListener('beforeinstallprompt', (e) => {
 
   window.constructorTriggerPwaInstall = async function () {
     if (isStandalone) {
-      alert('ObraIA ya está instalada como aplicación en este dispositivo.');
+      alert('ConstruyoIA ya está instalada como aplicación en este dispositivo.');
       return;
     }
     const pEvt = deferredPrompt || window.__labDeferredPrompt;
@@ -57,9 +57,9 @@ window.addEventListener('beforeinstallprompt', (e) => {
       return;
     }
     if (isIOS) {
-      alert('Para instalar ObraIA en iPhone/iPad:\n1) Tocá el botón Compartir (cuadrado con flecha hacia arriba).\n2) Elegí "Agregar a pantalla de inicio".');
+      alert('Para instalar ConstruyoIA en iPhone/iPad:\n1) Tocá el botón Compartir (cuadrado con flecha hacia arriba).\n2) Elegí "Agregar a pantalla de inicio".');
     } else {
-      alert('Para instalar ObraIA como app offline:\nTocá el menú del navegador (⋮) y elegí "Instalar aplicación" o "Agregar a la pantalla principal".');
+      alert('Para instalar ConstruyoIA como app offline:\nTocá el menú del navegador (⋮) y elegí "Instalar aplicación" o "Agregar a la pantalla principal".');
     }
   };
 
@@ -111,7 +111,7 @@ window.addEventListener('beforeinstallprompt', (e) => {
   const fab = document.createElement('button');
   fab.id = 'obra-bot-fab';
   fab.type = 'button';
-  fab.setAttribute('aria-label', 'Abrir soporte ObraIA 24/7');
+  fab.setAttribute('aria-label', 'Abrir soporte ConstruyoIA 24/7');
   fab.innerHTML = '<span class="dot"></span><span>Soporte Obra 24/7</span>';
 
   const box = document.createElement('div');
@@ -119,16 +119,16 @@ window.addEventListener('beforeinstallprompt', (e) => {
   box.innerHTML = `
     <div class="ob-head">
       <div class="ob-title">
-        <img src="icon-192.png" alt="ObraIA">
-        <div><strong>Asistente ObraIA 24/7</strong><small>Precios · Planes · Corralones · PWA</small></div>
+        <img src="icon-192.png" alt="ConstruyoIA">
+        <div><strong>Asistente ConstruyoIA 24/7</strong><small>Precios · Planes · Corralones · PWA</small></div>
       </div>
       <button type="button" class="ob-close" aria-label="Cerrar chat">×</button>
     </div>
     <div class="ob-msgs" id="obMsgs">
-      <div class="ob-msg bot">¡Hola! Soy el asistente 24/7 de ObraIA (Paraná, Entre Ríos). Preguntame sobre el Índice de 45 materiales, análisis de planos, presupuestos PDF con tu logo, planes para constructores o cómo destacar tu corralón.</div>
+      <div class="ob-msg bot">¡Hola! Soy el asistente 24/7 de ConstruyoIA (Paraná, Entre Ríos). Preguntame sobre el Índice de 45 materiales, análisis de planos, presupuestos PDF con tu logo, planes para constructores o cómo destacar tu corralón.</div>
     </div>
     <div class="ob-chips">
-      <button type="button" class="ob-chip" data-q="¿Cuánto sale ObraIA en pesos y lleva API keys?">Precios y API keys</button>
+      <button type="button" class="ob-chip" data-q="¿Cuánto sale ConstruyoIA en pesos y lleva API keys?">Precios y API keys</button>
       <button type="button" class="ob-chip" data-q="¿Cómo funciona el Efecto Waze de corralones?">Efecto Waze</button>
       <button type="button" class="ob-chip" data-q="Tengo un corralón, ¿cómo me sumo como destacado?">Soy Corralón</button>
     </div>

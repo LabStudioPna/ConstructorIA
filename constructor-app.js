@@ -736,7 +736,7 @@ Devolvé un informe técnico claro y accionable con:
   function renderBudget() {
     const tbody = $('budgetTableBody');
     if (!budgetItems.length) {
-      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:20px;color:var(--text-muted);">Agregá materiales del Índice ConstructorIA o desde Cómputos.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:20px;color:var(--text-muted);">Agregá materiales del Índice ConstruyoIA o desde Cómputos.</td></tr>';
     } else {
       tbody.innerHTML = budgetItems.map((it, idx) => `<tr>
         <td><input type="text" value="${it.desc.replace(/"/g, '&quot;')}" data-idx="${idx}" data-k="desc" class="bi-edit" style="width:100%;background:transparent;border:0;color:var(--text);font-weight:600;"></td>
@@ -877,7 +877,7 @@ Devolvé un informe técnico claro y accionable con:
     doc.text(condLines, 14, y);
     doc.setFontSize(7.5);
     doc.setTextColor(140, 130, 118);
-    doc.text('Documento generado con ConstructorIA · LABStudio.pna (Paraná, ER)', 14, 288);
+    doc.text('Documento generado con ConstruyoIA · LABStudio.pna (Paraná, ER)', 14, 288);
 
     doc.save(`Presupuesto-${(brandCfg.cliente || 'Obra').replace(/[^a-zA-Z0-9]/g, '_')}.pdf`);
   });
@@ -900,7 +900,7 @@ Devolvé un informe técnico claro y accionable con:
 
     const out = $('wazeOutput');
     out.style.display = 'block';
-    out.textContent = '⏳ Analizando presupuesto de corralón con IA y comparando contra Índice ConstructorIA...';
+    out.textContent = '⏳ Analizando presupuesto de corralón con IA y comparando contra Índice ConstruyoIA...';
     lastWazeExtracted = [];
 
     const payload = file ? await extractFilePayload(file) : null;
@@ -916,7 +916,7 @@ Devolvé un informe técnico claro y accionable con:
 ${texto}
 ${payload?.text || ''}
 
-Referencias Índice ConstructorIA hoy:
+Referencias Índice ConstruyoIA hoy:
 ${refSample}
 
 1) Primero escribí un análisis claro en español argentino indicando qué materiales están a buen precio y cuáles están por encima del promedio provincial.
@@ -959,7 +959,7 @@ ${refSample}
         body: JSON.stringify({ provincia: selectedProv || 'Entre Ríos', items: lastWazeExtracted })
       });
       const d = await r.json();
-      alert(d.mensaje || '¡Aporte anónimo registrado en el Índice ConstructorIA!');
+      alert(d.mensaje || '¡Aporte anónimo registrado en el Índice ConstruyoIA!');
       $('btnWazeAportar').style.display = 'none';
       refreshPrecios();
     } catch (_) {
@@ -1085,7 +1085,7 @@ ${refSample}
     doc.setFont('helvetica', 'bold'); doc.setFontSize(15);
     doc.text(`Libro de Hojas Diarias — ${cur.nombre}`, 14, 18);
     doc.setFont('helvetica', 'normal'); doc.setFontSize(10);
-    doc.text(`${brandCfg.nombre || 'ConstructorIA'} · Cliente: ${cur.cliente}`, 14, 25);
+    doc.text(`${brandCfg.nombre || 'ConstruyoIA'} · Cliente: ${cur.cliente}`, 14, 25);
     let y = 36;
     list.forEach(h => {
       if (y > 265) { doc.addPage(); y = 20; }
@@ -1128,7 +1128,7 @@ ${refSample}
     doc.setTextColor(247, 243, 236); doc.setFont('helvetica', 'bold'); doc.setFontSize(15);
     doc.text(`CERTIFICADO DE AVANCE DE OBRA N° ${c.nro}`, 14, 15);
     doc.setFontSize(10); doc.setFont('helvetica', 'normal');
-    doc.text(`${brandCfg.nombre || 'ConstructorIA'} · ${brandCfg.matricula || ''}`, 14, 23);
+    doc.text(`${brandCfg.nombre || 'ConstruyoIA'} · ${brandCfg.matricula || ''}`, 14, 23);
     doc.setTextColor(27, 20, 12); doc.setFontSize(11);
     let y = 44;
     const row = (k, v) => { doc.setFont('helvetica', 'bold'); doc.text(k, 14, y); doc.setFont('helvetica', 'normal'); doc.text(v, 194, y, { align: 'right' }); y += 9; };
@@ -1186,7 +1186,7 @@ ${refSample}
       const best = pvMatches.reduce((a, b) => a.precio <= b.precio ? a : b);
       return { precio: best.precio, fuente: best.proveedor, unidadRef: best.unidad };
     }
-    // 2. Fallback to live Índice ConstructorIA for selected province
+    // 2. Fallback to live Índice ConstruyoIA for selected province
     const mats = indiceData?.materiales || FALLBACK_INDEX;
     const hit = mats.find(m => norm(m.material).includes(norm(clave)) || norm(m.id).includes(norm(clave)));
     if (!hit) return null;
@@ -1443,7 +1443,7 @@ ${refSample}
         { label: 'Máximo ARS', key: 'maximo' },
         { label: 'Ref. Más Barata', key: 'ref_barata' }
       ]);
-      downloadCsvFile(`ConstructorIA-Materiales-${(selectedProv || 'Nacional').replace(/\s+/g, '_')}.csv`, csv);
+      downloadCsvFile(`ConstruyoIA-Materiales-${(selectedProv || 'Nacional').replace(/\s+/g, '_')}.csv`, csv);
     });
 
     // ---- 1. COSTO m² POR TIPOLOGÍA ----
@@ -1554,7 +1554,7 @@ ${refSample}
         { label: `Subtotal ARS (${lastM2Calc.m2} m2)`, key: 'ars' },
         { label: 'Subtotal USD', key: 'usd' }
       ]);
-      downloadCsvFile(`ConstructorIA-m2-${lastM2Calc.tipologia.id}-${lastM2Calc.m2}m2.csv`, csv);
+      downloadCsvFile(`ConstruyoIA-m2-${lastM2Calc.tipologia.id}-${lastM2Calc.m2}m2.csv`, csv);
     });
 
     // ---- 2. UOCRA & 32 COSTOS UNITARIOS ----
@@ -1631,7 +1631,7 @@ ${refSample}
         { label: 'Jornal 8h ARS', key: 'jornal8h' },
         { label: 'Costo Empresa Jornal ARS', key: 'costoEmpresaJornal' }
       ]);
-      downloadCsvFile(`ConstructorIA-UOCRA-Zona-${zona}.csv`, csv);
+      downloadCsvFile(`ConstruyoIA-UOCRA-Zona-${zona}.csv`, csv);
     });
 
     $('btnExportUnitCsv')?.addEventListener('click', () => {
@@ -1645,7 +1645,7 @@ ${refSample}
         { label: 'Total Directo ARS', key: 'totalArs' },
         { label: 'Rendimiento', key: 'rend' }
       ]);
-      downloadCsvFile(`ConstructorIA-Costos-Unitarios-${(selectedProv || 'Nacional').replace(/\s+/g, '_')}.csv`, csv);
+      downloadCsvFile(`ConstruyoIA-Costos-Unitarios-${(selectedProv || 'Nacional').replace(/\s+/g, '_')}.csv`, csv);
     });
 
     // ---- 3. ÍNDICE CAC & REDETERMINACIÓN ----
@@ -1695,7 +1695,7 @@ ${refSample}
         { label: 'CAC Mano de Obra', key: 'mano_obra' },
         { label: 'Variación Mensual %', key: 'var_mes_pct' }
       ]);
-      downloadCsvFile('ConstructorIA-Serie-Indice-CAC.csv', csv);
+      downloadCsvFile('ConstruyoIA-Serie-Indice-CAC.csv', csv);
     });
 
     // ---- 4. API PÚBLICA DE REFERENCIA ----

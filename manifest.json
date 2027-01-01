@@ -1,6 +1,6 @@
 {
-  "name": "ObraIA — Precios de Obra, Planos y Presupuestos IA",
-  "short_name": "ObraIA",
+  "name": "ConstruyoIA — Precios de Obra, Planos y Presupuestos IA",
+  "short_name": "ConstruyoIA",
   "description": "PWA mobile-first para construcción argentina: Precios por provincia, Planos IA, Presupuestador PDF y Cómputos offline.",
   "start_url": "./agente-constructor.html?source=pwa",
   "scope": "./",
