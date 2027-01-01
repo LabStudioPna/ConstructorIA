@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ConstructorIA PWA — Escritorio de Obra con IA (Precios · Planos · Presupuestos · Cómputos)</title>
-<meta name="description" content="Aplicación PWA offline-first de ConstructorIA: Índice de 45 materiales por provincia, Planos y Chat IA cero-logs, Presupuestador PDF con logo + Efecto Waze, Carpetas de Obra, Cómputos valorizados hoy y Proveedores.">
+<title>ObraIA PWA — Escritorio de Obra con IA (Precios · Planos · Presupuestos · Cómputos)</title>
+<meta name="description" content="Aplicación PWA offline-first de ObraIA: Índice de 45 materiales por provincia, Planos y Chat IA cero-logs, Presupuestador PDF con logo + Efecto Waze, Carpetas de Obra, Cómputos valorizados hoy y Proveedores.">
 
 <!-- PWA & Icons -->
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -15,7 +15,7 @@
 <link rel="manifest" href="manifest.json?v=fisco1">
 <meta name="theme-color" content="#0A0F18">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="ConstructorIA">
+<meta name="apple-mobile-web-app-title" content="ObraIA">
 
 <!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,7 +36,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="ConstructorIA">
+<meta name="apple-mobile-web-app-title" content="ObraIA">
 <script>
 (function(){
   window.__labDeferredPrompt = null;
@@ -58,8 +58,8 @@
 <!-- TOP BAR -->
 <header class="app-topbar">
   <a href="index.html" class="app-brand" title="Volver al inicio">
-    <img src="icon-192.png" alt="ConstructorIA">
-    <span class="app-brand-name">Constructor<em>IA</em> <span class="lab-app-badge">APP OBRA</span></span>
+    <img src="icon-192.png" alt="ObraIA">
+    <span class="app-brand-name">Obra<em>IA</em> <span class="lab-app-badge">APP OBRA</span></span>
   </a>
 
   <div class="app-status-group">
@@ -68,7 +68,7 @@
       <span id="netStatusText">En línea</span>
     </span>
     <span class="status-pill hide-mobile tabular" id="macroTopPill">Oficial: — · m²: —</span>
-    <button type="button" class="status-pill plan-pro" id="accountBtn" title="Tu cuenta y plan ConstructorIA">
+    <button type="button" class="status-pill plan-pro" id="accountBtn" title="Tu cuenta y plan ObraIA">
       <span id="accountBtnLabel">Ingresar con Google (5d gratis)</span>
     </button>
     <button type="button" class="icon-btn" id="appThemeBtn" aria-label="Alternar Modo Obra al Sol">
@@ -79,7 +79,7 @@
 </header>
 
 <!-- 6 CLEAN MOBILE-FIRST TABS RAIL -->
-<nav class="tab-rail" aria-label="Módulos de ConstructorIA">
+<nav class="tab-rail" aria-label="Módulos de ObraIA">
   <div class="tab-rail-inner" role="tablist">
     <button type="button" class="tab-btn active" role="tab" data-tab="precios" aria-selected="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
@@ -113,7 +113,7 @@
     <span style="display:inline-flex;align-items:center;gap:11px;min-width:0;">
       <span style="width:36px;height:36px;border-radius:10px;background:rgba(245,158,11,0.16);color:#F59E0B;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;"><svg style="width:20px;height:20px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3" fill="currentColor" fill-opacity="0.16"/><path d="M12 7v7m0 0-3-3m3 3 3-3M9 18h6"/></svg></span>
       <span class="lab-pwa-body-info">
-        <strong>Instalá ConstructorIA como App</strong>
+        <strong>Instalá ObraIA como App</strong>
         <small>Usala en pantalla completa y sin señal en obra, celular, tablet o PC</small>
       </span>
     </span>
@@ -125,7 +125,7 @@
   <section class="tab-panel active" id="panel-precios">
     <div class="panel-header">
       <div>
-        <h1>Precios Hoy — Referencia de Obra &amp; API (+2.210 Ítems · 19 Rubros)</h1>
+        <h1>Precios Hoy — Referencia de Obra &amp; API (+2.520 Ítems · 24 Rubros)</h1>
         <p>Súper acopio con alquiler de máquinas, steel framing, aislaciones, solar y piscinas + Costo m² por tipología, escala UOCRA, costos unitarios, índice CAC y API pública JSON/Excel.</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -152,32 +152,32 @@
         <span id="appM2Range">Econ. — · Prem. —</span>
       </div>
       <div class="kpi-tile">
-        <small>Súper Acopio ConstructorIA</small>
-        <strong id="appIdxCount">2.211 ítems</strong>
-        <span id="appIdxSource">19 rubros · Centro/Litoral</span>
+        <small>Súper Acopio ObraIA</small>
+        <strong id="appIdxCount">2.525 ítems</strong>
+        <span id="appIdxSource">24 rubros · Centro/Litoral</span>
       </div>
     </div>
 
     <!-- SUB-NAVIGATION PILLS (Cifras-style Reference Hub) -->
     <div class="cifras-subnav" role="tablist" aria-label="Vistas de Referencia de Obra">
-      <button type="button" class="cifras-pill active" data-sub="materiales" aria-selected="true" style="display:inline-flex;align-items:center;gap:6px;"><svg style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" fill="currentColor" fill-opacity="0.16"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>Materiales (+2.210)</button>
+      <button type="button" class="cifras-pill active" data-sub="materiales" aria-selected="true" style="display:inline-flex;align-items:center;gap:6px;"><svg style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" fill="currentColor" fill-opacity="0.16"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>Materiales (+2.520)</button>
       <button type="button" class="cifras-pill" data-sub="m2" aria-selected="false" style="display:inline-flex;align-items:center;gap:6px;"><svg style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" fill="currentColor" fill-opacity="0.18"/><polyline points="9 21 9 13 15 13 15 21"/></svg>Costo m² Tipologías</button>
       <button type="button" class="cifras-pill" data-sub="uocra" aria-selected="false" style="display:inline-flex;align-items:center;gap:6px;"><svg style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M4 15a8 8 0 0 1 16 0z" fill="currentColor" fill-opacity="0.18"/><path d="M2 15h20"/><path d="M12 7v-3"/><path d="M6 19h12"/></svg>UOCRA &amp; Unitarios</button>
       <button type="button" class="cifras-pill" data-sub="cac" aria-selected="false" style="display:inline-flex;align-items:center;gap:6px;"><svg style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>Índice CAC</button>
       <button type="button" class="cifras-pill" data-sub="api" aria-selected="false" style="display:inline-flex;align-items:center;gap:6px;"><svg style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z" fill="currentColor" fill-opacity="0.2"/></svg>API Referencia (JSON/Excel)</button>
     </div>
 
-    <!-- SUB-VIEW 1: MATERIALES (+2.210 ÍTEMS · 19 RUBROS) -->
+    <!-- SUB-VIEW 1: MATERIALES (+2.520 ÍTEMS · 19 RUBROS) -->
     <div class="cifras-subview active" id="sub-materiales">
       <div class="grid-2-wide">
         <div class="card">
           <div class="card-title">
-            <span>Súper Acopio: +2.210 Artículos, Alquileres y Equipos</span>
+            <span>Súper Acopio: +2.520 Artículos, Alquileres y Equipos</span>
             <span class="badge badge-copper" id="appIdxUpdated">En vivo</span>
           </div>
           <div class="form-grid-3" style="margin-bottom:10px;">
             <div class="field">
-              <label for="appSearchMat">Buscar entre 2.211 artículos</label>
+              <label for="appSearchMat">Buscar entre 2.525 artículos</label>
               <input id="appSearchMat" type="search" placeholder="Andamio, PGC 100, membrana, bomba, tornillo...">
             </div>
             <div class="field">
@@ -502,7 +502,7 @@
     <div class="cifras-subview" id="sub-api">
       <div class="card" style="margin-bottom:16px;">
         <div class="card-title">
-          <span style="display:inline-flex;align-items:center;gap:7px;"><svg style="width:16px;height:16px;stroke:var(--accent-bright);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z" fill="var(--accent-bright)" fill-opacity="0.2"/></svg>API Pública de Referencia ConstructorIA (JSON &amp; CSV para Excel / Estudios)</span>
+          <span style="display:inline-flex;align-items:center;gap:7px;"><svg style="width:16px;height:16px;stroke:var(--accent-bright);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z" fill="var(--accent-bright)" fill-opacity="0.2"/></svg>API Pública de Referencia ObraIA (JSON &amp; CSV para Excel / Estudios)</span>
           <span class="badge badge-ok">CORS * · Sin API Key</span>
         </div>
         <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:12px;">Conectá los precios de referencia de materiales, alquileres de máquinas, costos del m² por tipología, escala UOCRA e índice CAC directamente en tus planillas de <strong>Excel (Power Query)</strong>, <strong>Google Sheets</strong>, ERP, BIM o sistemas propios de estudio.</p>
@@ -513,7 +513,7 @@
             <select id="apiRecursoSel">
               <option value="resumen">resumen — Índice general y macro hoy</option>
               <option value="m2">m2 — Costo m² por tipología y 16 rubros</option>
-              <option value="materiales">materiales — Catálogo de productos y precios</option>
+              <option value="materiales">materiales — Catálogo de +2.520 productos (24 rubros)</option>
               <option value="alquileres">alquileres — Alquiler de máquinas y equipos</option>
               <option value="mano_obra">mano_obra — Escala salarial UOCRA</option>
               <option value="unitarios">unitarios — 32 Costos unitarios (Mat + MO)</option>
@@ -522,7 +522,7 @@
           </div>
           <div class="field">
             <label for="apiQueryInput">Filtro opcional (q / tipología)</label>
-            <input id="apiQueryInput" type="text" placeholder="Ej: cemento, andamio, steel_frame...">
+            <input id="apiQueryInput" type="text" placeholder="Ej: cemento, blindex, volquete, steel_frame...">
           </div>
           <div class="field">
             <label for="apiFormatSel">Formato de salida</label>
@@ -531,6 +531,11 @@
               <option value="csv">CSV (Excel / Google Sheets directo)</option>
             </select>
           </div>
+        </div>
+
+        <div class="field" style="margin-bottom:12px;">
+          <label for="apiAppInput">Identificador de tu web / estudio (parámetro <code>?app=</code> — recomendado para uso público)</label>
+          <input id="apiAppInput" type="text" placeholder="Ej: miestudio.com.ar o portal-construccion">
         </div>
 
         <div class="api-endpoint-pill" style="margin-bottom:12px;">
@@ -545,6 +550,21 @@
         </div>
 
         <pre class="api-code-box" id="apiLiveOutput">// Tocá "▶ Probar API en Vivo" para ver la respuesta real JSON/CSV del servidor en tiempo real.</pre>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;border-color:rgba(229,166,98,0.42);background:rgba(200,125,47,0.08);">
+        <div class="card-title">
+          <span>Licencia Abierta CC BY 4.0 · Atribución Obligatoria en Uso Público</span>
+          <span class="badge badge-copper">Crédito de Fuente</span>
+        </div>
+        <p style="font-size:13px;color:var(--text-secondary);margin-bottom:10px;">
+          El uso de esta API es <strong>gratuito</strong> para estudios, planillas, medios, portales y aplicaciones. Si publicás o mostrás estos datos en un sitio público, app o informe, debés incluir la mención visible con enlace a la fuente:
+        </p>
+        <pre class="api-code-box" id="apiBadgeSnippet" style="margin-bottom:10px;">&lt;a href="https://labstudiopna.github.io/ConstructorIA/" target="_blank" rel="noopener"&gt;Precios de referencia: Índice ObraIA (LABStudio.pna)&lt;/a&gt;</pre>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="btn btn-outline" id="btnApiCopyBadge" style="min-height:36px;padding:0 13px;font-size:12.5px;">Copiar HTML de atribución</button>
+          <span style="font-size:12px;color:var(--text-muted);">Cada respuesta JSON, CSV y encabezado HTTP (<code>X-Data-Source</code> / <code>X-License</code>) incluye esta licencia y registra el uso del servicio.</span>
+        </div>
       </div>
 
       <div class="grid-2">
@@ -634,7 +654,7 @@ console.log(data.tipologias);</pre>
         </div>
         <div class="chat-box">
           <div class="chat-msgs" id="chatMsgs">
-            <div class="cmsg ai">¡Hola! Soy tu asistente técnico de obra en Argentina (ConstructorIA). Consultame sobre dosificaciones, normativa CIRSOC / AEA 90364 / NAG-200, rendimientos de mano de obra, patologías constructivas o redacción de pliegos.</div>
+            <div class="cmsg ai">¡Hola! Soy tu asistente técnico de obra en Argentina (ObraIA). Consultame sobre dosificaciones, normativa CIRSOC / AEA 90364 / NAG-200, rendimientos de mano de obra, patologías constructivas o redacción de pliegos.</div>
           </div>
           <form class="chat-bar" id="chatForm">
             <textarea id="chatInput" rows="1" placeholder="Escribí tu consulta de obra..."></textarea>
@@ -670,7 +690,7 @@ console.log(data.tipologias);</pre>
           </div>
           <div class="form-grid-3" style="margin-bottom:12px;">
             <div class="field">
-              <label for="bCatalogFilter">Filtrar catálogo (2.211 ítems · 19 rubros)</label>
+              <label for="bCatalogFilter">Filtrar catálogo (2.525 ítems · 24 rubros)</label>
               <input id="bCatalogFilter" type="search" placeholder="Ej: andamio, PGC, membrana, tornillo...">
             </div>
             <div class="field">
@@ -744,7 +764,7 @@ console.log(data.tipologias);</pre>
             <span class="badge badge-ok">100% Anónimo</span>
           </div>
           <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:12px;">
-            Subí foto/PDF o pegá la lista que te pasó un corralón. La IA extrae los precios, te dice si están caros o baratos frente al Índice ConstructorIA y te permite actualizar anónimamente el promedio de tu provincia (sin cliente ni obra).
+            Subí foto/PDF o pegá la lista que te pasó un corralón. La IA extrae los precios, te dice si están caros o baratos frente al Índice ObraIA y te permite actualizar anónimamente el promedio de tu provincia (sin cliente ni obra).
           </p>
           <div class="form-grid">
             <div class="field">
@@ -948,7 +968,7 @@ console.log(data.tipologias);</pre>
     <div class="panel-header">
       <div>
         <h1>Cómputos Offline Valorizados Hoy &amp; Verificador Normativo</h1>
-        <p>Calculá materiales exactos de obra y kg de acero 100% offline. Se valorizan automáticamente con tus proveedores o con el Índice ConstructorIA de hoy.</p>
+        <p>Calculá materiales exactos de obra y kg de acero 100% offline. Se valorizan automáticamente con tus proveedores o con el Índice ObraIA de hoy.</p>
       </div>
       <span class="badge badge-ok">100% Offline</span>
     </div>
@@ -1123,7 +1143,7 @@ console.log(data.tipologias);</pre>
 <div class="modal-backdrop" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
   <div class="modal-card">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
-      <h2 id="accountModalTitle" style="font-size:22px;">Tu Cuenta ConstructorIA</h2>
+      <h2 id="accountModalTitle" style="font-size:22px;">Tu Cuenta ObraIA</h2>
       <button type="button" class="icon-btn" id="closeAccountModal" aria-label="Cerrar">×</button>
     </div>
 

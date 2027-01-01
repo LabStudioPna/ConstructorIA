@@ -1709,6 +1709,8 @@ ${refSample}
         if (rec === 'm2') params.tipologia = q;
         else params.q = q;
       }
+      const appName = ($('apiAppInput')?.value || '').trim();
+      if (appName) params.app = appName;
       return CIFRAS.buildApiUrl(rec, params);
     }
 
@@ -1719,11 +1721,11 @@ ${refSample}
       if ($('btnApiOpenRaw')) $('btnApiOpenRaw').href = url;
       if ($('apiSheetsSnippet')) $('apiSheetsSnippet').textContent = `=IMPORTDATA("${csvUrl}")`;
       if ($('apiJsSnippet')) {
-        $('apiJsSnippet').textContent = `const res = await fetch("${url.replace('&formato=csv', '')}");\nconst data = await res.json();\nconsole.log(data);`;
+        $('apiJsSnippet').textContent = `const res = await fetch("${url.replace('&formato=csv', '')}");\nconst data = await res.json();\nconsole.log(data.licencia_y_atribucion, data);`;
       }
     }
 
-    ['apiRecursoSel', 'apiQueryInput', 'apiFormatSel'].forEach(id => {
+    ['apiRecursoSel', 'apiQueryInput', 'apiFormatSel', 'apiAppInput'].forEach(id => {
       $(id)?.addEventListener('input', updateApiSnippets);
       $(id)?.addEventListener('change', updateApiSnippets);
     });
@@ -1731,14 +1733,21 @@ ${refSample}
     $('btnApiCopyUrl')?.addEventListener('click', () => {
       navigator.clipboard?.writeText(buildCurrentApiUrl()).catch(() => {});
       $('btnApiCopyUrl').textContent = '✓ Copiada';
-      setTimeout(() => { $('btnApiCopyUrl').textContent = '📋 Copiar URL'; }, 1200);
+      setTimeout(() => { $('btnApiCopyUrl').textContent = 'Copiar URL'; }, 1200);
     });
 
     $('btnApiCopySheets')?.addEventListener('click', () => {
       const txt = $('apiSheetsSnippet')?.textContent || '';
       navigator.clipboard?.writeText(txt).catch(() => {});
       $('btnApiCopySheets').textContent = '✓ Fórmula copiada';
-      setTimeout(() => { $('btnApiCopySheets').textContent = '📋 Copiar fórmula Google Sheets'; }, 1300);
+      setTimeout(() => { $('btnApiCopySheets').textContent = 'Copiar fórmula Google Sheets'; }, 1300);
+    });
+
+    $('btnApiCopyBadge')?.addEventListener('click', () => {
+      const txt = $('apiBadgeSnippet')?.textContent || '';
+      navigator.clipboard?.writeText(txt).catch(() => {});
+      $('btnApiCopyBadge').textContent = '✓ HTML de atribución copiado';
+      setTimeout(() => { $('btnApiCopyBadge').textContent = 'Copiar HTML de atribución'; }, 1400);
     });
 
     $('btnApiTestLive')?.addEventListener('click', async () => {
@@ -1789,6 +1798,48 @@ ${refSample}
   if (addId) {
     const m = (indiceData?.materiales || FALLBACK_INDEX).find(x => x.id === addId);
     if (m) addBudgetItem(m.material, 10, m.unidad, m.promedio);
+  }
+  if (params.get('import') === 'landing') {
+    try {
+      const raw = localStorage.getItem('constructoria_landing_handoff_v1');
+      if (raw) {
+        const payload = JSON.parse(raw);
+        if (payload && Array.isArray(payload.items) && payload.items.length) {
+          const provEl = $('appProvSel');
+          if (payload.provincia && provEl) {
+            const targetProv = payload.provincia === 'Promedio Nacional' ? '' : payload.provincia;
+            const opt = Array.from(provEl.options).find(o => o.value === targetProv);
+            if (opt) {
+              provEl.value = targetProv;
+              selectedProv = targetProv;
+              try { localStorage.setItem('constructoria_prov_v3', targetProv); } catch (_) {}
+            }
+          }
+          const isDefaultOnly = budgetItems.length > 0 && budgetItems.every(it => ['bi-1', 'bi-2', 'bi-3'].includes(it.id));
+          if (isDefaultOnly) budgetItems = [];
+          payload.items.forEach((it, idx) => {
+            budgetItems.push({
+              id: 'bi-imp-' + Date.now() + '-' + idx,
+              desc: String(it.desc || 'Material').slice(0, 140),
+              cant: Math.max(0.1, Number(it.cant) || 1),
+              unidad: String(it.unidad || 'u').slice(0, 24),
+              precio: Math.round(Number(it.precio) || 0)
+            });
+          });
+          writeJSON('constructoria_budget_v3', budgetItems);
+          renderBudget();
+          localStorage.removeItem('constructoria_landing_handoff_v1');
+          const safeSrc = String(payload.source || 'Portada').replace(/[<>&"]/g, '');
+          const safeProv = String(payload.provincia || 'Argentina').replace(/[<>&"]/g, '');
+          const banner = document.createElement('div');
+          banner.style.cssText = 'margin-bottom:14px;padding:12px 15px;border-radius:12px;border:1px solid rgba(52,211,153,0.45);background:rgba(52,211,153,0.12);color:var(--ok);font-size:13px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:10px;';
+          banner.innerHTML = `<span>✓ Importamos ${payload.items.length} ítems desde "${safeSrc}" (${safeProv}). Ajustá cantidades, mano de obra y descargá tu PDF con logo.</span><button type="button" style="background:transparent;border:0;color:inherit;font-size:16px;cursor:pointer;line-height:1;" aria-label="Cerrar aviso">✕</button>`;
+          banner.querySelector('button').addEventListener('click', () => banner.remove());
+          const pPanel = $('panel-presupuesto');
+          if (pPanel && pPanel.firstElementChild) pPanel.insertBefore(banner, pPanel.firstElementChild.nextSibling);
+        }
+      }
+    } catch (_) {}
   }
   const hashTab = (window.location.hash || '').replace('#', '');
   if (hashTab.startsWith('precios-')) {

@@ -1850,6 +1850,385 @@ window.CONSTRUCTORIA_SEED = (function () {
     ['ext-platea-m2', 'Referencia mano de obra + hormigón platea H21 15 cm armada (m²)', 'm²', 148000]
   ].forEach(([id, mat, uni, ars]) => add(id, 'Piscinas, Exteriores y Suelos', mat, uni, ars, EXT_REF));
 
+  // =========================================================================
+  // 20. HORMIGÓN ELABORADO, BOMBEO Y DEMOLICIÓN (~65 SKUs)
+  // =========================================================================
+  const HORM_REF = 'Hormigoneras Litoral / Loma Negra / Holcim / Volquetes Regionales';
+  expand('hor-elab', 'Hormigón Elaborado, Bombeo y Suelos', 'Hormigón elaborado {v} (en obra c/ mixer)', 'm³', HORM_REF, [
+    ['h8-limp', 'H8 de limpieza / relleno fluido', 132000],
+    ['h13-base', 'H13 contrapisos y rellenos', 144000],
+    ['h17-trad', 'H17 estructural descarga directa', 156000],
+    ['h17-bomb', 'H17 estructural bombeable', 164000],
+    ['h21-trad', 'H21 estructural descarga directa', 169000],
+    ['h21-bomb', 'H21 estructural bombeable (vivienda / losas)', 178000],
+    ['h21-hidro', 'H21 hidrofugo p/ piletas y subsuelos', 192000],
+    ['h21-acel', 'H21 acelerado fragüe rápido 72 hs', 196000],
+    ['h25-trad', 'H25 alta resistencia descarga directa', 182000],
+    ['h25-bomb', 'H25 alta resistencia bombeable', 191000],
+    ['h30-trad', 'H30 industrial / pavimentos descarga directa', 198000],
+    ['h30-bomb', 'H30 industrial bombeable', 208000],
+    ['h35-est', 'H35 estructural pesado / torres', 224000],
+    ['rdc-150', 'RDC 150 relleno de densidad controlada', 124000],
+    ['rdc-250', 'RDC 250 suelo-cemento fluido', 134000],
+    ['pav-flex', 'Hormigón p/ pavimento urbano H30 c/ fibra', 216000]
+  ]);
+  expand('hor-bomb', 'Hormigón Elaborado, Bombeo y Suelos', 'Servicio {v}', 'servicio', HORM_REF, [
+    ['pluma-28', 'bombeo hormigón bomba pluma 28 m (hasta 25 m³)', 540000],
+    ['pluma-32', 'bombeo hormigón bomba pluma 32 m (hasta 30 m³)', 620000],
+    ['pluma-36', 'bombeo hormigón bomba pluma 36 m (edificios)', 740000],
+    ['pluma-m3-ex', 'bombeo pluma adicional por m³ excedente', 19500, null, 'm³'],
+    ['arrastre-30', 'bombeo hormigón bomba estacionaria arrastre (30 m caño)', 460000],
+    ['arrastre-60', 'bombeo bomba estacionaria cañería extendida (60 m)', 580000],
+    ['mixer-min', 'flete / adicional carga incompleta mixer (< 5 m³)', 145000],
+    ['mixer-esp', 'espera adicional camión mixer en obra (por hora)', 85000, null, 'hora'],
+    ['lab-prob', 'ensayo rotura probetas hormigón (juego x 3 + informe)', 78000],
+    ['allanado-m2', 'allanado mecánico helicóptero + endurecedor cuarzo (m²)', 18500, null, 'm²'],
+    ['aserrado-ml', 'aserrado juntas de dilatación piso industrial (por ml)', 4800, null, 'ml'],
+    ['horm-imp-m2', 'hormigón estampado / impreso color + sellador (m²)', 68000, null, 'm²']
+  ]);
+  expand('hor-adi', 'Hormigón Elaborado, Bombeo y Suelos', '{v}', 'unidad', HORM_REF, [
+    ['sika-1-20', 'Hidrófugo inorgánico Sika 1 tambor x 20 kg', 46500, 'Familia Bercomat / Sodimac', 'bidón 20kg'],
+    ['sikacrete-20', 'Acelerante de fragüe Sikacrete / Sika 3 x 20 kg', 68000, null, 'bidón 20kg'],
+    ['sikament-20', 'Superfluidificante Sikament / Plastiment x 20 kg', 84500, null, 'bidón 20kg'],
+    ['sika-antisol-20', 'Curador de hormigón membrana Antisol S x 20 L', 72000, null, 'bidón 20L'],
+    ['sika-desmol-20', 'Desmoldante para encofrados Sikaform x 20 L', 96000, null, 'bidón 20L'],
+    ['sika-grout-25', 'Mortero autonivelante sin retracción SikaGrout 212 x 25 kg', 39800, null, 'bolsa 25kg'],
+    ['sika-top-25', 'Mortero reparación estructural SikaTop Armatec / 122 x 25 kg', 54000, null, 'bolsa 25kg'],
+    ['fibra-pp-kg', 'Microfibra polipropileno antifisura p/ hormigón (bolsa 1 kg)', 14200, null, 'kg'],
+    ['macro-fibra-5', 'Macrofibra sintética estructural p/ pisos industriales x 5 kg', 79000, null, 'pack 5kg'],
+    ['separador-25', 'Separador plástico armadura recubrimiento 25 mm (bolsa x 100)', 12800, null, 'bolsa x100'],
+    ['separador-40', 'Separador plástico zapata/viga recubrimiento 40 mm (bolsa x 100)', 16500, null, 'bolsa x100'],
+    ['junta-ws-20', 'Cinta Waterstop PVC 15 cm p/ juntas estancas (rollo 20 m)', 168000, null, 'rollo 20m']
+  ]);
+  expand('hor-mov', 'Hormigón Elaborado, Bombeo y Suelos', '{v}', 'servicio', HORM_REF, [
+    ['volq-5m3', 'Alquiler volquete / contenedor 5 m³ escombros (48-72 hs)', 98000, 'Volquetes Paraná / Sta Fe / Rosario'],
+    ['volq-5m3-sem', 'Alquiler volquete 5 m³ estadía semanal obra', 128000],
+    ['volq-poda', 'Alquiler volquete 5 m³ tierra / destape / ramas', 94000],
+    ['exc-zap-m3', 'Excavación manual/mecánica zapatas y vigas fundación (m³)', 42000, null, 'm³'],
+    ['exc-zanj-ml', 'Zanjeo instalaciones agua/cloaca/eléctrico prof. 80 cm (ml)', 14500, null, 'ml'],
+    ['pilotin-ml', 'Perforación pilotín Ø 25-30 cm c/ hoyadora mecánica (ml)', 18900, null, 'ml'],
+    ['tosca-cam6', 'Camión tierra colorada / tosca seleccionada (batea 6 m³)', 195000, null, 'viaje 6m³'],
+    ['tosca-cam12', 'Camión tosca / broza compactable (volcador 12 m³)', 365000, null, 'viaje 12m³'],
+    ['tierra-negra-6', 'Camión tierra negra fértil zarandeada p/ parque (6 m³)', 225000, null, 'viaje 6m³'],
+    ['escombro-mol-6', 'Camión cascote / escombro molido p/ relleno base (6 m³)', 148000, null, 'viaje 6m³'],
+    ['suelo-cal-m2', 'Mejoramiento subrasante suelo-cal 8% esp. 20 cm (m²)', 21500, null, 'm²'],
+    ['demol-muro-m2', 'Demolición tabique mampostería interior c/ acarreo (m²)', 24500, null, 'm²'],
+    ['demol-losa-m2', 'Demolición losa hormigón armado c/ martillo neumático (m²)', 74000, null, 'm²'],
+    ['demol-piso-m2', 'Picado y retiro de piso cerámico/mosaico + carpeta (m²)', 19800, null, 'm²'],
+    ['retiro-bolson', 'Retiro de escombros en bolsones big-bag 1 m³ c/ hidrogrúa', 54000, null, 'bolsón'],
+    ['camion-hidro-h', 'Servicio camión con hidrogrúa carga/descarga obra (hora)', 95000, null, 'hora']
+  ]);
+
+  // =========================================================================
+  // 21. VIDRIOS, DVH, BLINDEX Y ESPEJOS (~95 SKUs)
+  // =========================================================================
+  const VID_REF = 'VASA / Vidrierías Centro & Litoral / Tiendas Oficiales ML';
+  expand('vid-flt', 'Vidrios, DVH, Blindex y Espejos', 'Vidrio Float {v} (corte a medida)', 'm²', VID_REF, [
+    ['inc-3', 'incoloro 3 mm', 29500],
+    ['inc-4', 'incoloro 4 mm', 36800],
+    ['inc-5', 'incoloro 5 mm', 46500],
+    ['inc-6', 'incoloro 6 mm', 57500],
+    ['inc-8', 'incoloro 8 mm', 78000],
+    ['inc-10', 'incoloro 10 mm', 98500],
+    ['brz-4', 'bronce / gris tonalizado 4 mm', 49500],
+    ['brz-6', 'bronce / gris tonalizado 6 mm', 74000],
+    ['brz-10', 'bronce / gris tonalizado 10 mm', 124000],
+    ['stip-4', 'fantasía Stipolite / Pacífico 4 mm', 44500],
+    ['esm-4', 'esmerilado al ácido (Coverglass) 4 mm', 62000],
+    ['esm-6', 'esmerilado al ácido 6 mm', 82000],
+    ['arm-6', 'armado con malla metálica 6 mm', 89000],
+    ['ext-cl-6', 'extraclaro bajo hierro 6 mm', 92000],
+    ['ext-cl-10', 'extraclaro bajo hierro 10 mm', 148000]
+  ]);
+  expand('vid-seg', 'Vidrios, DVH, Blindex y Espejos', 'Vidrio de Seguridad {v}', 'm²', VID_REF, [
+    ['lam-33-inc', 'Laminado 3+3 (6 mm) incoloro PVB', 84000],
+    ['lam-44-inc', 'Laminado 4+4 (8 mm) incoloro PVB', 106000],
+    ['lam-55-inc', 'Laminado 5+5 (10 mm) incoloro PVB (barandas)', 136000],
+    ['lam-66-inc', 'Laminado 6+6 (12 mm) estructural / techos', 174000],
+    ['lam-33-opa', 'Laminado 3+3 opalino / blanco traslúcido', 98500],
+    ['lam-44-opa', 'Laminado 4+4 opalino / privacidad', 122000],
+    ['lam-44-acu', 'Laminado acústico 4+4 PVB Sound Control', 132000],
+    ['lam-44-sol', 'Laminado control solar 4+4 gris/bronce', 138000],
+    ['tmp-8-inc', 'Templado Blindex 8 mm incoloro', 112000],
+    ['tmp-10-inc', 'Templado Blindex 10 mm incoloro', 138000],
+    ['tmp-10-brz', 'Templado Blindex 10 mm bronce / gris', 164000],
+    ['tmp-10-esm', 'Templado Blindex 10 mm esmerilado', 168000],
+    ['lam-tmp-55', 'Laminado + Templado 5+5 baranda de seguridad', 215000]
+  ]);
+  expand('vid-dvh', 'Vidrios, DVH, Blindex y Espejos', 'Doble Vidriado Hermético DVH {v}', 'm²', VID_REF, [
+    ['4-9-4', '4 mm / cámara 9 mm / 4 mm incoloro', 118000],
+    ['4-12-4', '4 mm / cámara 12 mm / 4 mm incoloro', 124000],
+    ['5-12-5', '5 mm / cámara 12 mm / 5 mm incoloro', 146000],
+    ['33-9-4', 'Laminado 3+3 / cámara 9 mm / Float 4 mm', 168000],
+    ['33-12-4', 'Laminado 3+3 / cámara 12 mm / Float 4 mm', 174000],
+    ['33-12-33', 'Doble Laminado 3+3 / cámara 12 mm / 3+3 (seguridad total)', 218000],
+    ['44-12-4', 'Laminado 4+4 / cámara 12 mm / Float 4 mm', 194000],
+    ['lowe-4-12-4', 'Control Solar Low-E 4 / cámara 12 / 4 mm', 169000],
+    ['lowe-33-12-4', 'Control Solar Low-E Laminado 3+3 / cámara 12 / 4 mm', 219000],
+    ['arg-4-12-4', 'DVH con gas Argón 4/12/4 aislación térmica plus', 142000],
+    ['tvh-triple', 'Triple Vidriado Hermético TVH 4/9/4/9/4 (Patagonia/acústico)', 228000]
+  ]);
+  expand('vid-mam', 'Vidrios, DVH, Blindex y Espejos', '{v}', 'unidad', VID_REF, [
+    ['mamp-fija-80', 'Mampara de baño paño fijo templado 8 mm (80x190 cm) c/ perfil', 245000],
+    ['mamp-fija-100', 'Mampara de baño paño fijo templado 8 mm (100x190 cm) c/ perfil', 289000],
+    ['mamp-corr-140', 'Mampara de baño corrediza 2 hojas templado 8 mm (140x190 cm)', 545000],
+    ['mamp-corr-160', 'Mampara de baño corrediza 2 hojas templado 8 mm (160x190 cm)', 598000],
+    ['mamp-box-90', 'Box ducha esquinero templado 8 mm (90x90x190 cm)', 640000],
+    ['mamp-rebat-70', 'Hoja rebatible p/ bañera templado 8 mm (70x150 cm) c/ bisagras', 278000],
+    ['baranda-ml', 'Baranda balcón vidrio laminado 5+5 + botones acero inox (por ml)', 248000, null, 'ml'],
+    ['baranda-u-ml', 'Baranda balcón perfil U aluminio embutido + 5+5 templado (por ml)', 295000, null, 'ml'],
+    ['puer-blin-90', 'Puerta Blindex templada 10 mm (90x210 cm) + freno piso + herrajes', 685000],
+    ['puer-blin-dob', 'Puerta Blindex doble hoja 10 mm (180x210 cm) + frenos hidráulicos', 1320000],
+    ['frente-com-m2', 'Frente vidriado comercial Blindex 10 mm colocado (por m²)', 195000, null, 'm²'],
+    ['techo-vid-m2', 'Techo vidriado laminado 5+5 + estructura aluminio/hierro (por m²)', 310000, null, 'm²']
+  ]);
+  expand('vid-esp', 'Vidrios, DVH, Blindex y Espejos', '{v}', 'unidad', VID_REF, [
+    ['esp-4-m2', 'Espejo cristal VASA Mirage 4 mm corte a medida (por m²)', 69000, null, 'm²'],
+    ['esp-5-m2', 'Espejo cristal 5 mm pulido brillante (por m²)', 84000, null, 'm²'],
+    ['esp-60x80', 'Espejo baño 60x80 cm bordes pulidos + bastidor oculto', 58500],
+    ['esp-80x100', 'Espejo baño 80x100 cm marco aluminio negro/dorado', 96000],
+    ['esp-led-70', 'Espejo redondo 70 cm retroiluminado LED touch + desempañador', 138000],
+    ['esp-led-100', 'Espejo rectangular 100x70 cm LED cálido/frío touch', 165000],
+    ['bot-inox-50', 'Botón soporte acero inoxidable Ø 50 mm p/ baranda vidrio', 11800],
+    ['mini-poste', 'Mini poste pinza acero inox 304 p/ cerco pileta vidrio', 42500],
+    ['bisagra-mamp', 'Bisagra hidráulica vidrio-pared cromada p/ mampara 8-10 mm', 29500],
+    ['kit-corr-mamp', 'Kit carro corredizo acero inox p/ mampara baño hasta 1.60 m', 148000],
+    ['freno-piso', 'Freno hidráulico de piso p/ puerta Blindex hasta 100 kg (Dorma/equi)', 135000],
+    ['sil-neutra-280', 'Silicona neutra profesional p/ vidrios y espejos cartucho 280 ml', 9800],
+    ['sil-estruc-300', 'Silicona estructural negra Dow/Sika p/ piel de vidrio 300 ml', 16400],
+    ['perfil-u-6m', 'Perfil U aluminio anodizado p/ vidrio 8-10 mm (tira 6 m)', 28500, null, 'barra 6m'],
+    ['burlete-mamp', 'Burlete PVC transparente aleta p/ mampara 8 mm (tira 2 m)', 8900],
+    ['film-esmer-m2', 'Vinilo esmerilado arenado p/ vidrios colocación (por m²)', 18500, null, 'm²'],
+    ['film-polar-m2', 'Lámina control solar polarizado arquitectónico (por m²)', 24500, null, 'm²'],
+    ['film-seg-m2', 'Lámina de seguridad antivandálica 100 micrones p/ vidrio (m²)', 29800, null, 'm²']
+  ]);
+
+  // =========================================================================
+  // 22. SEGURIDAD DE OBRA, EPP Y SEÑALIZACIÓN (~110 SKUs)
+  // =========================================================================
+  const EPP_REF = 'Libus / 3M / Ombú / Funcional / Ferreterías Industriales Litoral';
+  expand('epp-cab', 'Seguridad de Obra, EPP y Señalización', '{v}', 'unidad', EPP_REF, [
+    ['casco-milen', 'Casco de seguridad Libus Milenium sin ventilación (c/ arnés plástico)', 11800],
+    ['casco-crem', 'Casco de seguridad Libus Milenium c/ arnés a cremallera', 16900],
+    ['casco-vent', 'Casco seguridad ventilado trabajo en altura c/ mentonera', 34500],
+    ['casco-3m', 'Casco seguridad industrial 3M H-700 c/ ajuste ratchet', 38900],
+    ['mentonera', 'Mentonera elástica / barbijo 4 puntos p/ casco de obra', 4600],
+    ['gafa-argon', 'Anteojos de seguridad Libus Argon incoloro antiempañe', 4900],
+    ['gafa-gris', 'Anteojos de seguridad protección UV gris exterior', 5400],
+    ['antiparra-her', 'Antiparra hermética ventilación indirecta p/ polvo y corte', 9800],
+    ['prot-fac-pol', 'Protector facial visor policarbonato c/ cabezal regulable', 19800],
+    ['careta-sold', 'Máscara / careta de soldar fotosensible automática DIN 9-13', 46500],
+    ['audit-end', 'Protector auditivo endoaural silicona c/ cordón (caja x 10 pares)', 11200, null, 'caja x10'],
+    ['audit-copa', 'Protector auditivo tipo copa vincha 26 dB (Libus/3M)', 18500],
+    ['audit-casco', 'Protector auditivo copa acoplable a casco de obra', 24800],
+    ['barb-n95', 'Respirador descartable N95 / PFF2 con válvula p/ polvo obra (x 10 u)', 24500, null, 'pack x10'],
+    ['semi-masc', 'Semimáscara respiratoria 3M / Libus doble cartucho (sin filtros)', 39800],
+    ['filtro-vap', 'Par de filtros cartucho p/ vapores orgánicos pintura y solventes', 26500, null, 'par']
+  ]);
+  expand('epp-cal', 'Seguridad de Obra, EPP y Señalización', '{v}', 'par', EPP_REF, [
+    ['botin-ombu-ac', 'Botín de seguridad Ombú Ozono puntera acero (talles 38-46)', 79500],
+    ['botin-func-ac', 'Botín de seguridad Funcional puntera acero suela PU bidensidad', 88000],
+    ['botin-diel', 'Botín de seguridad dieléctrico puntera composite sin metal', 98500],
+    ['botin-boris', 'Botín de seguridad Boris cuero flor hidrofugado obra pesada', 112000],
+    ['zap-seg', 'Zapato de seguridad bajo liviano p/ dirección de obra / arquitecto', 86000],
+    ['bota-pvc-ac', 'Bota de lluvia PVC caña alta puntera de acero p/ hormigón', 44500],
+    ['bota-pvc-com', 'Bota de goma PVC común caña alta obra', 29800],
+    ['plantilla-gel', 'Plantilla anatómica antifatiga p/ botín de seguridad', 11500]
+  ]);
+  expand('epp-man', 'Seguridad de Obra, EPP y Señalización', '{v}', 'par', EPP_REF, [
+    ['gua-moteado', 'Guante tejido algodón moteado PVC palma (docena x 12 pares)', 16800, null, 'docena'],
+    ['gua-vaq-med', 'Guante descarne / vaqueta medio paseo reforzado obra', 8900],
+    ['gua-vaq-lar', 'Guante cuero vaqueta puño largo soldador / hierro', 13500],
+    ['gua-nitrilo', 'Guante tejido nylon bañado en nitrilo agarre fino (pack x 6)', 19500, null, 'pack x6'],
+    ['gua-anticor', 'Guante anticorte nivel 5 fibra HPPE p/ vidrio y chapas', 11800],
+    ['gua-latex-cor', 'Guante látex corrugado naranja albañil / cemento', 5200],
+    ['gua-diel-00', 'Guante dieléctrico Clase 00 (500V) certificado IRAM', 58500],
+    ['gua-diel-0', 'Guante dieléctrico Clase 0 (1000V) certificado IRAM', 76000],
+    ['faja-lumbar', 'Faja lumbar elástica con tiradores y ballenas carga pesada', 18900],
+    ['rodillera-gel', 'Par de rodilleras profesionales con gel p/ colocadores de piso', 29500]
+  ]);
+  expand('epp-alt', 'Seguridad de Obra, EPP y Señalización', '{v}', 'unidad', EPP_REF, [
+    ['arnes-3p', 'Arnés anticaída cuerpo completo 3 argollas certificado IRAM 3622', 64500],
+    ['arnes-4p', 'Arnés cuerpo completo 4 argollas + faja posicionamiento', 92000],
+    ['cabo-vida-am', 'Cabo de vida doble cola con amortiguador y mosquetones 55 mm', 58500],
+    ['cabo-vida-sim', 'Cabo de vida simple de amarre / posicionamiento 1.5 m', 29500],
+    ['linea-vida-20', 'Línea de vida horizontal temporal cinta 20 m + crique tensor', 118000],
+    ['salvacaidas', 'Dispositivo salvacaídas deslizante p/ soga 14-16 mm', 54000],
+    ['soga-vida-16', 'Soga trenzada poliamida alta tenacidad Ø 16 mm (por metro)', 3900, null, 'metro'],
+    ['retractil-6m', 'Bloque anticaída retráctil cable acero 6 m certificado', 215000],
+    ['mosqueton-ac', 'Mosquetón acero forjado doble traba automática 25 kN', 16800],
+    ['eslinga-3t-3m', 'Eslinga plana izaje carga 3 toneladas x 3 m', 34500],
+    ['eslinga-5t-4m', 'Eslinga plana izaje carga 5 toneladas x 4 m', 58000],
+    ['red-seg-m2', 'Red de seguridad anticaída obra poliamida 10x10 cm (por m²)', 12500, null, 'm²']
+  ]);
+  expand('epp-rop', 'Seguridad de Obra, EPP y Señalización', '{v}', 'unidad', EPP_REF, [
+    ['pantalon-graf', 'Pantalón de trabajo Grafa 70 Ombú clásico azul/beige', 38500],
+    ['pantalon-carg', 'Pantalón cargo trabajo reforzado 6 bolsillos ripstop', 46500],
+    ['camisa-graf', 'Camisa de trabajo Grafa 70 manga larga Ombú', 36800],
+    ['mameluco', 'Mameluco industrial tela Grafa / gabardina reforzada', 68500],
+    ['campera-term', 'Campera de abrigo impermeable alta visibilidad c/ reflectivo', 74000],
+    ['equipo-lluv', 'Traje de lluvia PVC amarillo chaqueta + pantalón', 29500],
+    ['chaleco-ref', 'Chaleco reflectivo alta visibilidad flúor c/ cierre y bolsillos', 9400],
+    ['remera-alg', 'Remera algodón jersey trabajo gris/azul (pack x 3)', 34500, null, 'pack x3']
+  ]);
+  expand('epp-sen', 'Seguridad de Obra, EPP y Señalización', '{v}', 'unidad', EPP_REF, [
+    ['mataf-abc-5', 'Matafuego polvo químico ABC x 5 kg chapa IRAM + soporte + tarjeta', 68500],
+    ['mataf-abc-10', 'Matafuego polvo químico ABC x 10 kg p/ obrador y depósito', 98000],
+    ['mataf-co2-35', 'Matafuego CO2 x 3.5 kg p/ tableros eléctricos de obra', 124000],
+    ['botiquin-obra', 'Botiquín primeros auxilios reglamentario SRT 45 elementos (gabinete)', 48500],
+    ['lavaojos-port', 'Botella lavaojos de emergencia 500 ml c/ soporte mural', 24500],
+    ['cono-70', 'Cono vial PVC flexible 70 cm c/ doble banda reflectiva', 14800],
+    ['cono-50', 'Cono señalización obra 50 cm naranja', 9200],
+    ['valla-plas', 'Valla peatonal plástica naranja 2.00 m encastrable', 68000],
+    ['malla-cerco', 'Malla plástica naranja señalización cerco obra 1 m x 45 m (rollo)', 46500, null, 'rollo 45m'],
+    ['media-som-80', 'Media sombra 80% negra/verde cerco obra 4 m ancho (por ml)', 9800, null, 'ml'],
+    ['cinta-pelig', 'Cinta demarcatoria "PELIGRO NO PASAR" rollo x 200 m', 7800, null, 'rollo 200m'],
+    ['cartel-epp', 'Cartel reglamentario "USO OBLIGATORIO EPP" PVC 40x60 cm', 12500],
+    ['cartel-obra', 'Cartel de obra lona impresa + bastidor 1.50x1.00 m reglamentario', 85000],
+    ['baliza-sol', 'Baliza destellante LED solar recargable p/ valla y volquete', 22500],
+    ['bano-quim-mes', 'Alquiler baño químico estándar p/ obra c/ 2 limpiezas sem. (mes)', 215000, null, 'mes'],
+    ['obrador-cont', 'Alquiler contenedor obrador / oficina 20 pies (por mes)', 420000, null, 'mes']
+  ]);
+
+  // =========================================================================
+  // 23. DOMÓTICA, SEGURIDAD ELECTRÓNICA Y TERMINACIONES PRO (~120 SKUs)
+  // =========================================================================
+  const PRO_REF = 'Hikvision / PPA / Yale / Tarquini / Tiendas Oficiales ML';
+  expand('dom-seg', 'Domótica, Seguridad y Terminaciones Pro', '{v}', 'unidad', PRO_REF, [
+    ['cerr-dig-wifi', 'Cerradura digital inteligente huella + PIN + tarjeta + WiFi Tuya', 165000],
+    ['cerr-yale-3109', 'Cerradura digital Yale YDM / YDF biométrica embutir', 385000],
+    ['cerr-elec-12v', 'Cerradura eléctrica 12V p/ portón peatonal y portero', 64500],
+    ['cerr-mag-280', 'Cerradura electromagnética 280 kg + soporte ZL control acceso', 78000],
+    ['port-vis-ip', 'Videoportero IP WiFi Full HD c/ apertura remota desde celular', 189000],
+    ['port-vis-7', 'Portero visor pantalla 7" color frente aluminio antivandálico', 158000],
+    ['port-com-1', 'Portero eléctrico frente + teléfono 1 vivienda (Commax/Sica)', 54000],
+    ['cam-ip-2mp', 'Cámara seguridad IP exterior Bullet 2MP Full HD PoE Hikvision/Dahua', 64000],
+    ['cam-ip-4mp', 'Cámara seguridad IP 4MP visión nocturna color ColorVu / FullColor', 98500],
+    ['cam-ptz-wifi', 'Cámara domo robótica PTZ WiFi exterior 360° seguimiento IA', 79000],
+    ['kit-4cam-dvr', 'Kit CCTV 4 cámaras Full HD exterior + DVR 4ch + disco 1TB + cables', 365000],
+    ['kit-8cam-nvr', 'Kit CCTV IP 8 cámaras 4MP PoE + NVR 8ch + disco 2TB', 890000],
+    ['alarma-wifi', 'Kit alarma inalámbrica WiFi + GSM (central + 2 PIR + 2 mag + sirena)', 178000],
+    ['cerco-elec-kit', 'Kit cerco eléctrico perimetral electrificador 10.000V + 50 m', 295000],
+    ['motor-corr-500', 'Kit motor portón corredizo PPA/SEG 500 kg + 3 m cremallera + 2 ctrl', 278000],
+    ['motor-corr-800', 'Kit motor portón corredizo rápido 800 kg industrial + cremallera acero', 415000],
+    ['motor-lev-tor', 'Kit motor portón levadizo automatizado a torsión + 2 controles', 345000],
+    ['motor-bat-dob', 'Kit motor portón batiente doble hoja brazos electromecánicos', 485000],
+    ['crem-acero-m', 'Cremallera acero/nylon reforzada p/ portón corredizo (por metro)', 16800, null, 'metro'],
+    ['sw-wifi-1', 'Interruptor inteligente WiFi touch vidrio templado 1 punto', 24500],
+    ['sw-wifi-3', 'Interruptor inteligente WiFi touch vidrio templado 3 puntos', 32500],
+    ['mini-rel-wifi', 'Módulo relé WiFi embutible en caja (Sonoff Mini / Tuya 16A)', 16900],
+    ['dimmer-wifi', 'Dimmer inteligente WiFi LED regulable p/ caja estándar', 28500],
+    ['toma-wifi-16', 'Tomacorriente inteligente WiFi 16A con medidor de consumo', 22800],
+    ['sensor-mov-w', 'Sensor movimiento PIR WiFi / Zigbee automatización luces', 21500],
+    ['cortina-mot', 'Motor tubular p/ cortina roller / blackout c/ control remoto WiFi', 138000],
+    ['termost-wifi', 'Termostato digital WiFi programable p/ caldera / losa radiante', 84000]
+  ]);
+  expand('term-pro', 'Domótica, Seguridad y Terminaciones Pro', '{v}', 'unidad', PRO_REF, [
+    ['micro-kit-10', 'Kit microcemento alisado listo p/ usar 10 m² (base + color + laca)', 168000, null, 'kit 10m²'],
+    ['micro-kit-20', 'Kit microcemento alisado profesional 20 m² completo', 312000, null, 'kit 20m²'],
+    ['micro-col-m2', 'Referencia microcemento alisado material + colocación (por m²)', 54000, null, 'm²'],
+    ['epoxi-piso-4', 'Pintura epoxi bicomponente pisos alto tránsito juego x 4 L', 98000, null, 'kit 4L'],
+    ['epoxi-auton-20', 'Revestimiento epoxi autonivelante industrial 2 mm (kit 20 kg)', 345000, null, 'kit 20kg'],
+    ['rev-plast-30', 'Revestimiento plástico texturado mediano (Tarquini/Revear) balde 30 kg', 78500, null, 'balde 30kg'],
+    ['rev-plast-250', 'Revestimiento plástico texturado tambor x 250 kg p/ fachada', 565000, null, 'tambor 250kg'],
+    ['base-rev-20', 'Base niveladora / imprimación p/ revestimiento plástico x 20 L', 68000, null, 'balde 20L'],
+    ['estuco-ven-5', 'Estuco veneciano mármol sintético interior lata x 5 kg', 48500, null, 'lata 5kg'],
+    ['panel-wpc-int', 'Wall panel WPC acanalado símil madera interior (16 cm x 2.90 m)', 26500, null, 'tabla'],
+    ['panel-wpc-ext', 'Wall panel WPC co-extruido exterior resistente UV (22 cm x 2.90 m)', 48500, null, 'tabla'],
+    ['deck-wpc-tab', 'Tabla Deck WPC sintético exterior 14x2.3 cm x 2.20 m (sin mant.)', 34500, null, 'tabla'],
+    ['deck-wpc-m2', 'Sistema completo Deck WPC + alfajías + clips inox (por m²)', 128000, null, 'm²'],
+    ['alfajia-wpc', 'Alfajía estructural WPC / aluminio 40x30 mm x 2.20 m', 14800, null, 'barra'],
+    ['clips-wpc-100', 'Kit clips fijación oculta + tornillos inox p/ deck WPC (x 100 u)', 32500, null, 'pack x100'],
+    ['pergola-alu-m2', 'Referencia pérgola aluminio tubular símil madera colocada (por m²)', 245000, null, 'm²'],
+    ['mueb-coc-ml', 'Referencia amoblamiento cocina bajo mesada melamina 18 mm (por ml)', 345000, null, 'ml'],
+    ['alacena-ml', 'Referencia alacena aérea melamina 18 mm bisagras cierre suave (ml)', 265000, null, 'ml'],
+    ['placard-m2', 'Referencia frente + interior placard melamina corredizo (por m²)', 295000, null, 'm²'],
+    ['mes-gran-gris', 'Mesada granito Gris Mara 2 cm pulido c/ zócalo (por m²)', 225000, null, 'm²'],
+    ['mes-gran-neg', 'Mesada granito Negro Brasil / Boreal 2 cm (por m²)', 365000, null, 'm²'],
+    ['mes-cuar-bla', 'Mesada cuarzo compacto tipo Silestone / Purastone Blanco (por m²)', 495000, null, 'm²'],
+    ['mes-dekton', 'Mesada superficie ultracompacta Dekton / Neolith 12-20 mm (por m²)', 685000, null, 'm²'],
+    ['bacha-jh-e37', 'Bacha cocina acero inox 304 Johnson Luxor / Quadra 71x48 cm', 285000],
+    ['bacha-jh-si55', 'Bacha cocina simple acero inox 304 Johnson SI55 52x32 cm', 128000],
+    ['anafe-ind-4', 'Anafe eléctrico inducción vitrocerámico 4 zonas empotrable', 585000],
+    ['anafe-gas-4', 'Anafe a gas 4 hornallas acero inox / vidrio templado empotrable', 345000],
+    ['horno-emp-el', 'Horno eléctrico empotrable 60 cm convección acero inox', 595000],
+    ['campana-60', 'Campana extractora cocina acero inox 60 cm motor doble turbina', 265000],
+    ['campana-90', 'Campana extractora isla / pared 90 cm vidrio curvo + inox', 385000],
+    ['zocalo-eps-24', 'Zócalo EPS poliestireno alta densidad blanco 10 cm x 2.40 m (tira)', 12800, null, 'tira 2.4m'],
+    ['moldura-eps', 'Moldura cornisa telgopor alta densidad cielo raso (tira 2 m)', 6400, null, 'tira 2m'],
+    ['cortina-rol-m2', 'Cortina roller Blackout / Sunscreen 5% a medida c/ mecanismo (m²)', 68500, null, 'm²'],
+    ['cielo-pvc-m2', 'Cielorraso tablillas PVC blanco 200x10 mm + estructura (por m²)', 29500, null, 'm²'],
+    ['piso-vin-spc', 'Piso vinílico rígido SPC click 5 mm c/ manta incorporada (por m²)', 46500, null, 'm²'],
+    ['piso-flot-8', 'Piso flotante melamínico AC4 8 mm alto tránsito (por m²)', 32500, null, 'm²'],
+    ['manta-bajo-20', 'Manta polietileno bajo piso flotante 2 mm (rollo 20 m²)', 18500, null, 'rollo 20m²']
+  ]);
+
+  // =========================================================================
+  // 24. INFRAESTRUCTURA, GALPONES Y ENERGÍA DE OBRA (~55 SKUs)
+  // =========================================================================
+  const INF_REF = 'Premoldeados Litoral / Grupos Electrógenos / Estructuras Metálicas AR';
+  expand('inf-gal', 'Infraestructura, Galpones y Energía de Obra', '{v}', 'unidad', INF_REF, [
+    ['galpon-m2', 'Referencia estructura metálica galpón/nave alma llena + cubierta (m²)', 485000, null, 'm²'],
+    ['tinglado-m2', 'Referencia tinglado parabólico reticulado + chapa C25 (por m²)', 245000, null, 'm²'],
+    ['cercha-10m', 'Cabriada / cercha metálica reticulada luz 10 m perfil C/hierro', 465000],
+    ['cercha-15m', 'Cabriada / cercha metálica reticulada luz 15 m industrial', 790000],
+    ['col-prem-4m', 'Columna hormigón premoldeado p/ cerco/galpón h=4.00 m', 148000],
+    ['col-prem-6m', 'Columna hormigón premoldeado p/ nave industrial h=6.00 m', 295000],
+    ['placa-cerco', 'Placa hormigón vibrado cerco perimetral 2.00x0.40 m', 28500],
+    ['cerco-prem-ml', 'Cerco perimetral premoldeado h=2.00 m colocado (por ml)', 118000, null, 'ml'],
+    ['alam-olimp-ml', 'Alambrado olímpico romboidal h=2.00 m + postes hormigón (por ml)', 78500, null, 'ml'],
+    ['porton-ind-m2', 'Portón industrial corredizo chapa doblada bastidor reforzado (m²)', 215000, null, 'm²'],
+    ['cort-enr-m2', 'Cortina metálica enrollable galvanizada microperforada + motor (m²)', 265000, null, 'm²'],
+    ['dock-nivel', 'Rampa niveladora hidráulica dock de carga industrial 6 ton', 5400000],
+    ['extr-eol-40', 'Extractor eólico techo galpón aluminio Ø 40 cm (base incluida)', 112000],
+    ['extr-eol-60', 'Extractor eólico industrial Ø 60 cm alta extracción', 189000],
+    ['lucera-pol-ml', 'Chapa traslúcida policarbonato sinusoidal C25 (1.10 m ancho · ml)', 29500, null, 'ml'],
+    ['lucera-prfv-ml', 'Chapa traslúcida PRFV fibra vidrio acanalada industrial (por ml)', 22500, null, 'ml']
+  ]);
+  expand('inf-vial', 'Infraestructura, Galpones y Energía de Obra', '{v}', 'unidad', INF_REF, [
+    ['adoq-hol-m2', 'Adoquín intertrabado hormigón 8 cm tránsito pesado (por m²)', 36500, null, 'm²'],
+    ['adoq-uni-m2', 'Adoquín hormigón 6 cm tránsito liviano / vereda (por m²)', 28500, null, 'm²'],
+    ['lozeta-40-m2', 'Loseta vereda hormigón 40x40 cm vainilla / panes (por m²)', 24500, null, 'm²'],
+    ['cordon-cun-ml', 'Referencia cordón cuneta hormigón H21 in situ (por ml)', 89000, null, 'ml'],
+    ['cordon-prem', 'Cordón premoldeado hormigón vial 1.00 m x 35 cm', 38500],
+    ['alcant-40', 'Caño hormigón premoldeado alcantarilla Ø 400 mm x 1.00 m', 68500],
+    ['alcant-60', 'Caño hormigón premoldeado alcantarilla Ø 600 mm x 1.00 m', 112000],
+    ['alcant-80', 'Caño hormigón premoldeado alcantarilla Ø 800 mm x 1.00 m', 168000],
+    ['alcant-100', 'Caño hormigón armado alcantarilla Ø 1000 mm x 1.00 m', 248000],
+    ['cam-insp-h', 'Cámara inspección cloacal premoldeada hormigón 60x60 cm c/ tapa', 135000],
+    ['tapa-hierro', 'Tapa y marco hierro fundido calzada tránsito pesado Ø 60 cm', 285000],
+    ['rejilla-des', 'Rejilla desagüe pluvial fundición / acero galvanizado 20x50 cm', 42500],
+    ['poste-lum-6m', 'Columna alumbrado metálica recta h=6 m + brazo p/ luminaria LED', 295000],
+    ['lum-vial-100', 'Luminaria LED vial alumbrado público 100W IP66 fotocélula', 98000],
+    ['lum-vial-150', 'Luminaria LED vial / playa carga 150W IP66 alta eficiencia', 142000],
+    ['asfalto-frio', 'Mezcla asfáltica en frío bacheo bolsa x 25 kg', 21500, null, 'bolsa 25kg'],
+    ['pint-vial-20', 'Pintura demarcación vial acrílica amarilla/blanca balde x 20 L', 148000, null, 'balde 20L'],
+    ['loma-burro', 'Reductor de velocidad goma alto tránsito módulo 50x35 cm', 44500]
+  ]);
+  expand('inf-ene', 'Infraestructura, Galpones y Energía de Obra', '{v}', 'unidad', INF_REF, [
+    ['gen-nafta-35', 'Grupo electrógeno naftero 3.5 kVA arranque manual obra', 540000],
+    ['gen-nafta-65', 'Grupo electrógeno naftero 6.5 kVA arranque eléctrico AVR', 980000],
+    ['gen-nafta-85', 'Grupo electrógeno naftero 8.5 kVA monofásico/trifásico', 1380000],
+    ['gen-inv-30', 'Grupo electrógeno inverter silencioso 3.0 kVA herramientas electrónicas', 1120000],
+    ['gen-dies-12', 'Grupo electrógeno diésel insonorizado 12 kVA trifásico', 4850000],
+    ['gen-gas-10', 'Grupo electrógeno a gas natural/GLP 10 kVA automático vivienda', 5950000],
+    ['tta-auto-63', 'Tablero transferencia automática TTA 63A monofásico/trifásico', 685000],
+    ['tab-obra-ip65', 'Tablero eléctrico provisorio de obra IP65 c/ disyuntor + 3 tomas', 245000],
+    ['pilar-luz-m', 'Pilar premoldeado hormigón medidor luz monofásico completo reglamentario', 265000],
+    ['pilar-luz-t', 'Pilar premoldeado hormigón medidor trifásico + gas reglamentario', 395000],
+    ['jabalina-2m', 'Jabalina puesta a tierra cobre-acero Ø 1/2" x 2.00 m + tomacable + caja', 42500],
+    ['pararrayos-kit', 'Kit pararrayos punta Franklin bronce + mástil + bajada cobre 35 mm²', 495000],
+    ['ups-rack-3k', 'UPS estabilizada online 3 kVA respaldo oficina técnica / servidores', 890000],
+    ['comp-aire-100', 'Compresor de aire 100 L 3 HP bicilíndrico p/ pintura y neumática', 485000],
+    ['hidro-ind-180', 'Hidrolavadora industrial 180 bar agua fría limpieza obra/fachada', 565000],
+    ['torre-ilum-led', 'Torre de iluminación LED obra trípode 2x100W telescópica', 165000],
+    ['tanque-cis-5k', 'Tanque cisterna polietileno bicapa 5.000 L p/ reserva contra incendio', 980000],
+    ['tanque-cis-10k', 'Tanque reserva industrial polietileno 10.000 L vertical', 1890000],
+    ['bomba-inc-kit', 'Kit presurización / bomba incendio jockey + principal 5.5 HP (ref.)', 3250000],
+    ['nich-hidr', 'Gabinete hidrante incendio chapa + manga 25 m Ø 45 mm + lanza bronce', 295000],
+    ['rociador-spr', 'Rociador sprinkler automático incendio 68°C bronce 1/2" UL/FM', 18500]
+  ]);
+
   // Deduplicate by id just in case
   const seen = new Set();
   const CATALOG = ITEMS.filter(x => {

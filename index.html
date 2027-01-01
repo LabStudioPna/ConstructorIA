@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ConstructorIA — Precios de Construcción Hoy, Planos con IA y Presupuestos PDF en Argentina</title>
-<meta name="description" content="PWA mobile-first con IA para arquitectos, ingenieros, maestros mayores de obra y constructores de Argentina. Índice ConstructorIA de 45 materiales por provincia, Dólar/UVA/CAC, análisis de planos, presupuestador PDF con tu logo, cómputos offline y comparador colaborativo de corralones. Cero API keys y cero-logs.">
+<title>ObraIA — Precios de Construcción Hoy, Planos con IA y Presupuestos PDF en Argentina</title>
+<meta name="description" content="PWA mobile-first con IA para arquitectos, ingenieros, maestros mayores de obra y constructores de Argentina. Índice ObraIA de 45 materiales por provincia, Dólar/UVA/CAC, análisis de planos, presupuestador PDF con tu logo, cómputos offline y comparador colaborativo de corralones. Cero API keys y cero-logs.">
 <link rel="canonical" href="https://labstudiopna.github.io/ConstructorIA/">
 
 <!-- PWA & Brand Icons -->
@@ -20,19 +20,19 @@
 <meta name="theme-color" content="#0A0F18">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="ConstructorIA">
+<meta name="apple-mobile-web-app-title" content="ObraIA">
 
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
-<meta property="og:title" content="ConstructorIA — Índice de Precios de Obra, Planos IA y Presupuestos PDF">
-<meta property="og:description" content="Consultá el Índice ConstructorIA de 45 materiales por provincia + Costo m² hoy gratis. Analizá planos, compará corralones y enviá presupuestos PDF con tu logo por WhatsApp. Sin API keys y cero-logs.">
+<meta property="og:title" content="ObraIA — Índice de Precios de Obra, Planos IA y Presupuestos PDF">
+<meta property="og:description" content="Consultá el Índice ObraIA de 45 materiales por provincia + Costo m² hoy gratis. Analizá planos, compará corralones y enviá presupuestos PDF con tu logo por WhatsApp. Sin API keys y cero-logs.">
 <meta property="og:image" content="https://labstudiopna.github.io/ConstructorIA/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://labstudiopna.github.io/ConstructorIA/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ConstructorIA — Precios de Construcción Hoy y Presupuestos IA (PWA)">
+<meta name="twitter:title" content="ObraIA — Precios de Construcción Hoy y Presupuestos IA (PWA)">
 <meta name="twitter:description" content="45 materiales por provincia, Dólar/UVA/INDEC, planos IA, cómputos offline valorizados hoy, carpetas de obra y presupuestos PDF con tu logo.">
 <meta name="twitter:image" content="https://labstudiopna.github.io/ConstructorIA/og-image.png?v=2">
 
@@ -40,7 +40,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="constructor-design.css">
+<link rel="stylesheet" href="constructor-design.css?v=32">
 
 <!-- Schema.org SEO / GEO -->
 <script type="application/ld+json">
@@ -49,13 +49,13 @@
   "@graph": [
     {
       "@type": "SoftwareApplication",
-      "name": "ConstructorIA",
+      "name": "ObraIA",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web, Android, iOS (PWA)",
       "inLanguage": "es-AR",
       "url": "https://labstudiopna.github.io/ConstructorIA/",
       "image": "https://labstudiopna.github.io/ConstructorIA/og-image.png?v=2",
-      "description": "Plataforma SaaS PWA con Inteligencia Artificial para arquitectos, ingenieros civiles, maestros mayores de obra y contratistas de Argentina. Incluye Índice ConstructorIA de precios de 45 materiales por provincia, Dólar/UVA/INDEC/Costo m², análisis de planos y chat de obra IA, presupuestador con comparador colaborativo de corralones y PDF con logo para WhatsApp, carpetas de obra con hojas diarias y certificados de avance, y cómputos offline valorizados al precio de hoy.",
+      "description": "Plataforma SaaS PWA con Inteligencia Artificial para arquitectos, ingenieros civiles, maestros mayores de obra y contratistas de Argentina. Incluye Índice ObraIA de precios de 45 materiales por provincia, Dólar/UVA/INDEC/Costo m², análisis de planos y chat de obra IA, presupuestador con comparador colaborativo de corralones y PDF con logo para WhatsApp, carpetas de obra con hojas diarias y certificados de avance, y cómputos offline valorizados al precio de hoy.",
       "creator": {
         "@type": "Organization",
         "name": "LABStudio.pna",
@@ -75,7 +75,7 @@
     },
     {
       "@type": "Dataset",
-      "name": "Índice ConstructorIA — Precios de Materiales de Construcción Argentina",
+      "name": "Índice ObraIA — Precios de Materiales de Construcción Argentina",
       "description": "Precios de referencia mínimos, promedios y máximos de 45 materiales base de la construcción en las 24 provincias de Argentina, combinando datos diarios de mercado y aportes anónimos colaborativos de presupuestos de corralones.",
       "inLanguage": "es-AR",
       "spatialCoverage": "Argentina",
@@ -86,15 +86,15 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "¿Necesito cargar mi propia API key de Anthropic para usar ConstructorIA?",
+          "name": "¿Necesito cargar mi propia API key de Anthropic para usar ObraIA?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. ConstructorIA incluye el motor de Inteligencia Artificial (Claude Haiku 4.5) integrado detrás de nuestro proxy cero-logs. Ingresás en 1 clic con Google y arrancás tus 5 días gratis sin tarjeta ni configuraciones técnicas."
+            "text": "No. ObraIA incluye el motor de Inteligencia Artificial (Claude Haiku 4.5) integrado detrás de nuestro proxy cero-logs. Ingresás en 1 clic con Google y arrancás tus 5 días gratis sin tarjeta ni configuraciones técnicas."
           }
         },
         {
           "@type": "Question",
-          "name": "¿Cómo se calcula el Índice ConstructorIA de materiales por provincia?",
+          "name": "¿Cómo se calcula el Índice ObraIA de materiales por provincia?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Combina relevamientos diarios automatizados vía API oficial de Mercado Libre Argentina sobre 45 materiales base con filtro estadístico de outliers (IQR), cotizaciones macro oficiales (Dólar/UVA/IPC) y el Efecto Waze colaborativo anónimo de presupuestos de corralón cargados por constructores."
@@ -102,10 +102,10 @@
         },
         {
           "@type": "Question",
-          "name": "¿Puedo usar ConstructorIA en la obra sin señal y al rayo del sol?",
+          "name": "¿Puedo usar ObraIA en la obra sin señal y al rayo del sol?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sí. ConstructorIA es una PWA instalable en Android, iOS y PC con Modo Offline para tus cómputos (hormigón, muros, acero, Blondel, rampas Ley 24.314), carpetas de obra y proveedores, más Modo Obra/Sol de alto contraste para leer con claridad bajo el sol."
+            "text": "Sí. ObraIA es una PWA instalable en Android, iOS y PC con Modo Offline para tus cómputos (hormigón, muros, acero, Blondel, rampas Ley 24.314), carpetas de obra y proveedores, más Modo Obra/Sol de alto contraste para leer con claridad bajo el sol."
           }
         }
       ]
@@ -118,7 +118,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="ConstructorIA">
+<meta name="apple-mobile-web-app-title" content="ObraIA">
 <script>
 (function(){
   window.__labDeferredPrompt = null;
@@ -138,8 +138,8 @@
 <header class="site-header">
   <nav class="nav-bar" aria-label="Navegación principal">
     <a href="#" class="brand-link">
-      <img src="icon-192.png" alt="ConstructorIA">
-      <span class="brand-wordmark">Constructor<em>IA</em></span>
+      <img src="icon-192.png" alt="ObraIA">
+      <span class="brand-wordmark">Obra<em>IA</em></span>
     </a>
     <ul class="nav-links">
       <li><a href="#precios-hoy" class="nav-pill-link">Precios Hoy</a></li>
@@ -185,7 +185,7 @@
   <a href="#precios" class="drawer-link">Planes Constructor &amp; Corralones</a>
   <a href="#faq" class="drawer-link">Preguntas frecuentes</a>
   <a href="guia-completa.html" class="drawer-link">Guía Completa</a>
-  <a href="agente-constructor.html" class="btn btn-primary">Abrir ConstructorIA PWA →</a>
+  <a href="agente-constructor.html" class="btn btn-primary">Abrir ObraIA PWA →</a>
 </div>
 
 <main>
@@ -202,17 +202,17 @@
         <span class="eyebrow">LABStudio.pna · Referente Región Centro &amp; Litoral · PWA de Obra</span>
         <h1 class="display-title">Del plano al <em>presupuesto real</em>, al precio de hoy.</h1>
         <p class="hero-lead">
-          Súper acopio vivo de <strong>+2.210 artículos en 19 rubros (materiales, alquiler de máquinas, steel framing, aislaciones, solar, piscinas, bulonería y herramientas)</strong> + <strong>Costos m² por tipología, escala UOCRA, índice CAC y API pública JSON/Excel</strong> para arquitectos y constructores. Sin API keys y cero-logs.
+          Súper acopio vivo de <strong>+2.520 artículos en 24 rubros (materiales, alquiler de máquinas, steel framing, aislaciones, solar, piscinas, bulonería y herramientas)</strong> + <strong>Costos m² por tipología, escala UOCRA, índice CAC y API pública JSON/Excel</strong> para arquitectos y constructores. Sin API keys y cero-logs.
         </p>
         <div class="hero-actions">
           <a href="agente-constructor.html" class="btn btn-copper">Probar 5 días gratis →</a>
           <button type="button" class="btn btn-glass" data-install-pwa style="display:inline-flex;align-items:center;gap:7px;"><svg style="width:17px;height:17px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3" fill="currentColor" fill-opacity="0.16"/><path d="M12 7v7m0 0-3-3m3 3 3-3M9 18h6"/></svg> Instalar App (Celular / PC)</button>
-          <a href="#precios-hoy" class="btn btn-glass">Ver +2.210 Precios y API</a>
+          <a href="#precios-hoy" class="btn btn-glass">Ver +2.520 Precios y API</a>
         </div>
         <div class="hero-trust-strip">
           <div class="trust-metric">
-            <strong>+2.210 Ítems</strong>
-            <span>19 rubros + Alquileres, Steel y Solar</span>
+            <strong>+2.520 Ítems</strong>
+            <span>24 rubros + Alquileres, Steel y Solar</span>
           </div>
           <div class="trust-metric">
             <strong>m² · UOCRA · CAC</strong>
@@ -229,7 +229,7 @@
       <div class="hero-glass-stack" aria-label="Telemetría en vivo de costos de obra Argentina">
         <div class="hero-glass-card">
           <div class="hg-header">
-            <span class="hg-label">Índice ConstructorIA · Costo m² Hoy</span>
+            <span class="hg-label">Índice ObraIA · Costo m² Hoy</span>
             <span class="hg-chip" id="heroProvChip">Argentina · En vivo</span>
           </div>
           <div class="cac-bar" aria-hidden="true">
@@ -283,9 +283,9 @@
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Súper Acopio Público Gratuito · Referente Región Centro &amp; Litoral</span>
-        <h2 class="section-title">Índice ConstructorIA: +2.210 Precios, Costos m² y API de Obra</h2>
+        <h2 class="section-title">Índice ObraIA: +2.520 Precios, Costos m² y API de Obra</h2>
         <p class="section-lead">
-          Buscá al instante entre <strong>2.211 artículos en 19 rubros</strong> (incluyendo alquiler de máquinas, steel framing, aislaciones, climatización/solar y piscinas), consultá costos sugeridos del m² por tipología, escala UOCRA, índice CAC y conectá nuestra API abierta en Excel o Google Sheets.
+          Buscá al instante entre <strong>2.525 artículos en 24 rubros</strong> (incluyendo alquiler de máquinas, steel framing, aislaciones, climatización/solar y piscinas), consultá costos sugeridos del m² por tipología, escala UOCRA, índice CAC y conectá nuestra API abierta en Excel o Google Sheets.
         </p>
       </div>
 
@@ -330,9 +330,25 @@
           <button type="button" class="tag region-pill" data-prov="" style="cursor:pointer;">Promedio Nacional</button>
         </div>
 
+        <!-- Cotizador Express por Obra (Compará y Ahorrá en 1 clic, sin login) -->
+        <div class="express-strip" id="expressQuoteStrip" aria-label="Cotizador Express por Obra">
+          <span class="express-label">
+            <svg style="width:14px;height:14px;stroke:currentColor;stroke-width:2.1;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="currentColor" fill-opacity="0.22"/></svg>
+            Cotizador Express:
+          </span>
+          <button type="button" class="express-chip" data-preset="habitacion">Habitación 4×4 m</button>
+          <button type="button" class="express-chip" data-preset="losa">Losa Viguetas 40 m²</button>
+          <button type="button" class="express-chip" data-preset="tapial">Tapial 10 m</button>
+          <button type="button" class="express-chip" data-preset="techo">Techo Chapa 50 m²</button>
+          <button type="button" class="express-chip" data-filter="cemento">Comparar Cementos</button>
+          <button type="button" class="express-chip" data-filter="ladrillo">Comparar Ladrillos</button>
+        </div>
+
+        <div class="express-panel" id="expressQuotePanel" aria-live="polite"></div>
+
         <!-- Filters -->
         <div class="index-controls">
-          <input type="search" id="idxSearch" class="index-input" placeholder="Buscar entre 2.211 ítems (andamio, PGC 100, membrana, bomba Rowa, tornillo T2, ventana módena)...">
+          <input type="search" id="idxSearch" class="index-input" placeholder="Buscar entre 2.525 ítems (andamio, PGC 100, membrana, bomba Rowa, tornillo T2, ventana módena)...">
           <select id="idxProvincia" class="index-select" aria-label="Seleccionar provincia o región">
             <option value="">Promedio Nacional (24 provincias)</option>
             <option value="Entre Ríos" selected>Entre Ríos (Paraná / ER)</option>
@@ -383,7 +399,7 @@
               </tr>
             </thead>
             <tbody id="landingIndexBody">
-              <tr><td colspan="8" style="text-align:center;padding:28px;color:var(--text-muted);">Cargando Súper Acopio ConstructorIA...</td></tr>
+              <tr><td colspan="8" style="text-align:center;padding:28px;color:var(--text-muted);">Cargando Súper Acopio ObraIA...</td></tr>
             </tbody>
           </table>
         </div>
@@ -415,9 +431,9 @@
         <div id="landingM2Grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px;margin-bottom:18px;"></div>
         <div style="padding:14px 16px;border-radius:12px;border:1px solid rgba(242,198,138,0.34);background:rgba(200,125,47,0.10);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
           <div style="flex:1;min-width:240px;">
-            <strong style="display:inline-flex;align-items:center;gap:6px;font-size:14.5px;margin-bottom:4px;"><svg style="width:16px;height:16px;stroke:var(--accent-bright);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z" fill="var(--accent-bright)" fill-opacity="0.2"/></svg>API Pública de Referencia ConstructorIA (JSON &amp; CSV para Excel / Sheets / Estudios)</strong>
-            <span style="display:block;font-size:12.5px;color:var(--text-secondary);">Consultá <code>recurso=materiales | m2 | mano_obra | unitarios | alquileres | indices</code> con CORS abierto y sin API key.</span>
-            <code style="font-size:11.5px;color:var(--accent-bright);word-break:break-all;">https://vps-6064485-x.dattaweb.com/webhook/constructoria-api?recurso=m2&amp;provincia=Entre+R%C3%ADos</code>
+            <strong style="display:inline-flex;align-items:center;gap:6px;font-size:14.5px;margin-bottom:4px;"><svg style="width:16px;height:16px;stroke:var(--accent-bright);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z" fill="var(--accent-bright)" fill-opacity="0.2"/></svg>API Pública de Referencia ObraIA (+2.520 SKUs · 24 Rubros · JSON &amp; CSV)</strong>
+            <span style="display:block;font-size:12.5px;color:var(--text-secondary);">Consultá <code>recurso=materiales | m2 | mano_obra | unitarios | alquileres | indices</code> con CORS abierto. <strong>Licencia CC BY 4.0:</strong> uso gratuito citando fuente <em>ObraIA · LABStudio.pna</em> en publicaciones públicas.</span>
+            <code style="font-size:11.5px;color:var(--accent-bright);word-break:break-all;">https://vps-6064485-x.dattaweb.com/webhook/constructoria-api?recurso=m2&amp;provincia=Entre+R%C3%ADos&amp;app=tuweb.com</code>
           </div>
           <a href="agente-constructor.html#precios-api" class="btn btn-primary" style="min-height:40px;padding:0 16px;font-size:13px;">Probar API en Vivo →</a>
         </div>
@@ -445,9 +461,9 @@
             <span class="module-step">01 / PRECIOS, m² &amp; API</span>
           </div>
           <h3>Súper Acopio + Costos m² + API</h3>
-          <p>+2.210 ítems en 19 rubros (incl. alquileres, steel framing, aislaciones, solar y piscinas), costos m² por tipología, escala UOCRA, 32 unitarios, índice CAC y API JSON/CSV.</p>
+          <p>+2.520 ítems en 24 rubros (incl. alquileres, steel framing, aislaciones, solar y piscinas), costos m² por tipología, escala UOCRA, 32 unitarios, índice CAC y API JSON/CSV.</p>
           <div class="module-tags">
-            <span class="tag">+2.210 Ítems</span>
+            <span class="tag">+2.520 Ítems</span>
             <span class="tag">m² · UOCRA · CAC</span>
             <span class="tag">API Excel/JSON</span>
           </div>
@@ -571,7 +587,7 @@
       </div>
 
       <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
-        <button type="button" class="btn btn-outline" id="landingInstallPwaBtn" data-install-pwa style="display:inline-flex;align-items:center;gap:7px;"><svg style="width:16px;height:16px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3" fill="currentColor" fill-opacity="0.16"/><path d="M12 7v7m0 0-3-3m3 3 3-3M9 18h6"/></svg> Instalar ConstructorIA (App)</button>
+        <button type="button" class="btn btn-outline" id="landingInstallPwaBtn" data-install-pwa style="display:inline-flex;align-items:center;gap:7px;"><svg style="width:16px;height:16px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3" fill="currentColor" fill-opacity="0.16"/><path d="M12 7v7m0 0-3-3m3 3 3-3M9 18h6"/></svg> Instalar ObraIA (App)</button>
         <a href="agente-constructor.html" class="btn btn-primary">Abrir Escritorio de Obra →</a>
       </div>
     </div>
@@ -633,7 +649,7 @@
           <div class="price-amount">USD 39<small>/mes</small></div>
           <div class="price-ars" id="arsCorralon">≈ ARS $64.500/mes (Dólar Oficial hoy)</div>
           <ul class="price-list">
-            <li>Presencia destacada en el <strong>Índice ConstructorIA</strong> de tu provincia</li>
+            <li>Presencia destacada en el <strong>Índice ObraIA</strong> de tu provincia</li>
             <li>Botón directo a tu WhatsApp de ventas para pedidos de obra</li>
             <li>Etiqueta de "Corralón Verificado" frente a arquitectos y contratistas</li>
             <li>Actualización de lista de precios semanal o mensual</li>
@@ -656,11 +672,11 @@
 
       <div class="faq-list">
         <details class="faq-item" open>
-          <summary>¿Necesito generar una API key de Anthropic para usar ConstructorIA?</summary>
-          <p>No. A diferencia de herramientas viejas, en ConstructorIA v3.0 la Inteligencia Artificial (Claude Haiku 4.5) ya viene incluida detrás de nuestro proxy seguro cero-logs. Ingresás con tu cuenta de Google en un clic y empezás a trabajar.</p>
+          <summary>¿Necesito generar una API key de Anthropic para usar ObraIA?</summary>
+          <p>No. A diferencia de herramientas viejas, en ObraIA v3.0 la Inteligencia Artificial (Claude Haiku 4.5) ya viene incluida detrás de nuestro proxy seguro cero-logs. Ingresás con tu cuenta de Google en un clic y empezás a trabajar.</p>
         </details>
         <details class="faq-item">
-          <summary>¿De dónde salen los precios del Índice ConstructorIA?</summary>
+          <summary>¿De dónde salen los precios del Índice ObraIA?</summary>
           <p>Se construyen combinando consultas diarias vía API oficial de Mercado Libre Argentina sobre 45 materiales base (filtrando outliers con rango intercuartílico IQR), indicadores macro oficiales (Dólar Oficial/Blue/MEP, UVA BCRA e Inflación INDEC) y los aportes anónimos del Efecto Waze cuando los usuarios comparan presupuestos de corralones reales en su provincia.</p>
         </details>
         <details class="faq-item">
@@ -669,7 +685,7 @@
         </details>
         <details class="faq-item">
           <summary>¿Funciona sin internet en la obra?</summary>
-          <p>Sí. ConstructorIA es una PWA instalable. Los cómputos de hormigón, muros, revoques, contrapisos, yeso, acero en kg/barras, verificador de escaleras Blondel, rampas Ley 24.314, carpetas de obra, proveedores y presupuestos PDF funcionan 100% offline. Solo necesitás señal para consultar la IA o actualizar cotizaciones del día.</p>
+          <p>Sí. ObraIA es una PWA instalable. Los cómputos de hormigón, muros, revoques, contrapisos, yeso, acero en kg/barras, verificador de escaleras Blondel, rampas Ley 24.314, carpetas de obra, proveedores y presupuestos PDF funcionan 100% offline. Solo necesitás señal para consultar la IA o actualizar cotizaciones del día.</p>
         </details>
         <details class="faq-item">
           <summary>¿Cómo funciona el cobro en pesos y qué pasa si no renuevo?</summary>
@@ -698,10 +714,10 @@
           <span class="eyebrow">Atención directa · Paraná, Entre Ríos</span>
           <h2 class="section-title" style="margin-top:8px;">Cotizá tu próxima obra o sumá tu corralón al índice</h2>
           <p class="section-lead" style="margin:12px 0 22px;">
-            Probá ConstructorIA 5 días gratis sin tarjeta. Si representás un estudio de arquitectura, empresa constructora o corralón local, escribinos directo.
+            Probá ObraIA 5 días gratis sin tarjeta. Si representás un estudio de arquitectura, empresa constructora o corralón local, escribinos directo.
           </p>
           <div style="display:flex;gap:12px;flex-wrap:wrap;">
-            <a href="agente-constructor.html" class="btn btn-primary">Abrir ConstructorIA gratis →</a>
+            <a href="agente-constructor.html" class="btn btn-primary">Abrir ObraIA gratis →</a>
             <a href="guia-completa.html" class="btn btn-outline">Ver guía paso a paso</a>
           </div>
           <div class="con-direct-list">
@@ -709,7 +725,7 @@
               <div><small>WhatsApp directo</small><strong>+54 9 3435 344597</strong></div>
               <span style="color:#FB923C;font-weight:700;font-size:13px;">Escribir →</span>
             </a>
-            <a class="con-direct-card" href="mailto:labstudio.pna@gmail.com?subject=Consulta%20ConstructorIA">
+            <a class="con-direct-card" href="mailto:labstudio.pna@gmail.com?subject=Consulta%20ObraIA">
               <div><small>Correo electrónico</small><strong>labstudio.pna@gmail.com</strong></div>
               <span style="color:#FB923C;font-weight:700;font-size:13px;">Enviar →</span>
             </a>
@@ -717,8 +733,8 @@
         </div>
 
         <form class="glass-card con-form" id="conContactForm" action="https://formspree.io/f/mkoldzba" method="POST" style="padding:26px;">
-          <input type="hidden" name="_subject" value="Nueva consulta desde ConstructorIA">
-          <input type="hidden" name="producto" value="ConstructorIA">
+          <input type="hidden" name="_subject" value="Nueva consulta desde ObraIA">
+          <input type="hidden" name="producto" value="ObraIA">
           <h3 style="margin:0 0 4px;">Escribinos tu consulta</h3>
           <p style="font-size:13.5px;color:var(--text-muted);margin:0 0 16px;">Respondemos consultas técnicas, de estudios y de Corralón Destacado en menos de 24 hs hábiles.</p>
           <label for="conName">Nombre / Estudio o Corralón</label>
@@ -740,8 +756,8 @@
     <div class="footer-grid">
       <div class="footer-col">
         <a href="#" class="brand-link" style="margin-bottom:12px;">
-          <img src="icon-192.png" alt="ConstructorIA">
-          <span class="brand-wordmark">Constructor<em>IA</em></span>
+          <img src="icon-192.png" alt="ObraIA">
+          <span class="brand-wordmark">Obra<em>IA</em></span>
         </a>
         <p style="font-size:14px;color:var(--text-secondary);max-width:340px;line-height:1.6;">
           Plataforma SaaS PWA desarrollada por <strong>LABStudio.pna</strong> (Paraná, Entre Ríos, Argentina) para presupuestos, cómputos y control de costos en la construcción argentina.
@@ -750,7 +766,7 @@
       <div class="footer-col">
         <h4>Producto</h4>
         <ul>
-          <li><a href="agente-constructor.html">Abrir PWA ConstructorIA</a></li>
+          <li><a href="agente-constructor.html">Abrir PWA ObraIA</a></li>
           <li><a href="#precios-hoy">Índice de Precios Hoy</a></li>
           <li><a href="agente-constructor.html#computos">Cómputos Offline + Acero</a></li>
           <li><a href="guia-completa.html">Guía Completa</a></li>
@@ -776,7 +792,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 ConstructorIA · LABStudio.pna — Paraná, Entre Ríos, Argentina.</span>
+      <span>© 2026 ObraIA · LABStudio.pna — Paraná, Entre Ríos, Argentina.</span>
       <span>Precios de referencia informativos · Arquitectura Cero-Logs</span>
     </div>
   </div>
@@ -796,6 +812,24 @@
     });
   })();
 </script>
+
+<!-- Floating Mini-Carrito Portada ("Armá tu Presupuesto") -->
+<div id="landingCartDrawer" role="dialog" aria-label="Lista de materiales seleccionados">
+  <div class="lcd-head">
+    <span>Tu Lista de Materiales</span>
+    <button type="button" class="express-close" id="lcdCloseBtn" aria-label="Cerrar lista">✕</button>
+  </div>
+  <div class="lcd-body" id="lcdBody"></div>
+</div>
+
+<div id="landingCartBar" role="region" aria-label="Resumen de presupuesto rápido">
+  <div class="lcb-summary" id="lcbSummary"></div>
+  <div class="lcb-actions">
+    <button type="button" class="lcb-btn-ghost" id="lcbToggleDrawer">Ver lista</button>
+    <button type="button" class="lcb-btn-ghost" id="lcbClearBtn">Vaciar</button>
+    <button type="button" class="lcb-btn-cta" id="lcbExportBtn">Armar Presupuesto PDF →</button>
+  </div>
+</div>
 
 <script src="indice-seed.js"></script>
 <script src="cifras-reference.js"></script>
@@ -937,6 +971,8 @@
     visibleLimit = 80;
     renderTable();
     renderLandingM2Cards(prov);
+    if (activeExpressPreset) renderExpressPreset(activeExpressPreset);
+    renderLandingCart();
     if (d.costo_m2?.estandar) {
       document.getElementById('heroM2Std').textContent = fmtARS(d.costo_m2.estandar);
       document.getElementById('heroProvChip').textContent = (prov || 'Argentina') + ' · En vivo';
@@ -947,8 +983,314 @@
     if (h10) document.getElementById('heroHierro10').textContent = fmtARS(h10.promedio);
     const numCats = new Set(d.materiales.map(x => x.categoria)).size;
     document.getElementById('idxMetaStatus').textContent =
-      `Súper Acopio ConstructorIA (${d.provincia}) · ${d.materiales.length.toLocaleString('es-AR')} artículos en ${numCats} rubros · Costo m² Estándar: ${fmtARS(d.costo_m2?.estandar)}.`;
+      `Súper Acopio ObraIA (${d.provincia}) · ${d.materiales.length.toLocaleString('es-AR')} artículos en ${numCats} rubros · Costo m² Estándar: ${fmtARS(d.costo_m2?.estandar)}.`;
   }
+
+  function escHtml(s) {
+    return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  // -------------------------------------------------------------------------
+  // MINI-CARRITO PORTADA ("Armá tu Presupuesto" multi-ítem → App PDF)
+  // -------------------------------------------------------------------------
+  const CART_KEY = 'constructoria_landing_cart_v1';
+  const HANDOFF_KEY = 'constructoria_landing_handoff_v1';
+  let landingCart = [];
+  try {
+    const saved = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+    if (Array.isArray(saved)) landingCart = saved.filter(x => x && x.id && Number(x.cant) > 0);
+  } catch (_) {}
+
+  function saveLandingCart() {
+    try { localStorage.setItem(CART_KEY, JSON.stringify(landingCart)); } catch (_) {}
+  }
+
+  function getMatById(id) {
+    return allMaterials.find(m => m.id === id);
+  }
+
+  function addToLandingCart(id, cant = 1) {
+    const m = getMatById(id);
+    if (!m) return;
+    const existing = landingCart.find(x => x.id === id);
+    if (existing) {
+      existing.cant = Number(existing.cant || 0) + Number(cant || 1);
+    } else {
+      landingCart.push({ id: m.id, cant: Number(cant || 1), desc: m.material, unidad: m.unidad });
+    }
+    saveLandingCart();
+    renderLandingCart();
+    renderTable();
+  }
+
+  function exportItemsToApp(items, label) {
+    if (!items || !items.length) return;
+    const payload = {
+      source: label || 'Portada ObraIA',
+      provincia: selProv.value || 'Promedio Nacional',
+      ts: Date.now(),
+      items: items.map(it => ({
+        desc: it.desc,
+        cant: Number(it.cant) || 1,
+        unidad: it.unidad || 'u',
+        precio: Math.round(Number(it.precio) || 0)
+      }))
+    };
+    try { localStorage.setItem(HANDOFF_KEY, JSON.stringify(payload)); } catch (_) {}
+    window.location.href = 'agente-constructor.html?import=landing#presupuesto';
+  }
+
+  function renderLandingCart() {
+    const bar = document.getElementById('landingCartBar');
+    const drawer = document.getElementById('landingCartDrawer');
+    const sumEl = document.getElementById('lcbSummary');
+    const bodyEl = document.getElementById('lcdBody');
+    if (!bar || !sumEl || !bodyEl) return;
+
+    if (!landingCart.length) {
+      bar.classList.remove('visible');
+      document.body.classList.remove('has-landing-cart', 'cart-drawer-open');
+      if (drawer) drawer.classList.remove('open');
+      return;
+    }
+
+    let totMin = 0, totProm = 0, totMax = 0;
+    const resolved = landingCart.map((c, idx) => {
+      const m = getMatById(c.id);
+      const minP = m ? Number(m.minimo || 0) : 0;
+      const promP = m ? Number(m.promedio || 0) : 0;
+      const maxP = m ? Number(m.maximo || promP) : 0;
+      const qty = Math.max(0.1, Number(c.cant) || 1);
+      totMin += minP * qty;
+      totProm += promP * qty;
+      totMax += maxP * qty;
+      return {
+        idx,
+        id: c.id,
+        cant: qty,
+        desc: m ? m.material : c.desc,
+        unidad: m ? m.unidad : (c.unidad || 'u'),
+        min: minP,
+        prom: promP,
+        max: maxP
+      };
+    });
+
+    const saveArs = Math.max(0, Math.round(totMax - totMin));
+    const savePct = totMax > 0 ? Math.round(((totMax - totMin) / totMax) * 100) : 0;
+    const provTag = selProv.value || 'País';
+
+    sumEl.innerHTML = `
+      <div><strong>${resolved.length} ${resolved.length === 1 ? 'ítem' : 'ítems'}</strong> · Mín: <strong style="color:var(--ok);">${fmtARS(totMin)}</strong> <span style="opacity:.75;">(Prom: ${fmtARS(totProm)} · ${escHtml(provTag)})</span></div>
+      <div class="lcb-save">Ahorro potencial eligiendo el más barato: hasta ${fmtARS(saveArs)} (-${savePct}%)</div>
+    `;
+
+    bodyEl.innerHTML = resolved.map(r => `
+      <div class="lcd-row">
+        <div>
+          <strong style="display:block;line-height:1.25;">${escHtml(r.desc)}</strong>
+          <span style="font-size:11px;color:var(--text-muted);">${fmtARS(r.prom)} / ${escHtml(r.unidad)} · Mín ${fmtARS(r.min)}</span>
+        </div>
+        <input type="number" step="1" min="1" value="${r.cant}" data-cart-qty="${r.idx}" aria-label="Cantidad">
+        <strong style="font-family:var(--font-mono);white-space:nowrap;">${fmtARS(r.prom * r.cant)}</strong>
+        <button type="button" class="lcd-rm" data-cart-rm="${r.idx}" aria-label="Quitar ítem">×</button>
+      </div>
+    `).join('');
+
+    bar.classList.add('visible');
+    document.body.classList.add('has-landing-cart');
+  }
+
+  // -------------------------------------------------------------------------
+  // COTIZADOR EXPRESS POR OBRA (Presets instantáneos sobre el catálogo real)
+  // -------------------------------------------------------------------------
+  const EXPRESS_PRESETS = {
+    habitacion: {
+      title: 'Habitación Estándar 4×4 m (16 m² · Muros + Encadenado + Techo Chapa)',
+      subtitle: 'Cómputo orientativo de obra gruesa y cubierta (ladrillo hueco 12, hormigón, hierro ADN y chapa cincalum C25).',
+      lines: [
+        { id: 'mam-hueco-12', cant: 720, nota: 'Mampostería ~45 m²' },
+        { id: 'cem-plasticor-40', cant: 18, nota: 'Asiento y revoque' },
+        { id: 'cem-ln-50', cant: 12, nota: 'Encadenado y contrapiso' },
+        { id: 'ari-arena-g-bol', cant: 3, nota: 'Morteros y hormigón' },
+        { id: 'ari-piedra-620-bol', cant: 1, nota: 'Hormigón H21' },
+        { id: 'ace-adn-8', cant: 12, nota: 'Armadura longitudinal' },
+        { id: 'ace-adn-6', cant: 10, nota: 'Estribos' },
+        { id: 'tec-ch-c25', cant: 20, nota: 'Cubierta 4×5 m' },
+        { id: 'ace-pc-100', cant: 4, nota: 'Correas Perfil C 100' },
+        { id: 'tec-ais-10mm', cant: 1, nota: 'Aislante térmico TBA' }
+      ]
+    },
+    losa: {
+      title: 'Losa de Viguetas Pretensadas 40 m² (8×5 m)',
+      subtitle: 'Paquete completo de viguetas 5.00 m, ladrillos EPS de techo, malla SIMA y hormigón de capa de compresión.',
+      lines: [
+        { id: 'tec-vig-500', cant: 16, nota: 'Viguetas c/ 50 cm' },
+        { id: 'tec-eps-12', cant: 80, nota: 'Bloques telgopor 12 cm' },
+        { id: 'ace-sima-q92', cant: 3, nota: 'Malla repartición 15×15' },
+        { id: 'cem-ln-50', cant: 24, nota: 'Capa compresión H21' },
+        { id: 'ari-arena-g-bol', cant: 2, nota: 'Árido fino hormigón' },
+        { id: 'ari-piedra-620-bol', cant: 2, nota: 'Piedra partida 6-20' }
+      ]
+    },
+    tapial: {
+      title: 'Tapial / Medianera 10 m lineales (h = 2,20 m)',
+      subtitle: 'Cimiento, encadenado inferior/superior y muro de 22 m² en ladrillo común de primera.',
+      lines: [
+        { id: 'mam-comun', cant: 1350, nota: 'Muro 15 cm (~60 u/m²)' },
+        { id: 'cem-plasticor-40', cant: 10, nota: 'Mezcla de asiento' },
+        { id: 'cem-ln-50', cant: 6, nota: 'Zapata y encadenados' },
+        { id: 'ari-arena-g-bol', cant: 2, nota: 'Arena de río' },
+        { id: 'ace-adn-8', cant: 6, nota: 'Hierro encadenado' },
+        { id: 'ace-adn-6', cant: 4, nota: 'Estribos' }
+      ]
+    },
+    techo: {
+      title: 'Techo de Chapa Cincalum C25 · 50 m²',
+      subtitle: 'Cubierta completa con chapa acanalada C25, estructura de perfiles C 100, aislante TBA 10 mm y fijaciones.',
+      lines: [
+        { id: 'tec-ch-c25', cant: 52, nota: 'Chapa acanalada C25' },
+        { id: 'ace-pc-100', cant: 10, nota: 'Correas Perfil C 100' },
+        { id: 'tec-ais-10mm', cant: 3, nota: 'Aislante térmico (60 m²)' },
+        { id: 'fij-clavo-techo', cant: 4, nota: 'Fijaciones cubierta' }
+      ]
+    }
+  };
+
+  let activeExpressPreset = null;
+
+  function renderExpressPreset(key) {
+    const panel = document.getElementById('expressQuotePanel');
+    const preset = EXPRESS_PRESETS[key];
+    if (!panel || !preset) return;
+    activeExpressPreset = key;
+
+    document.querySelectorAll('#expressQuoteStrip .express-chip').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.preset === key);
+    });
+
+    const provName = selProv.value || 'Promedio Nacional';
+    const rows = preset.lines.map(line => {
+      const m = getMatById(line.id);
+      if (!m) return null;
+      return {
+        id: m.id,
+        desc: m.material,
+        unidad: m.unidad,
+        cant: line.cant,
+        nota: line.nota,
+        min: m.minimo * line.cant,
+        prom: m.promedio * line.cant,
+        max: m.maximo * line.cant,
+        unitProm: m.promedio,
+        unitMin: m.minimo
+      };
+    }).filter(Boolean);
+
+    const sumMin = rows.reduce((a, r) => a + r.min, 0);
+    const sumProm = rows.reduce((a, r) => a + r.prom, 0);
+    const sumMax = rows.reduce((a, r) => a + r.max, 0);
+    const saveArs = Math.max(0, Math.round(sumMax - sumMin));
+    const savePct = sumMax > 0 ? Math.round(((sumMax - sumMin) / sumMax) * 100) : 0;
+
+    panel.innerHTML = `
+      <div class="express-head">
+        <div>
+          <h4>${escHtml(preset.title)}</h4>
+          <p>${escHtml(preset.subtitle)} · Precios de hoy en <strong>${escHtml(provName)}</strong>.</p>
+        </div>
+        <button type="button" class="express-close" id="btnCloseExpress" aria-label="Cerrar cotización express">✕</button>
+      </div>
+      <div class="express-kpis">
+        <div class="express-kpi">
+          <small>Comprando al Mínimo</small>
+          <strong style="color:var(--ok);">${fmtARS(sumMin)}</strong>
+          <span>Mejor precio relevado en ${escHtml(provName)}</span>
+        </div>
+        <div class="express-kpi">
+          <small>Promedio Provincial</small>
+          <strong>${fmtARS(sumProm)}</strong>
+          <span>Referencia estándar de mercado</span>
+        </div>
+        <div class="express-kpi express-kpi--save">
+          <small>Ahorro Potencial (Mín vs Máx)</small>
+          <strong>Hasta ${fmtARS(saveArs)} (-${savePct}%)</strong>
+          <span>Comparando corralones antes de comprar</span>
+        </div>
+      </div>
+      <div class="express-table-wrap">
+        <table class="express-table">
+          <thead>
+            <tr>
+              <th>Material</th>
+              <th class="num-col">Cant.</th>
+              <th class="num-col">Subtotal Mín.</th>
+              <th class="num-col">Subtotal Prom.</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(r => `<tr>
+              <td><strong>${escHtml(r.desc)}</strong> <span style="color:var(--text-muted);font-size:11.5px;">· ${escHtml(r.nota)}</span></td>
+              <td class="num-col">${r.cant.toLocaleString('es-AR')} ${escHtml(r.unidad)}</td>
+              <td class="num-col" style="color:var(--ok);">${fmtARS(r.min)}</td>
+              <td class="num-col"><strong>${fmtARS(r.prom)}</strong></td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+      <div class="express-actions">
+        <span style="font-size:12px;color:var(--text-muted);">Cálculo instantáneo sobre el Súper Acopio · Editá cantidades, mano de obra y logo dentro del Presupuestador.</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline" id="btnExpressAddCart" style="min-height:38px;padding:0 13px;font-size:12.5px;">+ Sumar al Mini-Carrito</button>
+          <button type="button" class="btn btn-copper" id="btnExpressToPdf" style="min-height:38px;padding:0 15px;font-size:12.5px;">Armar Presupuesto PDF con esta obra →</button>
+        </div>
+      </div>
+    `;
+    panel.classList.add('open');
+
+    document.getElementById('btnCloseExpress').addEventListener('click', () => {
+      activeExpressPreset = null;
+      panel.classList.remove('open');
+      document.querySelectorAll('#expressQuoteStrip .express-chip').forEach(b => b.classList.remove('active'));
+    });
+    document.getElementById('btnExpressAddCart').addEventListener('click', () => {
+      rows.forEach(r => addToLandingCart(r.id, r.cant));
+      const btn = document.getElementById('btnExpressAddCart');
+      if (btn) btn.textContent = '✓ Sumado al Mini-Carrito';
+    });
+    document.getElementById('btnExpressToPdf').addEventListener('click', () => {
+      exportItemsToApp(rows.map(r => ({
+        desc: r.desc,
+        cant: r.cant,
+        unidad: r.unidad,
+        precio: r.unitProm
+      })), preset.title);
+    });
+  }
+
+  document.querySelectorAll('#expressQuoteStrip .express-chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.preset) {
+        if (activeExpressPreset === btn.dataset.preset) {
+          activeExpressPreset = null;
+          document.getElementById('expressQuotePanel').classList.remove('open');
+          btn.classList.remove('active');
+        } else {
+          renderExpressPreset(btn.dataset.preset);
+        }
+      } else if (btn.dataset.filter) {
+        activeExpressPreset = null;
+        document.getElementById('expressQuotePanel').classList.remove('open');
+        document.querySelectorAll('#expressQuoteStrip .express-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selCat.value = '';
+        inpSearch.value = btn.dataset.filter;
+        visibleLimit = 80;
+        renderTable();
+        inpSearch.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+  });
 
   function renderTable() {
     const q = (inpSearch.value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
@@ -979,23 +1321,37 @@
       return;
     }
 
+    const cartQtyMap = new Map(landingCart.map(c => [c.id, c.cant]));
+
     tbody.innerHTML = shown.map(m => {
       const dev = Number(m.desvio_provincial_pct || 0);
       const devStr = dev === 0 ? 'Base' : (dev > 0 ? '+' + dev + '%' : dev + '%');
       const devColor = dev > 5 ? 'var(--warn)' : (dev < 0 ? 'var(--ok)' : 'var(--text-muted)');
-      const refLine = m.ref_barata ? `<br><span style="font-size:11.5px;color:var(--ok);font-weight:500;">🏷️ Ref. más barata: ${m.ref_barata}</span>` : '';
+      const saveArs = Math.max(0, Math.round((m.maximo || 0) - (m.minimo || 0)));
+      const savePct = m.maximo > 0 ? Math.round((saveArs / m.maximo) * 100) : 0;
+      const saveBadge = savePct >= 5 ? `<span class="save-pill" title="Ahorrás hasta ${fmtARS(saveArs)} por ${escHtml(m.unidad)} eligiendo el mínimo">Ahorrá -${savePct}%</span>` : '';
+      const refLine = m.ref_barata ? `<br><span style="font-size:11.5px;color:var(--ok);font-weight:500;">Ref. más barata: ${escHtml(m.ref_barata)}</span>` : '';
+      const inQty = cartQtyMap.get(m.id);
+      const btnCls = inQty ? 'btn-add-mini in-cart' : 'btn-add-mini';
+      const btnTxt = inQty ? `✓ En lista (${inQty})` : '+ Sumar';
       return `<tr>
-        <td><strong>${m.material}</strong>${refLine}</td>
-        <td><span class="cat-tag">${m.categoria}</span></td>
-        <td style="color:var(--text-muted);">${m.unidad}</td>
+        <td><strong>${escHtml(m.material)}</strong>${saveBadge}${refLine}</td>
+        <td><span class="cat-tag">${escHtml(m.categoria)}</span></td>
+        <td style="color:var(--text-muted);">${escHtml(m.unidad)}</td>
         <td class="num-col" style="color:var(--ok);">${fmtARS(m.minimo)}</td>
         <td class="num-col"><strong>${fmtARS(m.promedio)}</strong></td>
         <td class="num-col" style="color:var(--text-secondary);">${fmtARS(m.maximo)}</td>
         <td class="num-col" style="color:${devColor};font-weight:600;">${devStr}</td>
-        <td class="num-col"><a href="agente-constructor.html?add=${encodeURIComponent(m.id)}#presupuesto" style="color:var(--accent-bright);font-weight:700;font-size:12.5px;white-space:nowrap;">+ Sumar</a></td>
+        <td class="num-col"><button type="button" class="${btnCls}" data-add-cart="${escHtml(m.id)}">${btnTxt}</button></td>
       </tr>`;
     }).join('');
   }
+
+  tbody.addEventListener('click', (e) => {
+    const btn = e.target && e.target.closest('[data-add-cart]');
+    if (!btn) return;
+    addToLandingCart(btn.dataset.addCart, 1);
+  });
 
   document.getElementById('idxLoadMoreBtn').addEventListener('click', () => {
     visibleLimit += 100;
@@ -1019,17 +1375,17 @@
       if (d && d.ok && d.muestras > 0) {
         box.innerHTML = `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;">
           <div>
-            <strong>🌐 Resultado En Vivo para "${d.consulta}" (${d.muestras} publicaciones sin outliers):</strong><br>
+            <strong>🌐 Resultado En Vivo para "${escHtml(d.consulta)}" (${d.muestras} publicaciones sin outliers):</strong><br>
             Mínimo: <strong style="color:var(--ok);">${fmtARS(d.minimo)}</strong> · Promedio: <strong>${fmtARS(d.promedio)}</strong> · Máximo: ${fmtARS(d.maximo)}<br>
-            <span style="color:var(--ok);">🏷️ Más barato detectado: ${d.ref_barata}</span> ${d.ref_url ? `<a href="${d.ref_url}" target="_blank" rel="noopener" style="color:var(--accent-bright);text-decoration:underline;margin-left:6px;">Ver publicación ↗</a>` : ''}
+            <span style="color:var(--ok);">🏷️ Más barato detectado: ${escHtml(d.ref_barata)}</span> ${d.ref_url ? `<a href="${escHtml(d.ref_url)}" target="_blank" rel="noopener" style="color:var(--accent-bright);text-decoration:underline;margin-left:6px;">Ver publicación ↗</a>` : ''}
           </div>
           <a href="agente-constructor.html#presupuesto" class="btn btn-copper" style="min-height:36px;padding:0 14px;font-size:12.5px;">Usar en Presupuesto →</a>
         </div>`;
       } else {
-        box.textContent = `ℹ️ ${d?.fuente || 'Mostrando resultados desde el Súper Acopio de 2.211 artículos (19 rubros) de abajo.'}`;
+        box.textContent = `ℹ️ ${d?.fuente || 'Mostrando resultados desde el Súper Acopio de 2.525 artículos (24 rubros) de abajo.'}`;
       }
     } catch (_) {
-      box.textContent = 'ℹ️ Buscador externo no disponible en este instante; ya podés filtrar los 2.211 artículos del Súper Acopio abajo.';
+      box.textContent = 'ℹ️ Buscador externo no disponible en este instante; ya podés filtrar los 2.525 artículos del Súper Acopio abajo.';
     }
   });
 
@@ -1048,6 +1404,55 @@
       syncRegionPills();
       loadIndice();
     });
+  });
+
+  // Floating Mini-Cart DOM events
+  document.getElementById('lcbToggleDrawer').addEventListener('click', () => {
+    const isOpen = document.getElementById('landingCartDrawer').classList.toggle('open');
+    document.body.classList.toggle('cart-drawer-open', isOpen);
+  });
+  document.getElementById('lcdCloseBtn').addEventListener('click', () => {
+    document.getElementById('landingCartDrawer').classList.remove('open');
+    document.body.classList.remove('cart-drawer-open');
+  });
+  document.getElementById('lcbClearBtn').addEventListener('click', () => {
+    landingCart = [];
+    document.body.classList.remove('cart-drawer-open');
+    saveLandingCart();
+    renderLandingCart();
+    renderTable();
+  });
+  document.getElementById('lcbExportBtn').addEventListener('click', () => {
+    const items = landingCart.map(c => {
+      const m = getMatById(c.id);
+      return {
+        desc: m ? m.material : c.desc,
+        cant: Number(c.cant) || 1,
+        unidad: m ? m.unidad : (c.unidad || 'u'),
+        precio: m ? m.promedio : 0
+      };
+    });
+    exportItemsToApp(items, 'Mini-Carrito Portada');
+  });
+  document.getElementById('lcdBody').addEventListener('input', (e) => {
+    const inp = e.target && e.target.closest('[data-cart-qty]');
+    if (!inp) return;
+    const idx = Number(inp.dataset.cartQty);
+    if (landingCart[idx]) {
+      landingCart[idx].cant = Math.max(1, Number(inp.value) || 1);
+      saveLandingCart();
+      renderLandingCart();
+      renderTable();
+    }
+  });
+  document.getElementById('lcdBody').addEventListener('click', (e) => {
+    const rm = e.target && e.target.closest('[data-cart-rm]');
+    if (!rm) return;
+    const idx = Number(rm.dataset.cartRm);
+    landingCart.splice(idx, 1);
+    saveLandingCart();
+    renderLandingCart();
+    renderTable();
   });
 
   async function loadMacro() {
