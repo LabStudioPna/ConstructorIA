@@ -1014,6 +1014,122 @@ console.log(data.tipologias);</pre>
         </div>
 
         <div id="cmResult" style="margin-top:16px;"></div>
+
+        <!-- RESUMEN EJECUTIVO DE PRESUPUESTO (Estilo CIFRAS / Licitación) -->
+        <div id="execBudgetCard" style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+            <strong style="font-size:14.5px;">Resumen Ejecutivo de Obra (GG · Beneficio · IVA · $/m²)</strong>
+            <button type="button" class="icon-btn" id="btnExportExecCsv" style="height:30px;font-size:12px;">Exportar CSV Excel</button>
+          </div>
+          <div class="form-grid" style="margin-bottom:12px;">
+            <div class="field">
+              <label for="exMat">Materiales (ARS)</label>
+              <input id="exMat" type="number" min="0" value="48000000">
+            </div>
+            <div class="field">
+              <label for="exMo">Mano de Obra UOCRA (ARS)</label>
+              <input id="exMo" type="number" min="0" value="32000000">
+            </div>
+            <div class="field">
+              <label for="exEq">Equipos / Subcontratos (ARS)</label>
+              <input id="exEq" type="number" min="0" value="8000000">
+            </div>
+            <div class="field">
+              <label for="exM2">Superficie total (m²)</label>
+              <input id="exM2" type="number" min="1" value="100">
+            </div>
+            <div class="field">
+              <label for="exGG">Gastos Generales (%)</label>
+              <input id="exGG" type="number" min="0" max="50" step="0.5" value="12">
+            </div>
+            <div class="field">
+              <label for="exBen">Beneficio / Honorarios (%)</label>
+              <input id="exBen" type="number" min="0" max="50" step="0.5" value="15">
+            </div>
+            <div class="field">
+              <label for="exIva">Alícuota IVA</label>
+              <select id="exIva">
+                <option value="0.21" selected>21% (Obra general / Comercial)</option>
+                <option value="0.105">10,5% (Vivienda)</option>
+                <option value="0">0% (Exento / Sin IVA)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="exUsd">Cotización USD (ARS)</label>
+              <input id="exUsd" type="number" min="1" value="1200">
+            </div>
+          </div>
+          <div class="grid-3" id="execBudgetOut">
+            <div class="kpi-tile" style="padding:12px;">
+              <small>Costo Directo</small>
+              <strong id="exDirectoOut" class="tabular" style="font-size:17px;">—</strong>
+              <span>Mat + MO + Equipos</span>
+            </div>
+            <div class="kpi-tile" style="padding:12px;">
+              <small>Subtotal c/ GG + Ben.</small>
+              <strong id="exSubtotalOut" class="tabular" style="font-size:17px;">—</strong>
+              <span>Antes de IVA</span>
+            </div>
+            <div class="kpi-tile" style="padding:12px;border-color:rgba(143,193,94,.5);">
+              <small>TOTAL OBRA (c/ IVA)</small>
+              <strong id="exTotalOut" class="tabular" style="font-size:18px;color:var(--accent-bright,#E8C24A);">—</strong>
+              <span id="exM2Out">— / m²</span>
+            </div>
+          </div>
+        </div>
+        <script>
+          (function(){
+            const fmt = (n) => '$' + Math.round(n).toLocaleString('es-AR');
+            const ids = ['exMat','exMo','exEq','exM2','exGG','exBen','exIva','exUsd'];
+            function calcExec(){
+              const mat = Number(document.getElementById('exMat').value) || 0;
+              const mo  = Number(document.getElementById('exMo').value) || 0;
+              const eq  = Number(document.getElementById('exEq').value) || 0;
+              const m2  = Math.max(1, Number(document.getElementById('exM2').value) || 1);
+              const gg  = (Number(document.getElementById('exGG').value) || 0) / 100;
+              const ben = (Number(document.getElementById('exBen').value) || 0) / 100;
+              const iva = Number(document.getElementById('exIva').value) || 0;
+              const usd = Math.max(1, Number(document.getElementById('exUsd').value) || 1);
+              const directo = mat + mo + eq;
+              const conGG = directo * (1 + gg);
+              const subtotal = conGG * (1 + ben);
+              const total = subtotal * (1 + iva);
+              const porM2 = total / m2;
+              document.getElementById('exDirectoOut').textContent = fmt(directo);
+              document.getElementById('exSubtotalOut').textContent = fmt(subtotal);
+              document.getElementById('exTotalOut').textContent = fmt(total);
+              document.getElementById('exM2Out').textContent = `${fmt(porM2)} / m² · USD ${Math.round(porM2 / usd).toLocaleString('es-AR')} / m²`;
+              window.__lastExecBudget = { mat, mo, eq, m2, gg: gg*100, ben: ben*100, iva: iva*100, usd, directo, subtotal, total, porM2 };
+            }
+            ids.forEach(id => {
+              const el = document.getElementById(id);
+              if (el) el.addEventListener('input', calcExec);
+              if (el) el.addEventListener('change', calcExec);
+            });
+            const exp = document.getElementById('btnExportExecCsv');
+            if (exp) exp.addEventListener('click', () => {
+              const d = window.__lastExecBudget;
+              if (!d) return;
+              const rows = [
+                ['Concepto', 'Valor_ARS', 'Valor_USD'],
+                ['Materiales', Math.round(d.mat), Math.round(d.mat/d.usd)],
+                ['Mano de Obra UOCRA', Math.round(d.mo), Math.round(d.mo/d.usd)],
+                ['Equipos / Subcontratos', Math.round(d.eq), Math.round(d.eq/d.usd)],
+                ['Costo Directo', Math.round(d.directo), Math.round(d.directo/d.usd)],
+                ['Subtotal (c/ GG ' + d.gg + '% y Beneficio ' + d.ben + '%)', Math.round(d.subtotal), Math.round(d.subtotal/d.usd)],
+                ['Total Obra (c/ IVA ' + d.iva + '%)', Math.round(d.total), Math.round(d.total/d.usd)],
+                ['Costo por m2 (' + d.m2 + ' m2)', Math.round(d.porM2), Math.round(d.porM2/d.usd)]
+              ];
+              const csv = rows.map(r => r.join(';')).join('\n');
+              const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+              const a = document.createElement('a');
+              a.href = URL.createObjectURL(blob);
+              a.download = 'presupuesto-ejecutivo-construyoia.csv';
+              a.click();
+            });
+            calcExec();
+          })();
+        </script>
       </div>
 
       <!-- Verificador Normativo Escaleras Blondel + Rampas Ley 24.314 -->
